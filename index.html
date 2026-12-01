@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GTA VI Collection Tracker</title>
+<meta name="description" content="Unofficial chapter-by-chapter collectible and missable tracker for Grand Theft Auto VI. Works offline.">
+<meta name="theme-color" content="#0b5d68">
+<link rel="icon" href="data:image/png;base64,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" type="image/png">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTA VI Tracker">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field notebook kept on a boat in the Leonida Keys, quick, sunny, practical.
+   IDEA: a dive-log / tide-chart card: every find is a tick in a waterproof logbook.
+   PICTURE: the live tracker itself; a big progress gauge over sea-coloured bands.
+   COLOUR and TYPE: deep Keys teal ground, sand cards, flamingo-pink accent; Barlow Condensed + Barlow.
+   LAYOUT: one column on phones, two on wide screens; sticky chapter + section rail. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe4,#08262c);--card:light-dark(#fffaf0,#0f343c);--ink:light-dark(#10282d,#eaf4f1);
+--mute:light-dark(#5b6d6f,#9fbcbc);--line:light-dark(#e2d8c4,#1d4a52);--sea:light-dark(#0b5d68,#2fb3b0);
+--pink:#ff4f8b;--sand:light-dark(#ead9b0,#244c52);--ok:light-dark(#0b7a5c,#3fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.top{background:var(--sea);color:#fff;padding:20px max(4vw,16px) 0}
+.top h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.top p{margin:4px 0 14px;opacity:.9;font-size:15px}
+.chaps{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px}
+.chap{flex:none;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:600 15px Barlow;min-height:40px}
+.chap[aria-pressed=true]{background:#fff;color:#0b5d68;border-color:#fff}
+.chap:disabled{opacity:.55}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:18px max(4vw,16px);background:linear-gradient(var(--sea),var(--sea)) top/100% 50% no-repeat}
+.gauge{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--card) 0);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.gauge div{width:92px;height:92px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.gauge b{font:800 32px "Barlow Condensed";display:block}.gauge small{font-size:13px;color:var(--mute)}
+.sum{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sum h2{font-size:22px}.sum p{margin:2px 0 8px;color:var(--mute);font-size:14px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
+.bar i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i s{display:block;height:100%;background:var(--sea)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rail{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px);display:flex;gap:8px;overflow-x:auto;align-items:center}
+.rail a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:12px max(4vw,16px) 0;align-items:center}
+.tools input[type=search]{flex:1 1 220px;font:16px Barlow;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
+main{padding:8px max(4vw,16px) 60px;max-width:1240px;margin:0 auto;display:grid;gap:18px}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr;align-items:start}.wide{grid-column:1/-1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;scroll-margin-top:64px}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.sh h2{font-size:26px;font-weight:800}.sh .ct{font:600 15px Barlow;color:var(--mute);font-variant-numeric:tabular-nums}
+.intro{color:var(--mute);font-size:14px;margin:0 0 10px}
+.grp{font:800 18px "Barlow Condensed";margin:14px 0 4px;color:var(--sea)}
+ul{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
+.it:first-child{border-top:0}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid var(--sea);display:grid;place-items:center;margin-top:2px;background:transparent;padding:0}
+.box svg{opacity:0}.done .box{background:var(--sea)}.done .box svg{opacity:1}
+.done .nm{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.65}
+.nm{font-weight:600}.wh{font-size:14px;color:var(--mute)}.nt{font-size:13px;color:var(--mute);font-style:italic}
+.tag{display:inline-block;font:600 12px Barlow;padding:1px 8px;border-radius:999px;background:var(--pink);color:#fff;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.soft{background:var(--sand);color:var(--ink)}
+.cn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px dashed var(--line);align-items:center}
+.cn:first-of-type{border-top:0}
+.cn .meter{grid-column:1/-1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.cn .meter s{display:block;height:100%;background:var(--pink)}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px Barlow}
+.step input{width:4.2em;text-align:center;font:600 16px Barlow;padding:8px 2px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.ms{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.ms b{color:var(--ok)}
+.maplink{display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-weight:600;font-size:14px;text-decoration:none;margin-top:10px}
+button:focus-visible,a:focus-visible,input:focus-visible,.it:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.foot{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.foot a{color:var(--sea)}
+.status{font-size:13px;color:#fff;opacity:.85;margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.toast button{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:600 15px Barlow;min-height:40px}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+@media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:center}.sum{width:100%}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* app additions */
+.top{padding-top:max(20px,env(safe-area-inset-top))}
+.toprow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.iconbtn{flex:none;min-width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 15px Barlow;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+.iconbtn[hidden]{display:none}
+.overall{font-size:13px;color:var(--mute);margin-top:6px}
+dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:88vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(4,20,24,.55)}
+.dlg{padding:20px;display:grid;gap:16px;overflow:auto;max-height:88vh}
+.dlg h2{font-size:28px;font-weight:800}
+.dlg h3{font-size:19px;color:var(--sea)}
+.dlg p{margin:4px 0;color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow;padding:0 14px}
+.btn.primary{background:var(--sea);color:#fff;border-color:var(--sea)}
+.btn.danger{background:transparent;color:#d23a5f;border-color:#d23a5f}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:600 15px Barlow;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.msg{font-size:14px;color:var(--ok);min-height:1.2em}
+.chip{display:inline-block;font:600 12px Barlow;padding:1px 8px;border-radius:999px;background:var(--sand);color:var(--ink);margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <h1>GTA VI Collection Tracker</h1>
+    <div class="row">
+      <button class="iconbtn" id="install" type="button" hidden>Install</button>
+      <button class="iconbtn" id="openSettings" type="button" aria-label="Settings and backup">Settings</button>
+    </div>
+  </div>
+  <p>Tick things off as you find them. Each chapter lists its missables first, then what opens up. Anytime holds the rest.</p>
+  <div class="chaps" id="chaps" role="group" aria-label="Chapter"></div>
+</header>
+<div class="hero">
+  <div class="gauge" id="gauge" style="--p:0"><div><span><b id="pct">0%</b><small id="pctl">checklist</small></span></div></div>
+  <div class="sum"><h2 id="chTitle">Chapter 1</h2><p id="chSub"></p><div class="bars" id="bars"></div><div class="overall" id="overall"></div></div>
+</div>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<div class="tools">
+  <input type="search" id="q" placeholder="Search items or places" aria-label="Search">
+  <label><input type="checkbox" id="hide"> Hide collected</label>
+  <label><input type="checkbox" id="missOnly"> Missables only</label>
+</div>
+<main id="main"></main>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="dlg">
+    <div class="toprow"><h2 id="setTitle">Settings</h2><button class="btn" type="button" data-close>Done</button></div>
+    <div>
+      <h3>Game edition</h3>
+      <p>Standard hides Ultimate Edition content (Wyman's cars, the bonus boat).</p>
+      <div class="seg" id="edition" role="group" aria-label="Game edition">
+        <button type="button" data-ed="std">Standard</button><button type="button" data-ed="ue">Ultimate</button>
+      </div>
+    </div>
+    <div>
+      <h3>Back up your progress</h3>
+      <p>Progress lives in this browser. Save a backup before clearing site data or switching phones.</p>
+      <div class="row"><button class="btn primary" type="button" id="dl">Download backup file</button><button class="btn" type="button" id="copy">Copy backup code</button></div>
+    </div>
+    <div>
+      <h3>Restore</h3>
+      <p>Choose a backup file, or paste a backup code and tap Restore.</p>
+      <div class="row"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Choose file<input type="file" id="file" accept="application/json,.json" hidden></label></div>
+      <textarea id="code" aria-label="Backup code" placeholder="Paste a backup code here"></textarea>
+      <div class="row"><button class="btn" type="button" id="restore">Restore from code</button></div>
+    </div>
+    <div>
+      <h3>Start over</h3>
+      <div class="row" id="resetRow"><button class="btn danger" type="button" id="reset">Reset all progress</button></div>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p>Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Data version <span id="dver"></span>.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+<script>
+// Tracker data. Edit this file to fix or add items; keep ids stable so saved progress carries over.
+window.TRACKER = {
+ "version": 2,
+ "updated": "2026-12-01",
+ "map": "https://www.gtabase.com/gta-6/map/",
+ "chapters": [
+  {
+   "id": "ch1",
+   "name": "Chapter 1",
+   "sub": "Just Like Paradise · Leonida Keys"
+  },
+  {
+   "id": "ch2",
+   "name": "Chapter 2",
+   "sub": "Paradise Lost · Starlet Motel, Kelly County"
+  },
+  {
+   "id": "ch3",
+   "name": "Chapter 3",
+   "sub": "Jason's Vice City apartment"
+  },
+  {
+   "id": "ch4",
+   "name": "Chapter 4",
+   "sub": "Vice City"
+  },
+  {
+   "id": "ch5",
+   "name": "Chapter 5",
+   "sub": "Top of the World"
+  },
+  {
+   "id": "any",
+   "name": "Anytime",
+   "sub": "Not tied to a chapter"
+  }
+ ],
+ "data": {
+  "ch1": [
+   {
+    "id": "miss",
+    "title": "Missable this chapter",
+    "short": "Missables",
+    "wide": true,
+    "intro": "These go away when Chapter 1 ends. Do them before you leave the Keys.",
+    "groups": [
+     {
+      "g": "Magazines, books & comics",
+      "items": [
+       {
+        "id": "m-ashes",
+        "t": "Ashes of Glory",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Bedroom, on the bedside table",
+        "tag": "Missable"
+       },
+       {
+        "id": "m-body",
+        "t": "Body Copy (magazine)",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Back of the house by the gym equipment, on the table under the parasol",
+        "tag": "Missable"
+       },
+       {
+        "id": "m-lethal",
+        "t": "Lethal By Design",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Living room, glass table by the step ladder",
+        "tag": "Missable"
+       },
+       {
+        "id": "m-orca",
+        "t": "Orca: A Whole Different Animal",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Living room, wooden table under the window near the kitchen",
+        "tag": "Missable"
+       },
+       {
+        "id": "m-hook",
+        "t": "Off the Hook: Reel Talk",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Tool shed, on the workbench",
+        "n": "Backup copy at the 247 store in Key Lento. Only one counts.",
+        "tag": "Low risk"
+       }
+      ]
+     },
+     {
+      "g": "Meditation",
+      "items": [
+       {
+        "id": "med-1",
+        "t": "Meditation #1: Jason's house balcony",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "After the mission Down to Earth, talk to Lucia inside until she says she's going to meditate",
+        "n": "Needed for the all-18 meditation trophy. No mission replay.",
+        "tag": "Missable"
+       }
+      ]
+     },
+     {
+      "g": "House repairs (before Coming Home)",
+      "items": [
+       {
+        "id": "r-stairs",
+        "t": "Fix the broken stairs",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Front staircase near Jason's car; planks beside the stairs",
+        "tag": "Missable"
+       },
+       {
+        "id": "r-roof",
+        "t": "Fix the leaky roof",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Ladder against the side of the house by the main entrance",
+        "tag": "Missable"
+       },
+       {
+        "id": "r-rail",
+        "t": "Repair the back porch railing",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Lower back deck, beside the workout equipment",
+        "tag": "Missable"
+       },
+       {
+        "id": "r-wall",
+        "t": "Fix the bedroom wall",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Unfinished wall beside the bed",
+        "tag": "Missable"
+       },
+       {
+        "id": "r-paint",
+        "t": "Paint the bedroom wall",
+        "w": "Jason's house, Peach Palm Drive, Key Lento",
+        "d": "Paint cans at the foot of the bed; appears once Lucia's Release prep starts",
+        "n": "Finishing all repairs improves your starting relationship with Lucia.",
+        "tag": "Missable"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wreck",
+    "title": "Kenton's shipwrecks",
+    "short": "Shipwrecks",
+    "intro": "Unlocks after Island Dreams. Bring scuba gear and the metal detector. Sell finds to Kenton at his dive shop.",
+    "groups": [
+     {
+      "g": "Nuestra Señora del Ocio",
+      "where": "The Island Dreams wreck, east of Key Lento past the island NE of Kenton's shop",
+      "counters": [
+       {
+        "id": "c-ocio",
+        "t": "Gold doubloons",
+        "max": 10,
+        "n": "Four search spots: three during the mission, the fourth on a return dive."
+       }
+      ]
+     },
+     {
+      "g": "Nuestra Señora de la Noche",
+      "where": "Search circle southeast of Key Lento's southern tip, near the island",
+      "items": [
+       {
+        "id": "noche-Antique Candlestick",
+        "t": "Antique Candlestick",
+        "d": "Stay close to the hull and work around it"
+       },
+       {
+        "id": "noche-Dragon Pipe",
+        "t": "Dragon Pipe",
+        "d": "Stay close to the hull and work around it"
+       },
+       {
+        "id": "noche-Ivory Saint",
+        "t": "Ivory Saint",
+        "d": "Stay close to the hull and work around it"
+       },
+       {
+        "id": "noche-Pewter Gauntlet",
+        "t": "Pewter Gauntlet",
+        "d": "Stay close to the hull and work around it"
+       },
+       {
+        "id": "noche-Purple Gemstone",
+        "t": "Purple Gemstone",
+        "d": "Stay close to the hull and work around it"
+       },
+       {
+        "id": "noche-Serpentine Statue",
+        "t": "Serpentine Statue",
+        "d": "Stay close to the hull and work around it"
+       },
+       {
+        "id": "noche-Stained Doubloon",
+        "t": "Stained Doubloon",
+        "d": "Stay close to the hull and work around it"
+       }
+      ]
+     },
+     {
+      "g": "Nuestra Señora de la Ética Laxa",
+      "where": "Farther south, off Abismo Key",
+      "items": [
+       {
+        "id": "laxa-Ancient Snuff Box",
+        "t": "Ancient Snuff Box",
+        "d": "Around the wreck and nearby reef; one relic sits well away from the wreck"
+       },
+       {
+        "id": "laxa-Battered Doubloon",
+        "t": "Battered Doubloon",
+        "d": "Around the wreck and nearby reef; one relic sits well away from the wreck"
+       },
+       {
+        "id": "laxa-Ceremonial Spoon",
+        "t": "Ceremonial Spoon",
+        "d": "Around the wreck and nearby reef; one relic sits well away from the wreck"
+       },
+       {
+        "id": "laxa-Golden Chalice",
+        "t": "Golden Chalice",
+        "d": "Around the wreck and nearby reef; one relic sits well away from the wreck"
+       },
+       {
+        "id": "laxa-Golden Pendant",
+        "t": "Golden Pendant",
+        "d": "Around the wreck and nearby reef; one relic sits well away from the wreck"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "med",
+    "title": "Meditation spots nearby",
+    "short": "Meditation",
+    "intro": "Ordinary spots count once for Jason and once for Lucia. 15 of 18 needed for 100%.",
+    "groups": [
+     {
+      "g": "Smooth Sand",
+      "items": [
+       {
+        "id": "ss-j",
+        "t": "Smooth Sand as Jason",
+        "w": "Sandbar west of Capri, Mariana County"
+       },
+       {
+        "id": "ss-l",
+        "t": "Smooth Sand as Lucia",
+        "w": "Sandbar west of Capri, Mariana County"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "open",
+    "title": "Open-world collections",
+    "short": "Collections",
+    "wide": true,
+    "intro": "Not tied to a chapter, so they stay open after Chapter 1. Totals are launch-week counts. Use + and − or type the number from your in-game Progress → Collections page.",
+    "groups": [
+     {
+      "g": "Collections page",
+      "counters": [
+       {
+        "id": "cards",
+        "t": "Collectible cards",
+        "max": 480,
+        "n": "18 sets. 15 sets needed for 100%."
+       },
+       {
+        "id": "wl",
+        "t": "WAiNK: Landmarks",
+        "max": 31
+       },
+       {
+        "id": "wc",
+        "t": "WAiNK: Curiosities",
+        "max": 35
+       },
+       {
+        "id": "ws",
+        "t": "WAiNK: Sculptures",
+        "max": 23,
+        "n": "Two more WAiNK categories unlock later."
+       },
+       {
+        "id": "ud",
+        "t": "Underwater discoveries",
+        "max": 33
+       },
+       {
+        "id": "mag",
+        "t": "Magazines, books & comics",
+        "max": 27,
+        "n": "Count includes the five at Jason's house."
+       }
+      ]
+     },
+     {
+      "g": "Everything else",
+      "counters": [
+       {
+        "id": "flam",
+        "t": "Cocaine flamingos",
+        "max": 125,
+        "ms": [
+         [
+          50,
+          "Inflatable Flamingo vehicle spawn"
+         ],
+         [
+          100,
+          "Enough for 100%"
+         ]
+        ],
+        "n": "Black-and-white beak. Yellow-and-black ones are decoration."
+       },
+       {
+        "id": "watch",
+        "t": "Luxury watches",
+        "max": 34,
+        "ms": [
+         [
+          10,
+          "Move Time Forward"
+         ],
+         [
+          20,
+          "Pause Time of Day"
+         ]
+        ]
+       },
+       {
+        "id": "wep",
+        "t": "Unique weapon variants",
+        "max": 130
+       },
+       {
+        "id": "veh",
+        "t": "Standout vehicles",
+        "max": 281,
+        "ms": [
+         [
+          100,
+          "Trophy: Whip It Good"
+         ]
+        ]
+       },
+       {
+        "id": "mur",
+        "t": "1010 murals",
+        "max": 5,
+        "ms": [
+         [
+          5,
+          "Custom '95 Grotti Cheetah"
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ch2": [
+   {
+    "id": "c2-miss",
+    "title": "Missable this chapter",
+    "short": "Missables",
+    "wide": true,
+    "intro": "Chapter 2 is based at the Starlet Motel. Starting the mission Checking Out (needs every other Chapter 2 mission and $15,000) ends the chapter and closes the motel.",
+    "groups": [
+     {
+      "g": "Collectible cards",
+      "items": [
+       {
+        "id": "c2-card-vicki",
+        "t": "Vicki (#82, Delights Dancers)",
+        "w": "Starlet Motel office, Kelly County",
+        "d": "Office bathroom, on the ground by the toilet",
+        "n": "No other location reported. Missing it leaves the set incomplete (16 of 18 sets still possible; 15 needed for 100%).",
+        "tag": "Missable"
+       },
+       {
+        "id": "c2-card-victor",
+        "t": "Victor Maravilla (#48, Los Santos Corkers)",
+        "w": "Starlet Motel kitchen, Kelly County",
+        "d": "On the fridge",
+        "n": "Kitchen can't be entered after Chapter 2.",
+        "tag": "Missable"
+       },
+       {
+        "id": "c2-card-harley",
+        "t": "Harley (#83, Delights Dancers)",
+        "w": "Delights club, Kelly County",
+        "d": "Seat of a small booth on the east wall",
+        "n": "Delights reopens later, so you can still get her after Chapter 2.",
+        "tag": "Low risk"
+       }
+      ]
+     },
+     {
+      "g": "Magazines, books & comics",
+      "items": [
+       {
+        "id": "c2-mag-pyramid",
+        "t": "Help Me, Help You, Help Me: The Pyramid of Success",
+        "w": "Starlet Motel reception, US-183, Port Gellhorn, Kelly County",
+        "d": "On the table by the door",
+        "n": "Same magazine reportedly appears elsewhere too.",
+        "tag": "Missable"
+       },
+       {
+        "id": "c2-mag-wang",
+        "t": "Children of Wizard Wang",
+        "w": "Starlet Motel cafeteria, Port Gellhorn, Kelly County",
+        "d": "On the table by the door",
+        "n": "Same magazine reportedly appears elsewhere too.",
+        "tag": "Missable"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c2-unlock",
+    "title": "Opens up around now",
+    "short": "New unlocks",
+    "intro": "Both Jason and Lucia are playable after Coffee Break, so meditation spots can be done as either character from here.",
+    "groups": [
+     {
+      "g": "Meditation (if you skipped Chapter 1's)",
+      "items": [
+       {
+        "id": "c2-med-learn",
+        "t": "Learn to Meditate Together",
+        "d": "Replacement spot that appears during or after Chapter 2 if you skipped the Chapter 1 balcony meditation",
+        "n": "Needed to unlock the other meditation spots in that case."
+       }
+      ]
+     },
+     {
+      "g": "Kenton's treasure diving returns",
+      "where": "Kenton's dive shop, Key Lento",
+      "items": [
+       {
+        "id": "c2-kenton-call",
+        "t": "Call Brian as Jason to bring Kenton back sooner",
+        "n": "Otherwise diving returns in Chapter 2 or 3."
+       }
+      ]
+     },
+     {
+      "g": "Nuestra Señora Lujuriosa",
+      "where": "Waters near Key Lento; Kenton marks it. Starts in a cutscene with Sir Todd Bancroft on a later Kenton visit.",
+      "items": [
+       {
+        "id": "c2-luj-bowl",
+        "t": "Ceremonial Bowl",
+        "d": "Far back end of the wreck, on the ocean floor"
+       },
+       {
+        "id": "c2-luj-llama",
+        "t": "Golden Llama",
+        "d": "Near the sail at the back of the ship, buried under planks"
+       },
+       {
+        "id": "c2-luj-statuette",
+        "t": "Golden Statuette",
+        "d": "Middle of the wreck, on the ocean floor"
+       },
+       {
+        "id": "c2-luj-knife",
+        "t": "Ceremonial Knife",
+        "d": "Tip of the bow, under the beam"
+       },
+       {
+        "id": "c2-luj-tankard",
+        "t": "Jade-Lobe Tankard",
+        "d": "Opposite side of the wreck from the Golden Statuette"
+       },
+       {
+        "id": "c2-luj-doubloon",
+        "t": "Shiny Doubloon",
+        "d": "Away from the wreck: swim to the southwestern barrier and search the marked area; force open the small chest on the sand"
+       }
+      ]
+     },
+     {
+      "g": "Urca de Cinco Torres",
+      "where": "Southeastern island cluster, in the same waters as Nuestra Señora Lujuriosa. Do both on one boat trip.",
+      "items": [
+       {
+        "id": "c2-se-mask",
+        "t": "Ancient Ceremonial Mask",
+        "d": "Around the wreck; follow the metal detector"
+       },
+       {
+        "id": "c2-se-plate",
+        "t": "Ceremonial Plate",
+        "d": "Around the wreck; follow the metal detector"
+       },
+       {
+        "id": "c2-se-glove",
+        "t": "Golden Glove",
+        "d": "Around the wreck; follow the metal detector"
+       },
+       {
+        "id": "c2-se-cup",
+        "t": "Jade-Eye Cup",
+        "d": "Around the wreck; follow the metal detector"
+       },
+       {
+        "id": "c2-se-doubloon",
+        "t": "Rusty Doubloon",
+        "d": "Around the wreck; follow the metal detector"
+       },
+       {
+        "id": "c2-se-necklace",
+        "t": "Sacred Necklace",
+        "d": "Around the wreck; follow the metal detector"
+       }
+      ]
+     },
+     {
+      "g": "Wyman's Classic Car Collection (Ultimate Edition)",
+      "where": "Wyman's World Auto Salvage Co.; Wyman appears in Chapter 2",
+      "items": [
+       {
+        "id": "c2-wy-deviant",
+        "t": "Deviant '72"
+       },
+       {
+        "id": "c2-wy-mamba",
+        "t": "Mamba GT '64"
+       },
+       {
+        "id": "c2-wy-riata",
+        "t": "Riata '70"
+       },
+       {
+        "id": "c2-wy-trans",
+        "t": "Transgressor '67"
+       }
+      ],
+      "counters": [
+       {
+        "id": "c2-wy-total",
+        "t": "Wyman's cars restored",
+        "max": 5,
+        "n": "Parts are scattered off the main roads. Playable any time, even after the story. GTABase names only four cars so far."
+       }
+      ],
+      "ue": true
+     }
+    ]
+   }
+  ],
+  "ch3": [
+   {
+    "id": "c3-miss",
+    "title": "Missable this chapter",
+    "short": "Missables",
+    "wide": true,
+    "intro": "Chapter 3 is based at Jason's Vice City apartment.",
+    "groups": [
+     {
+      "g": "Magazines, books & comics",
+      "items": [
+       {
+        "id": "c3-mag-passion",
+        "t": "Passion B.C.",
+        "w": "Jason's Bayside Apartment, #201 Catalan Blvd, Vice City",
+        "d": "Bathroom, next to the bathtub",
+        "n": "Same magazine reportedly appears elsewhere too.",
+        "tag": "Missable"
+       },
+       {
+        "id": "c3-mag-pricks",
+        "t": "Two Pricks in the Bush",
+        "w": "Jason's Bayside Apartment, #201 Catalan Blvd, Vice City",
+        "d": "Glass table in front of the TV",
+        "n": "Same magazine reportedly appears elsewhere too.",
+        "tag": "Missable"
+       }
+      ]
+     },
+     {
+      "g": "Timed side mission",
+      "items": [
+       {
+        "id": "c3-yago",
+        "t": "Race Against Yago (Jason)",
+        "d": "Start the hourglass race as soon as it appears: talk to Santiago, pick Freeway Run, rent a car, finish",
+        "n": "Exact cutoff unconfirmed. One guide says it can put Strangers & Freaks at risk; another says it isn't needed. First place pays $3,800.",
+        "tag": "Missable"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ch4": [
+   {
+    "id": "c4-miss",
+    "title": "Missable this chapter",
+    "short": "Missables",
+    "wide": true,
+    "intro": "Make a manual save before the final mission of Chapter 4.",
+    "groups": [
+     {
+      "g": "Magazines, books & comics",
+      "items": [
+       {
+        "id": "c4-mag-remote",
+        "t": "Remote Strike: A Modern Military Memoir",
+        "w": "Trauma Floor, Ajax Gym, Vickery Drive, Oldby Island, Vice Beach",
+        "d": "Upper level overlooking the equipment, on the pool table near the lockers",
+        "n": "Only Lucia can reach it, during the mission Blood Sweat and Gear.",
+        "tag": "Missable"
+       }
+      ]
+     },
+     {
+      "g": "Timed side mission",
+      "items": [
+       {
+        "id": "c4-freecall",
+        "t": "This Is a Free Call From... (Lucia)",
+        "n": "Time-limited, cutoff unconfirmed. Reported as not needed for trophies or 100%.",
+        "tag": "Missable"
+       }
+      ]
+     },
+     {
+      "g": "Ultimate Edition",
+      "items": [
+       {
+        "id": "c4-ue-boat",
+        "t": "Ultimate Edition boat",
+        "w": "Washington Beach",
+        "n": "Reports conflict on whether it's Chapter 4 only. Use it now to be safe.",
+        "tag": "Low risk"
+       }
+      ],
+      "ue": true
+     }
+    ]
+   }
+  ],
+  "ch5": [
+   {
+    "id": "c5-miss",
+    "title": "Missable this chapter",
+    "short": "Missables",
+    "wide": true,
+    "intro": "Nothing else in Chapter 5 is reported missable. Finish character-locked side content before the final mission, since your ending may limit who you can play.",
+    "groups": [
+     {
+      "g": "Magazines, books & comics",
+      "items": [
+       {
+        "id": "c5-mag-lights",
+        "t": "Lights, Camera, Affirmative Action",
+        "w": "Pegassi Residences, Tequesta Retreat, Vice Beach",
+        "d": "Penthouse Level 3 apartment, on the living room table",
+        "tag": "Missable"
+       }
+      ]
+     },
+     {
+      "g": "Character-locked side content",
+      "items": [
+       {
+        "id": "c5-both",
+        "t": "Personal Best, Hot Together, Retail Therapy",
+        "n": "Need both Jason and Lucia."
+       },
+       {
+        "id": "c5-lucia",
+        "t": "Andy's questline",
+        "n": "Lucia only."
+       },
+       {
+        "id": "c5-jason",
+        "t": "Bret, Tyrone and Pilot Pete",
+        "n": "Jason only."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "any": [
+   {
+    "id": "any-med",
+    "title": "Meditation spots (any chapter once reachable)",
+    "short": "Meditation",
+    "intro": "10 spots, 18 meditations. Spots 2–9 count once for Jason and once for Lucia. 15 needed for 100%, all 18 for Positive Mental Attitude. Guides don't tie spots 2–9 to chapters. Smooth Sand is on the Chapter 1 tab.",
+    "groups": [
+     {
+      "g": "Spots",
+      "items": [
+       {
+        "id": "any-med-swamp-j",
+        "t": "Swamp as Jason",
+        "w": "Kelly County",
+        "d": "Wooden dock by a lookout tower in the middle of Buckskin Swamp"
+       },
+       {
+        "id": "any-med-swamp-l",
+        "t": "Swamp as Lucia",
+        "w": "Kelly County",
+        "d": "Wooden dock by a lookout tower in the middle of Buckskin Swamp"
+       },
+       {
+        "id": "any-med-worn-j",
+        "t": "Worn Stone as Jason",
+        "w": "Kelly County",
+        "d": "Emerald River bank at Camp Moonflower"
+       },
+       {
+        "id": "any-med-worn-l",
+        "t": "Worn Stone as Lucia",
+        "w": "Kelly County",
+        "d": "Emerald River bank at Camp Moonflower"
+       },
+       {
+        "id": "any-med-red-j",
+        "t": "Red Rocks as Jason",
+        "w": "Kelly County",
+        "d": "Near where the train tracks cross the highway in Manifest Canyon"
+       },
+       {
+        "id": "any-med-red-l",
+        "t": "Red Rocks as Lucia",
+        "w": "Kelly County",
+        "d": "Near where the train tracks cross the highway in Manifest Canyon"
+       },
+       {
+        "id": "any-med-wheel-j",
+        "t": "Water Wheel as Jason",
+        "w": "Lummox County",
+        "d": "Waterwheel at a ruined paper mill on a river in south Moreau"
+       },
+       {
+        "id": "any-med-wheel-l",
+        "t": "Water Wheel as Lucia",
+        "w": "Lummox County",
+        "d": "Waterwheel at a ruined paper mill on a river in south Moreau"
+       },
+       {
+        "id": "any-med-cliff-j",
+        "t": "Jutting Cliff as Jason",
+        "w": "Lummox County",
+        "d": "By a tower overlooking a mine, Mount Kalaga National Park"
+       },
+       {
+        "id": "any-med-cliff-l",
+        "t": "Jutting Cliff as Lucia",
+        "w": "Lummox County",
+        "d": "By a tower overlooking a mine, Mount Kalaga National Park"
+       },
+       {
+        "id": "any-med-fall-j",
+        "t": "Waterfall as Jason",
+        "w": "Lummox County",
+        "d": "Northwest of Tallaloko, overlooking a waterfall on an east-flowing river"
+       },
+       {
+        "id": "any-med-fall-l",
+        "t": "Waterfall as Lucia",
+        "w": "Lummox County",
+        "d": "Northwest of Tallaloko, overlooking a waterfall on an east-flowing river"
+       },
+       {
+        "id": "any-med-sea-j",
+        "t": "Seaside as Jason",
+        "w": "Leonard County",
+        "d": "Rocky outcrop on the beach east of Waning Sands"
+       },
+       {
+        "id": "any-med-sea-l",
+        "t": "Seaside as Lucia",
+        "w": "Leonard County",
+        "d": "Rocky outcrop on the beach east of Waning Sands"
+       },
+       {
+        "id": "any-med-ascent",
+        "t": "Ascent Mountain",
+        "w": "Lummox County",
+        "d": "Stone circle at the peak of Mount Kalaga",
+        "n": "Unlocks only after all other meditations are done."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "any-waink",
+    "title": "Later WAiNK and street art",
+    "short": "WAiNK",
+    "intro": "No guide states which chapter unlocks these.",
+    "groups": [
+     {
+      "g": "Counters",
+      "counters": [
+       {
+        "id": "any-w-peewee",
+        "t": "WAiNK: Peewees Billboards",
+        "max": 4
+       },
+       {
+        "id": "any-w-noflush",
+        "t": "WAiNK: No Flusher Tags",
+        "max": 15
+       },
+       {
+        "id": "any-ahol",
+        "t": "Ahol Street Art",
+        "max": 112,
+        "n": "Scanned like WAiNK but tracked separately; doesn't count toward the 100 WAiNK needed."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+};
+</script>
+<script>
+{
+const T = window.TRACKER, MAP = T.map, CHAPTERS = T.chapters, DATA = T.data;
+const LS = "gta6-tracker-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let S = {c:{}, n:{}, ed:"ue"}, last = null;
+let chap = CHAPTERS.some(c => c.id === location.hash.slice(1)) ? location.hash.slice(1) : "ch1";
+
+function load(){
+  try {
+    const v = JSON.parse(localStorage.getItem(LS) || "null");
+    if (v && typeof v === "object") S = {c:v.c || {}, n:v.n || {}, ed:v.ed === "std" ? "std" : "ue"};
+  } catch(e) {}
+}
+function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} }
+load();
+
+const tick = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const showGroup = g => !(g.ue && S.ed === "std");
+const groups = s => s.groups.filter(showGroup);
+const secItems = s => groups(s).flatMap(g => g.items || []);
+const secCounters = s => groups(s).flatMap(g => g.counters || []);
+const chapItems = id => (DATA[id] || []).flatMap(secItems);
+const isMiss = it => it.tag === "Missable";
+
+function itemHTML(it, q, hide, missOnly){
+  const done = !!S.c[it.id];
+  if ((hide && done) || (missOnly && !isMiss(it))) return "";
+  const hay = [it.t, it.w, it.d, it.n].join(" ").toLowerCase();
+  if (q && !hay.includes(q)) return "";
+  const tag = it.tag ? `<span class="tag${isMiss(it) ? "" : " soft"}">${esc(it.tag)}</span>` : "";
+  return `<li class="it${done ? " done" : ""}" data-id="${esc(it.id)}" tabindex="0" role="checkbox" aria-checked="${done}">
+    <span class="box">${tick}</span>
+    <div><div class="nm">${esc(it.t)}${tag}</div>${it.w ? `<div class="wh">${esc(it.w)}</div>` : ""}${it.d ? `<div class="wh">${esc(it.d)}</div>` : ""}${it.n ? `<div class="nt">${esc(it.n)}</div>` : ""}</div></li>`;
+}
+function counterHTML(c, q, missOnly){
+  if (missOnly) return "";
+  if (q && !(c.t + " " + (c.n || "")).toLowerCase().includes(q)) return "";
+  const v = S.n[c.id] || 0, p = Math.min(100, v / c.max * 100);
+  const ms = (c.ms || []).map(([at, l]) => v >= at ? `<b>✓ ${at}: ${esc(l)}</b>` : `${at}: ${esc(l)}`).join(" · ");
+  return `<div class="cn" data-c="${esc(c.id)}">
+    <div><div class="nm">${esc(c.t)}</div><div class="wh">${v} of ${c.max}</div></div>
+    <div class="step"><button type="button" data-d="-1" aria-label="One fewer ${esc(c.t)}">−</button>
+      <input inputmode="numeric" value="${v}" aria-label="${esc(c.t)} found" data-max="${c.max}">
+      <button type="button" data-d="1" aria-label="One more ${esc(c.t)}">+</button></div>
+    <div class="meter"><s style="width:${p}%"></s></div>
+    ${ms || c.n ? `<div class="ms">${ms}${ms && c.n ? "<br>" : ""}${c.n ? esc(c.n) : ""}</div>` : ""}</div>`;
+}
+
+function render(){
+  const secs = DATA[chap] || [], ch = CHAPTERS.find(c => c.id === chap);
+  $("chaps").innerHTML = CHAPTERS.map(c => {
+    const it = chapItems(c.id), left = it.filter(i => isMiss(i) && !S.c[i.id]).length;
+    return `<button class="chap" type="button" data-ch="${c.id}" aria-pressed="${c.id === chap}">${esc(c.name)}${left ? ` · ${left}!` : ""}</button>`;
+  }).join("");
+  $("chTitle").textContent = ch.name;
+  const items = chapItems(chap), done = items.filter(i => S.c[i.id]).length;
+  const pct = items.length ? Math.round(done / items.length * 100) : 0;
+  $("gauge").style.setProperty("--p", pct); $("pct").textContent = pct + "%";
+  $("pctl").textContent = done + " of " + items.length;
+  const misses = items.filter(isMiss), missLeft = misses.filter(i => !S.c[i.id]).length;
+  $("chSub").textContent = (ch.sub ? ch.sub + " · " : "") + (misses.length ? (missLeft ? missLeft + " missable left" : "All missables done") : "Nothing missable here");
+  $("bars").innerHTML = secs.map(s => {
+    const it = secItems(s), cs = secCounters(s);
+    let a, b;
+    if (it.length) { a = it.filter(i => S.c[i.id]).length; b = it.length; }
+    else { a = cs.reduce((x, c) => x + Math.min(S.n[c.id] || 0, c.max), 0); b = cs.reduce((x, c) => x + c.max, 0); }
+    return b ? `<div class="bar"><span>${esc(s.short)}</span><i><s style="width:${a / b * 100}%"></s></i><span>${a}/${b}</span></div>` : "";
+  }).join("");
+  const all = CHAPTERS.flatMap(c => chapItems(c.id)), allDone = all.filter(i => S.c[i.id]).length;
+  $("overall").textContent = `Whole game: ${allDone} of ${all.length} checklist items`;
+  $("rail").innerHTML = secs.map(s => `<a href="#${s.id}" data-jump="${s.id}">${esc(s.short)}</a>`).join("");
+  const q = $("q").value.trim().toLowerCase(), hide = $("hide").checked, missOnly = $("missOnly").checked;
+  $("main").innerHTML = secs.map(s => {
+    const it = secItems(s), dn = it.filter(i => S.c[i.id]).length;
+    const body = groups(s).map(g => {
+      const li = (g.items || []).map(i => itemHTML(i, q, hide, missOnly)).join("");
+      const cn = (g.counters || []).map(c => counterHTML(c, q, missOnly)).join("");
+      if (!li && !cn) return "";
+      return `<h3 class="grp">${esc(g.g)}${g.ue ? '<span class="chip">Ultimate Edition</span>' : ""}</h3>${g.where ? `<div class="wh">${esc(g.where)}</div>` : ""}${li ? `<ul>${li}</ul>` : ""}${cn}`;
+    }).join("");
+    if (!body && (missOnly || q || hide) && !it.length && !secCounters(s).length) return "";
+    return `<section id="${s.id}" class="${s.wide ? "wide" : ""}"><div class="sh"><h2>${esc(s.title)}</h2>${it.length ? `<span class="ct">${dn}/${it.length}</span>` : ""}</div>
+      <p class="intro">${esc(s.intro)}</p>${body || `<p class="empty">${hide && !q && !missOnly ? "All collected here." : "Nothing matches here."}</p>`}
+      <a class="maplink" href="${MAP}" target="_blank" rel="noopener">Open the interactive Leonida map ↗</a></section>`;
+  }).join("") + `<p class="foot">Locations and totals come from launch-week community guides (PowerPyx, GTABase, itemlevel, KeenGamer, Screenhype, games.gg and others) and may shift as guides are updated. Unconfirmed details say so in their notes. Unofficial fan project, not affiliated with Rockstar Games.</p>`;
+}
+
+function toast(msg, undo = true){
+  $("tmsg").textContent = msg; $("undo").hidden = !undo; $("toast").classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("on"), 4000);
+}
+const snap = () => ({c:{...S.c}, n:{...S.n}, ed:S.ed});
+function toggle(id){
+  last = snap();
+  if (S.c[id]) delete S.c[id]; else S.c[id] = true;
+  const it = CHAPTERS.flatMap(c => chapItems(c.id)).find(i => i.id === id);
+  save(); render(); toast((S.c[id] ? "Collected: " : "Unmarked: ") + (it ? it.t : ""));
+}
+function setCount(id, v, max){
+  v = Math.max(0, Math.min(max, Math.round(+v || 0)));
+  if ((S.n[id] || 0) === v) { render(); return; }
+  last = snap(); S.n[id] = v; save(); render();
+}
+function go(id){ chap = id; render(); window.scrollTo({top:0}); }
+
+$("main").addEventListener("click", e => {
+  const b = e.target.closest(".step button");
+  if (b) { const c = b.closest(".cn"), inp = c.querySelector("input"); setCount(c.dataset.c, (+inp.value || 0) + (+b.dataset.d), +inp.dataset.max); return; }
+  if (e.target.closest(".step,a")) return;
+  const li = e.target.closest(".it"); if (li) toggle(li.dataset.id);
+});
+$("main").addEventListener("keydown", e => {
+  const li = e.target.closest(".it");
+  if (li && (e.key === " " || e.key === "Enter")) {
+    e.preventDefault(); const id = li.dataset.id; toggle(id);
+    const n = document.querySelector(`.it[data-id="${CSS.escape(id)}"]`); if (n) n.focus();
+  }
+  if (e.target.matches(".step input") && e.key === "Enter") e.target.blur();
+});
+$("main").addEventListener("change", e => {
+  if (e.target.matches(".step input")) setCount(e.target.closest(".cn").dataset.c, e.target.value, +e.target.dataset.max);
+});
+$("chaps").addEventListener("click", e => {
+  const b = e.target.closest("[data-ch]"); if (!b) return;
+  history.replaceState(null, "", "#" + b.dataset.ch); go(b.dataset.ch);
+});
+$("rail").addEventListener("click", e => {
+  const a = e.target.closest("[data-jump]"); if (!a) return;
+  e.preventDefault(); const el = $(a.dataset.jump); if (el) el.scrollIntoView({behavior:"smooth"});
+});
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (CHAPTERS.some(c => c.id === h)) go(h); });
+["q", "hide", "missOnly"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", render));
+$("undo").addEventListener("click", () => { if (last) { S = last; last = null; save(); render(); } $("toast").classList.remove("on"); });
+
+/* settings */
+const dlg = $("settings"), msg = t => { $("msg").textContent = t; };
+const paintEd = () => document.querySelectorAll("#edition button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === S.ed));
+$("dver").textContent = T.version + " (" + T.updated + ")";
+$("openSettings").addEventListener("click", () => { msg(""); paintEd(); resetRow(); dlg.showModal(); });
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+$("edition").addEventListener("click", e => { const b = e.target.closest("[data-ed]"); if (!b) return; S.ed = b.dataset.ed; save(); paintEd(); render(); });
+
+const backup = () => JSON.stringify({app:"gta6-tracker", v:1, saved:new Date().toISOString(), c:S.c, n:S.n, ed:S.ed});
+$("dl").addEventListener("click", () => {
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([backup()], {type:"application/json"}));
+    a.download = "gta6-tracker-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    msg("Backup downloaded.");
+  } catch(e) { msg("Download didn't work here. Use Copy backup code instead."); }
+});
+$("copy").addEventListener("click", async () => {
+  const t = btoa(unescape(encodeURIComponent(backup())));
+  try { await navigator.clipboard.writeText(t); msg("Backup code copied. Paste it somewhere safe."); }
+  catch(e) { $("code").value = t; $("code").select(); msg("Couldn't copy automatically. The code is in the box below; copy it by hand."); }
+});
+function restore(text){
+  let o;
+  try { o = JSON.parse(text); } catch(e) { try { o = JSON.parse(decodeURIComponent(escape(atob(text.trim())))); } catch(e2) {} }
+  if (!o || o.app !== "gta6-tracker" || typeof o.c !== "object") { msg("That doesn't look like a tracker backup."); return; }
+  last = snap(); S = {c:o.c || {}, n:o.n || {}, ed:o.ed === "std" ? "std" : "ue"};
+  save(); paintEd(); render(); msg("Progress restored."); toast("Progress restored");
+}
+$("restore").addEventListener("click", () => restore($("code").value));
+$("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) f.text().then(restore); e.target.value = ""; });
+function resetRow(){ $("resetRow").innerHTML = '<button class="btn danger" type="button" id="reset">Reset all progress</button>'; }
+$("resetRow").addEventListener("click", e => {
+  if (e.target.id === "reset") $("resetRow").innerHTML = '<span style="align-self:center">Erase every tick and count?</span><button class="btn danger" type="button" id="resetYes">Yes, reset</button><button class="btn" type="button" id="resetNo">Cancel</button>';
+  if (e.target.id === "resetNo") resetRow();
+  if (e.target.id === "resetYes") { last = snap(); S = {c:{}, n:{}, ed:S.ed}; save(); render(); resetRow(); msg("Progress reset. Undo is on the toast for a few seconds."); toast("Progress reset"); }
+});
+
+/* install + offline */
+let deferred = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").hidden = false; });
+$("install").addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("install").hidden = true; });
+
+render();
+}
+</script>
+</body>
+</html>
