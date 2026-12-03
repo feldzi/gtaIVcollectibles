@@ -3,234 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GTA VI Collection Tracker</title>
-<meta name="description" content="Unofficial chapter-by-chapter collectible and missable tracker for Grand Theft Auto VI. Works offline.">
+<title>Leonida Companion</title>
+<meta name="description" content="Unofficial GTA VI companion: map, collectibles, story, trophies, 100% checklist, cheats and more. Works on iPhone Duo.">
 <meta name="theme-color" content="#0b5d68" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08262c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leonida">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/png;base64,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" type="image/png">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GTA VI Tracker">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a field notebook kept on a boat in the Leonida Keys, quick, sunny, practical.
-   IDEA: a dive-log / tide-chart card: every find is a tick in a waterproof logbook.
-   PICTURE: the live tracker itself; a big progress gauge over sea-coloured bands.
-   COLOUR and TYPE: deep Keys teal ground, sand cards, flamingo-pink accent; Barlow Condensed + Barlow.
-   LAYOUT: one column on phones, two on wide screens; sticky chapter + section rail. */
+/* VOICE: a sun-faded Leonida field guide you keep on the dash: quick, warm, practical.
+   IDEA: a waterproof glovebox companion; tabs are its index tabs, the map its fold-out chart.
+   PICTURE: each tab's working thing is the picture: the chart, the checklist, the trophy case.
+   COLOUR and TYPE: deep Keys teal, sand paper, flamingo-pink accent; Barlow Condensed + Barlow.
+   LAYOUT: bottom tabs on the cover screen, a side rail and split panes when unfolded. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4efe4,#08262c);--card:light-dark(#fffaf0,#0f343c);--ink:light-dark(#10282d,#eaf4f1);
---mute:light-dark(#5b6d6f,#9fbcbc);--line:light-dark(#e2d8c4,#1d4a52);--sea:light-dark(#0b5d68,#2fb3b0);
---pink:#ff4f8b;--sand:light-dark(#ead9b0,#244c52);--ok:light-dark(#0b7a5c,#3fd6a6)}
+--mute:light-dark(#566a6c,#9fbcbc);--line:light-dark(#e2d8c4,#1d4a52);--sea:light-dark(#0b5d68,#2fb3b0);--seaInk:light-dark(#fff,#04252a);
+--pink:#ff4f8b;--sand:light-dark(#ead9b0,#244c52);--ok:light-dark(#0b7a5c,#3fd6a6);--warn:light-dark(#b3461f,#ffab7a);
+--water:light-dark(#bfe3e2,#0d3f48);--land:light-dark(#f1e6cc,#1a4a4f);--tabH:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
+ padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
-.top{background:var(--sea);color:#fff;padding:20px max(4vw,16px) 0}
-.top h1{font-size:clamp(30px,6vw,46px);font-weight:800}
-.top p{margin:4px 0 14px;opacity:.9;font-size:15px}
-.chaps{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px}
-.chap{flex:none;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:600 15px Barlow;min-height:40px}
-.chap[aria-pressed=true]{background:#fff;color:#0b5d68;border-color:#fff}
-.chap:disabled{opacity:.55}
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:18px max(4vw,16px);background:linear-gradient(var(--sea),var(--sea)) top/100% 50% no-repeat}
-.gauge{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--card) 0);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.gauge div{width:92px;height:92px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
-.gauge b{font:800 32px "Barlow Condensed";display:block}.gauge small{font-size:13px;color:var(--mute)}
-.sum{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.sum h2{font-size:22px}.sum p{margin:2px 0 8px;color:var(--mute);font-size:14px}
-.bars{display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
-.bar i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i s{display:block;height:100%;background:var(--sea)}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.rail{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px);display:flex;gap:8px;overflow-x:auto;align-items:center}
-.rail a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;padding:12px max(4vw,16px) 0;align-items:center}
-.tools input[type=search]{flex:1 1 220px;font:16px Barlow;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.tools label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
-.tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
-main{padding:8px max(4vw,16px) 60px;max-width:1240px;margin:0 auto;display:grid;gap:18px}
-@media(min-width:900px){main{grid-template-columns:1fr 1fr;align-items:start}.wide{grid-column:1/-1}}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;scroll-margin-top:64px}
-.sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
-.sh h2{font-size:26px;font-weight:800}.sh .ct{font:600 15px Barlow;color:var(--mute);font-variant-numeric:tabular-nums}
-.intro{color:var(--mute);font-size:14px;margin:0 0 10px}
-.grp{font:800 18px "Barlow Condensed";margin:14px 0 4px;color:var(--sea)}
+button,label,.it,a{touch-action:manipulation}
+button{font:inherit;color:inherit}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* app bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+.bar h1{font-size:24px;font-weight:800;flex:1}
+.bar .chip{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font:600 13px Barlow;white-space:nowrap}
+.iconbtn{flex:none;min-width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:inline-grid;place-items:center;padding:0 10px}
+.iconbtn[hidden]{display:none}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom))}
+.tab{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;font:600 12px Barlow;color:var(--mute);border-radius:12px}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=page]{color:var(--sea);background:light-dark(#e8f3f1,#123f47)}
+#view{padding:14px 14px calc(var(--tabH) + 28px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+
+/* shared */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stack{display:grid;gap:14px}
+.h{font-size:28px;font-weight:800}.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+.grp{font:800 19px "Barlow Condensed";margin:14px 0 4px;color:var(--sea)}
+.wh{font-size:14px;color:var(--mute)}.nt{font-size:13px;color:var(--mute);font-style:italic}
+.warnt{font-size:13px;color:var(--warn);font-weight:600}
 ul{list-style:none;margin:0;padding:0}
 .it{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
 .it:first-child{border-top:0}
-.box{width:28px;height:28px;border-radius:8px;border:2px solid var(--sea);display:grid;place-items:center;margin-top:2px;background:transparent;padding:0}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid var(--sea);display:grid;place-items:center;margin-top:2px}
 .box svg{opacity:0}.done .box{background:var(--sea)}.done .box svg{opacity:1}
 .done .nm{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.65}
-.nm{font-weight:600}.wh{font-size:14px;color:var(--mute)}.nt{font-size:13px;color:var(--mute);font-style:italic}
+.nm{font-weight:600}
 .tag{display:inline-block;font:600 12px Barlow;padding:1px 8px;border-radius:999px;background:var(--pink);color:#fff;margin-left:6px;vertical-align:2px;white-space:nowrap}
-.tag.soft{background:var(--sand);color:var(--ink)}
-.cn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px dashed var(--line);align-items:center}
-.cn:first-of-type{border-top:0}
-.cn .meter{grid-column:1/-1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.cn .meter s{display:block;height:100%;background:var(--pink)}
-.step{display:flex;align-items:center;gap:4px}
-.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px Barlow}
-.step input{width:4.2em;text-align:center;font:600 16px Barlow;padding:8px 2px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-.ms{grid-column:1/-1;font-size:13px;color:var(--mute)}
-.ms b{color:var(--ok)}
-.maplink{display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-weight:600;font-size:14px;text-decoration:none;margin-top:10px}
-button:focus-visible,a:focus-visible,input:focus-visible,.it:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.foot{grid-column:1/-1;font-size:13px;color:var(--mute)}
-.foot a{color:var(--sea)}
-.status{font-size:13px;color:#fff;opacity:.85;margin:0 0 6px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:92vw}
-.toast.on{transform:translate(-50%,0)}
-.toast button{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:600 15px Barlow;min-height:40px}
-.empty{color:var(--mute);font-size:14px;padding:8px 0}
-@media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:center}.sum{width:100%}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.tag.soft{background:var(--sand);color:var(--ink)}.tag.ok{background:var(--ok);color:#fff}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.pill{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px Barlow;min-height:40px;color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--sea);color:var(--seaInk);border-color:var(--sea)}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow;padding:0 14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.primary{background:var(--sea);color:var(--seaInk);border-color:var(--sea)}
+.btn.danger{background:transparent;color:#d23a5f;border-color:#d23a5f}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],input[type=text],textarea{width:100%;font:16px Barlow;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:80px;font:16px/1.4 ui-monospace,monospace}
+label.ck{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+label.ck input{width:20px;height:20px;accent-color:var(--pink)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter s{display:block;height:100%;background:var(--pink)}
+.meter.sea s{background:var(--sea)}
+.foot{font-size:13px;color:var(--mute)}
+.blur{filter:blur(6px);user-select:none}
+.reveal{border:1px dashed var(--line);background:transparent;border-radius:8px;font:600 13px Barlow;color:var(--mute);padding:4px 10px;min-height:32px}
 
-/* app additions */
-.top{padding-top:max(20px,env(safe-area-inset-top))}
-.toprow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.iconbtn{flex:none;min-width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 15px Barlow;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
-.iconbtn[hidden]{display:none}
-.overall{font-size:13px;color:var(--mute);margin-top:6px}
+/* home */
+.hero{background:var(--sea);color:#fff;border-radius:20px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+.hero .k{font:600 13px Barlow;opacity:.85}
+.hero h2{font-size:clamp(28px,6vw,40px);font-weight:800;margin:2px 0}
+.hero p{margin:0;opacity:.92;font-size:15px}
+.gauge{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+.gauge div{width:80px;height:80px;border-radius:50%;background:var(--sea);display:grid;place-items:center;text-align:center;line-height:1.1}
+.gauge b{font:800 26px "Barlow Condensed";display:block}.gauge small{font-size:11px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:grid;gap:6px;cursor:pointer}
+.tile b{font:800 26px "Barlow Condensed";font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mute)}
+.next{display:grid;gap:4px}
+.callout{border-left:4px solid var(--pink);padding:10px 12px;background:var(--card);border-radius:0 12px 12px 0}
+
+/* story */
+.mis{display:grid;grid-template-columns:32px 2.2em minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer;align-items:start}
+.mis:first-child{border-top:0}.mis .no{font:600 14px Barlow;color:var(--mute);padding-top:5px;font-variant-numeric:tabular-nums;text-align:right}
+.chh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;cursor:pointer;background:none;border:0;width:100%;text-align:left;padding:0}
+.chh h2{font-size:24px;font-weight:800}.chh .ct{font:600 14px Barlow;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* trophies */
+.tro{display:grid;grid-template-columns:32px 36px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px dashed var(--line);align-items:center;cursor:pointer}
+.tro:first-child{border-top:0}
+.cup{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px "Barlow Condensed";color:#fff}
+.cup.P{background:linear-gradient(135deg,#9fc3d6,#5f7d99)}.cup.G{background:linear-gradient(135deg,#f3c94b,#b8860b)}.cup.S{background:linear-gradient(135deg,#d9dee3,#8a949e);color:#1d2a30}.cup.B{background:linear-gradient(135deg,#d59a6a,#8b5a2b)}
+.gs{font:600 13px Barlow;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* cheats */
+.keys{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.key{width:26px;height:26px;border-radius:7px;background:var(--sand);display:grid;place-items:center;font:700 15px Barlow;color:var(--ink)}
+.howto{counter-reset:s;display:grid;gap:6px}.howto li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:15px}
+.howto li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--sea);color:var(--seaInk);display:grid;place-items:center;font:700 13px Barlow}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-top:1px dashed var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600;border-top:0}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.star{border:0;background:none;font-size:22px;color:var(--mute);min-width:44px;min-height:44px}.star[aria-pressed=true]{color:var(--pink)}
+
+/* collect (kept from the tracker) */
+.cgauge{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--line) 0)}
+.cgauge div{width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.cgauge b{font:800 24px "Barlow Condensed";display:block}.cgauge small{font-size:11px;color:var(--mute)}
+.csum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.bars{display:grid;gap:6px;margin-top:8px}
+.cbar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px}
+.cbar i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.cbar i s{display:block;height:100%;background:var(--sea)}
+.cbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.sh h2{font-size:24px;font-weight:800}.sh .ct{font:600 14px Barlow;color:var(--mute);font-variant-numeric:tabular-nums}
+.cn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px dashed var(--line);align-items:center}
+.cn .meter{grid-column:1/-1}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:600 22px Barlow}
+.step input{width:4.2em;text-align:center;font:600 16px Barlow;padding:8px 2px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.ms{grid-column:1/-1;font-size:13px;color:var(--mute)}.ms b{color:var(--ok)}
+.csections{display:grid;gap:14px}
+
+/* map */
+.mapwrap{display:grid;gap:12px}
+.mapbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--water);height:min(64vh,560px);touch-action:none;user-select:none;-webkit-user-select:none}
+.mapbox>svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.mapbox.adding>svg{cursor:crosshair}
+.mapctl{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.mapctl button{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 20px Barlow;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mapctl button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.maphint{position:absolute;left:10px;bottom:10px;right:64px;font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:10px;padding:6px 10px}
+.pin{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;min-height:36px;padding:6px 10px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pinlist button{width:100%;text-align:left;border:0;background:none;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
+.pinlist li:first-child button{border-top:0}
+
+/* dialogs & toast */
 dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(560px,94vw);max-height:88vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(4,20,24,.55)}
 .dlg{padding:20px;display:grid;gap:16px;overflow:auto;max-height:88vh}
-.dlg h2{font-size:28px;font-weight:800}
-.dlg h3{font-size:19px;color:var(--sea)}
-.dlg p{margin:4px 0;color:var(--mute);font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Barlow;padding:0 14px}
-.btn.primary{background:var(--sea);color:#fff;border-color:var(--sea)}
-.btn.danger{background:transparent;color:#d23a5f;border-color:#d23a5f}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:600 15px Barlow;padding:0 14px}
-.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
-textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.dlg h2{font-size:28px;font-weight:800}.dlg h3{font-size:19px;color:var(--sea)}.dlg p{margin:4px 0;color:var(--mute);font-size:14px}
 .msg{font-size:14px;color:var(--ok);min-height:1.2em}
-.chip{display:inline-block;font:600 12px Barlow;padding:1px 8px;border-radius:999px;background:var(--sand);color:var(--ink);margin-left:6px;vertical-align:2px}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabH) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,40px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s,opacity .25s,visibility .25s;z-index:30;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast button{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:600 15px Barlow;min-height:40px;white-space:nowrap}
+.toast button[hidden]{display:none}
+.view-in{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.view-in{animation:none}}
 
-/* ---- iPhone Duo: outer cover screen, inner unfolded screen, hinge and stand mode ---- */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{-webkit-tap-highlight-color:transparent;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-button,.it,.chap,label{touch-action:manipulation}
-textarea{font-size:16px}
-.rail{top:env(safe-area-inset-top)}
-main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
-.toast{bottom:calc(18px + env(safe-area-inset-bottom))}
-section{scroll-margin-top:calc(64px + env(safe-area-inset-top))}
-.side{display:block}
-
-/* Outer (cover) display: compact, one-handed */
+/* ---------- iPhone Duo: cover screen ---------- */
 @media (max-width:400px){
-  .top{padding-left:14px;padding-right:14px}
-  .top h1{font-size:26px}
-  .top>p{display:none}
-  .iconbtn{padding:0 10px;font-size:14px}
-  .hero{grid-template-columns:84px minmax(0,1fr);justify-items:stretch;gap:12px;padding:12px 14px}
-  .gauge{width:84px;height:84px}.gauge div{width:66px;height:66px}.gauge b{font-size:22px}.gauge small{font-size:11px}
-  .sum{padding:10px}.sum h2{font-size:19px}.sum p{font-size:13px;margin-bottom:4px}
-  .bars,.overall{display:none}
-  .tools{padding:10px 14px 0;gap:4px 12px}
-  .tools input[type=search]{flex-basis:100%}
-  main{padding-left:12px;padding-right:12px}
-  section{padding:12px;border-radius:14px}
-  .sh h2{font-size:22px}
-  .cn{grid-template-columns:minmax(0,1fr)}
-  .step{justify-content:flex-end}
+  .bar h1{font-size:21px}.bar .chip{display:none}
+  #view{padding-left:10px;padding-right:10px}
+  .card{padding:12px;border-radius:14px}
+  .hero{padding:14px;gap:12px}.gauge{width:84px;height:84px}.gauge div{width:64px;height:64px}.gauge b{font-size:21px}
+  .tab{font-size:11px}
+  .tro{grid-template-columns:30px 32px minmax(0,1fr)}.tro .gs{grid-column:3}
+  .cn{grid-template-columns:minmax(0,1fr)}.step{justify-content:flex-end}
+  .cbar{grid-template-columns:6em minmax(0,1fr) 3.4em}
 }
 
-/* Inner (unfolded) display and other wide screens: summary panel + list */
+/* ---------- unfolded / wide: side rail + split panes ---------- */
 @media (min-width:640px){
-  body{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);grid-template-areas:"top top" "side rail" "side main";align-items:start}
-  .top{grid-area:top}
-  .side{grid-area:side;position:sticky;top:env(safe-area-inset-top);max-height:100dvh;overflow:auto;border-right:1px solid var(--line);padding-bottom:16px}
-  .hero{grid-template-columns:1fr;justify-items:center;background:none;padding:18px 16px 6px}
-  .sum{width:100%;box-shadow:none;border:1px solid var(--line)}
-  .tools{padding:10px 16px 0;flex-direction:column;align-items:stretch;gap:2px}
-  .tools input[type=search]{flex:none}
-  .rail{grid-area:rail;padding:8px 16px}
-  main{grid-area:main;padding:12px 16px 60px;grid-template-columns:minmax(0,1fr)}
-  .wide{grid-column:auto}
+  :root{--tabH:0px}
+  body{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100dvh}
+  .bar{grid-column:1/-1}
+  .tabs{position:sticky;top:calc(64px + env(safe-area-inset-top));align-self:start;grid-row:2;grid-template-columns:1fr;gap:4px;border-top:0;border-right:1px solid var(--line);height:calc(100dvh - 64px - env(safe-area-inset-top));align-content:start;padding:10px 8px}
+  .tab{min-height:62px;font-size:13px}
+  #view{grid-row:2;grid-column:2;width:100%;padding:18px 20px 40px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .toast{bottom:calc(18px + env(safe-area-inset-bottom))}
 }
-@media (min-width:1100px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+@media (min-width:900px){
+  .mapwrap{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}
+  .mapbox{height:calc(100dvh - 120px)}
+  .mapside{max-height:calc(100dvh - 120px);overflow:auto}
+  .collect{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:16px;align-items:start}
+  .collect .cside{position:sticky;top:84px}
+}
 
-/* Unfolded with a visible hinge: summary on one panel, list on the other */
+/* unfolded with a visible hinge: put each pane on its own side of the fold */
 @media (horizontal-viewport-segments:2){
-  body{grid-template-columns:env(viewport-segment-width 0 0) minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))}
-  .side{max-width:none}
+  body{display:block}
+  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;grid-template-columns:repeat(6,minmax(0,1fr));border-right:0;border-top:1px solid var(--line);padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  :root{--tabH:64px}
+  #view{max-width:none;padding:0 0 calc(var(--tabH) + 20px)}
+  .split,.mapwrap,.collect{display:grid;grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))}
+  .split>*,.mapwrap>*,.collect>*{padding:14px}
+  .mapbox{height:calc(100dvh - 150px)}
 }
-/* Stand / tabletop posture: summary on the top half, scrolling list on the bottom */
+/* stand / tabletop: top half shows, bottom half scrolls */
 @media (vertical-viewport-segments:2){
-  body{display:block;height:100dvh;overflow:hidden}
-  .top{display:none}
-  .side{position:fixed;inset:0 0 auto 0;height:env(viewport-segment-height 0 0);overflow:auto;border:0}
-  .hero{grid-template-columns:auto minmax(0,1fr);justify-items:stretch}
-  .rail{position:fixed;left:0;right:0;top:env(viewport-segment-top 0 1)}
-  main{position:fixed;left:0;right:0;bottom:0;top:calc(env(viewport-segment-top 0 1) + 56px);overflow:auto}
+  .mapwrap{grid-template-columns:1fr}
+  .mapbox{height:calc(env(viewport-segment-height 0 0) - 70px)}
+  .mapside{max-height:none}
 }
+
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="toprow">
-    <h1>GTA VI Collection Tracker</h1>
-    <div class="row">
-      <button class="iconbtn" id="install" type="button" hidden>Install</button>
-      <button class="iconbtn" id="openSettings" type="button" aria-label="Settings and backup">Settings</button>
-    </div>
-  </div>
-  <p>Tick things off as you find them. Each chapter lists its missables first, then what opens up. Anytime holds the rest.</p>
-  <div class="chaps" id="chaps" role="group" aria-label="Chapter"></div>
+<header class="bar">
+  <h1>Leonida Companion</h1>
+  <span class="chip" id="chip"></span>
+  <button class="iconbtn" id="openSettings" type="button" aria-label="Settings and backup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
-<aside class="side" id="side">
-<div class="hero">
-  <div class="gauge" id="gauge" style="--p:0"><div><span><b id="pct">0%</b><small id="pctl">checklist</small></span></div></div>
-  <div class="sum"><h2 id="chTitle">Chapter 1</h2><p id="chSub"></p><div class="bars" id="bars"></div><div class="overall" id="overall"></div></div>
-</div>
-<div class="tools">
-  <input type="search" id="q" placeholder="Search items or places" aria-label="Search">
-  <label><input type="checkbox" id="hide"> Hide collected</label>
-  <label><input type="checkbox" id="missOnly"> Missables only</label>
-</div>
-</aside>
-<nav class="rail" id="rail" aria-label="Sections"></nav>
-<main id="main"></main>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<main id="view" class="view-in"></main>
 
 <dialog id="settings" aria-labelledby="setTitle">
   <div class="dlg">
-    <div class="toprow"><h2 id="setTitle">Settings</h2><button class="btn" type="button" data-close>Done</button></div>
-    <div>
-      <h3>Game edition</h3>
-      <p>Standard hides Ultimate Edition content (Wyman's cars, the bonus boat).</p>
-      <div class="seg" id="edition" role="group" aria-label="Game edition">
-        <button type="button" data-ed="std">Standard</button><button type="button" data-ed="ue">Ultimate</button>
-      </div>
-    </div>
-    <div>
-      <h3>Back up your progress</h3>
-      <p>Progress lives in this browser. Save a backup before clearing site data or switching phones.</p>
-      <div class="row"><button class="btn primary" type="button" id="dl">Download backup file</button><button class="btn" type="button" id="copy">Copy backup code</button></div>
-    </div>
-    <div>
-      <h3>Restore</h3>
-      <p>Choose a backup file, or paste a backup code and tap Restore.</p>
-      <div class="row"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Choose file<input type="file" id="file" accept="application/json,.json" hidden></label></div>
+    <div class="row" style="justify-content:space-between"><h2 id="setTitle">Settings</h2><button class="btn" type="button" data-close>Done</button></div>
+    <div><h3>Spoilers</h3><label class="ck"><input type="checkbox" id="spoil"> Spoiler shield: blur upcoming mission names and hidden trophies</label></div>
+    <div><h3>Game edition</h3><p>Standard hides Ultimate Edition content (Wyman's cars, the bonus boat).</p>
+      <div class="row" id="edition"><button class="pill" type="button" data-ed="std">Standard</button><button class="pill" type="button" data-ed="ue">Ultimate</button></div></div>
+    <div><h3>Back up your progress</h3><p>Everything is saved in this browser. Back up before clearing site data or switching phones.</p>
+      <div class="row"><button class="btn primary" type="button" id="dl">Download backup file</button><button class="btn" type="button" id="copy">Copy backup code</button></div></div>
+    <div><h3>Restore</h3><p>Choose a backup file, or paste a backup code and tap Restore. Backups from the old tracker work too.</p>
+      <div class="row"><label class="btn" style="cursor:pointer">Choose file<input type="file" id="file" accept="application/json,.json" hidden></label></div>
       <textarea id="code" aria-label="Backup code" placeholder="Paste a backup code here"></textarea>
-      <div class="row"><button class="btn" type="button" id="restore">Restore from code</button></div>
-    </div>
-    <div>
-      <h3>Start over</h3>
-      <div class="row" id="resetRow"><button class="btn danger" type="button" id="reset">Reset all progress</button></div>
-    </div>
+      <div class="row" style="margin-top:8px"><button class="btn" type="button" id="restore">Restore from code</button></div></div>
+    <div><h3>Start over</h3><div class="row" id="resetRow"></div></div>
     <p class="msg" id="msg" role="status"></p>
-    <p>Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Data version <span id="dver"></span>.</p>
+    <p>Unofficial fan project, not affiliated with Rockstar Games or Take-Two. No game assets are used; the map is an original schematic. Content updated <span id="dver"></span>.</p>
   </div>
 </dialog>
-
-<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tact" type="button">Undo</button></div>
 <script>
 // Tracker data. Edit this file to fix or add items; keep ids stable so saved progress carries over.
 window.TRACKER = {
@@ -1067,190 +1085,706 @@ window.TRACKER = {
   ]
  }
 };
+
+</script>
+<script>
+// Companion content: story, trophies, 100%, cheats, money, radio, side strands, map.
+// Sourced from launch-week community guides (Dec 2026). Keep ids stable: saved progress is keyed on them.
+window.CONTENT = {
+updated: "2026-12-03",
+
+/* ---------- Story ---------- */
+chapters: [
+ {id:"ch1", n:1, name:"Just Like Paradise", where:"Leonida Keys", lead:"Almost all Jason."},
+ {id:"ch2", n:2, name:"Paradise Lost", where:"Port Gellhorn, Kelly County", lead:"Lucia until Coffee Break, then switch freely."},
+ {id:"ch3", n:3, name:"Tits Ass Drug Money", where:"Vice City", lead:"Most Strangers & Freaks strands start here."},
+ {id:"ch4", n:4, name:"Vice City, Baby!", where:"Vice City", lead:"The second story heist, and three timed runs."},
+ {id:"ch5", n:5, name:"Top of the World, Ma", where:"Vice City", lead:"The game warns you before the point of no return. Save first."}
+],
+missions: {
+ ch1:[["Prologue"],["Gone Fishing","Trophy: Just Like Paradise"],["Gear Up"],["Just A Scratch"],["Lab Fees"],["Unwanted Attention"],["Pipework"],["Hey Arnold!"],
+  ["Island Dreams","Kenton's shipwreck diving unlocks after this"],["Feng Shui"],["Coming Home","Finish all house repairs before starting this","warn"],["Buck Me"],["Clean Up After Donnie"],
+  ["Down to Earth","Afterwards, talk to Lucia inside for the balcony meditation (missable)","warn"],["Clear Skies"],["Day Release"],["Swamped"],["Recalibration"],["Tourist Trap"],["Home Sweet Home"],
+  ["Discharge Time","Ends Chapter 1. Grab Jason's-house magazines first","warn"]],
+ ch2:[["What's in the Bag?"],["Ambulance Chaser"],["Just Moved In"],["Girls' Trip"],["Moses","Moses buys stolen cars in Port Gellhorn from here on"],["Daily Driver"],["Slam Dunk"],
+  ["Breakfast Run","Trophy: Trust"],["Coffee Break","You can switch between Jason and Lucia after this"],["Afternoon Delight"],
+  ["Checking Out","Needs $15,000 banked. The motel closes for good: grab its cards and magazines first","warn"]],
+ ch3:[["Welcome to Vice City"],["Dealer's Choice"],["Meet the Heders"],["Dubious Provenance"],["Mami Knows Best"],["South Leonida Real Estate"],["Here, Kitty Kitty"],["Car Service"],["Top Billing"],["Boobie Time"],
+  ["First Impressions"],["Caught Slipping"],["Crosstown Traffic"],["Credit Check"],["Steal the Zorrusso for Randy"],["Sinfrontera National Bank"],["Security Expert"],["Ride or Die"],["Company Property"],["The Missing Link"],
+  ["Safe Word"],["Cooties"],["Bricked Up"],["Hidden Charges"],["The Cartel Heist","Trophies: Break the Bank, Vice City, Baby!"]],
+ ch4:[["Ocean Beach"],["Another Life"],["Company Cars"],["Lawyer Up"],["Party Hard"],["Heavy Lifting"],["Photo/Shoot"],["Making Gainz"],["Watch It"],["Cash Injections"],["Amateur Hour"],["Dirty Work"],
+  ["Too Much Baggage"],["Adventures in Babysitting"],["Fresh Evidence"],["Power Play"],["Child's Play","Trophy: Family Matters"],["Headliners","Trophy: DWNFALL"],["Close Surveillance"],["Delivery Method"],
+  ["Team Building"],["Fully Catered"],["VCIA Takedown","Trophy: Hi-Jacked"],["Sunset","Trophy: Top Of The World, Ma"]],
+ ch5:[["Bird in the Hand"],["Taking Liberties"],["VC Baby"],["Doggie Bag"],["Operation Savage Glory","Trophy: Snow Storm"],["Protective Custody"],
+  ["Final mission","Name withheld by guides. Trophy: You Gotta Know When to Get Off. You return to free roam afterwards","warn"]]
+},
+strands: [
+ {id:"s-andy", t:"Andy", who:"Lucia", n:"Final mission: trophy Road to Rehabilitation."},
+ {id:"s-kenton", t:"Kenton", who:"", n:"Shipwreck treasure hunts. Final mission: trophy This Was No Boat Accident. 5 of 7 sets count for 100%."},
+ {id:"s-billy", t:"Billy", who:"", n:"Opens in Chapter 2. Final mission: trophy The Lone Rider."},
+ {id:"s-randy", t:"Randy", who:"", n:"High-end vehicle deliveries from Chapter 3. Final mission: trophy Supply & Demand."},
+ {id:"s-tyrone", t:"Tyrone", who:"Jason", n:"Final mission: trophy Spin On This!"},
+ {id:"s-bret", t:"Bret", who:"Jason", n:"Hunting. A unique animal earns Fair Game; all 15 target decks count for 100%."},
+ {id:"s-pete", t:"Pilot Pete", who:"Jason", n:"Three timed delivery runs in Chapter 4, $20,000 each if all seven packages land in time."},
+ {id:"s-cal", t:"Cal", who:"", n:"Beat him in a fishing challenge for Baited My Tackle."}
+],
+
+/* ---------- Trophies: [id, name, grade, G, how, hidden, linkedMission] ---------- */
+trophies: [
+ ["vgp","Vice Got a Price!","P",0,"Unlock every other trophy",0],
+ ["alr","A Long Road","G",100,"Reach 100% completion",0],
+ ["ygk","You Gotta Know When to Get Off","G",50,"Complete the final story mission",1,"ch5-7"],
+ ["cs","Cunning Stunts","S",40,"Complete 250 stunts",0],
+ ["sho","The Shootist","S",40,"Win gold in all 42 Shooting Range challenges",0],
+ ["mw","Maximum Withdrawal","S",40,"Rob 5 bank vaults and escape",0],
+ ["saf","Strangers & Freaks","S",30,"Complete 8 stranger mission strands",0],
+ ["dtd","Don't Touch My Deck","S",30,"Complete 3 collectible card sets",0],
+ ["wnk","You WAiNKer!","S",30,"Scan 100 locations with the WAiNK app",0],
+ ["mon","Master of None","B",20,"Try each of the 9 activity types once",0],
+ ["tf","Top Fun","B",15,"Win a drone race at all 14 locations",0],
+ ["eck","Earn Cash, Not Kudos","B",20,"Win 20 different races",0],
+ ["bmt","Baited My Tackle","B",10,"Beat Cal in a fishing challenge",0],
+ ["sf","Stick Fiddler","B",10,"Finish an arcade game",0],
+ ["pma","Positive Mental Attitude","B",10,"Meditate at every meditation spot in Leonida",0],
+ ["olt","One Last Thing","B",5,"Complete 50 challenges",0],
+ ["ht","Hot Together","B",20,"Lose a 4-star Wanted level with your partner",0],
+ ["rt","Retail Therapy","B",20,"Rob 3 shops in a row with your partner without losing your Wanted level",0],
+ ["wig","Whip It Good","B",20,"Discover 100 vehicles",0],
+ ["gs","Gunslinger","B",10,"Take down 5 enemies in one use of Combat Focus",0],
+ ["snk","Sneakthief","B",10,"Rob a jewelry store without being detected",0],
+ ["cbp","A Classic Blitz Play","B",10,"Rob an armored truck and escape",0],
+ ["gts","The Goodtime State","B",20,"Explore every part of Leonida",0],
+ ["pc","Pest Control","B",20,"Rob an illegal operation belonging to each gang",0],
+ ["dod","Dime on the Dollar","B",20,"Launder $250,000 in marked bills through your contacts",0],
+ ["tys","Treat Yo Self","B",15,"Spend $100,000 across all shops",0],
+ ["lb","Little Boxes","B",15,"Buy every garage property",0],
+ ["ots","On the Spot","B",15,"Register 10 vehicles on the Scooter Bros app",0],
+ ["jlp","Just Like Paradise","B",5,"Complete Gone Fishing",1,"ch1-2"],
+ ["pl","Paradise Lost","B",20,"Complete Chapter 1",1,"ch1-21"],
+ ["tadm","Tits Ass Drug Money","B",20,"Complete Chapter 2",1,"ch2-11"],
+ ["vcb","Vice City, Baby!","B",20,"Complete Chapter 3",1,"ch3-25"],
+ ["totw","Top Of The World, Ma","B",20,"Complete Chapter 4",1,"ch4-24"],
+ ["tru","Trust","B",10,"Complete Breakfast Run",1,"ch2-8"],
+ ["btb","Break the Bank","B",25,"Complete The Cartel Heist",1,"ch3-25"],
+ ["fm","Family Matters","B",15,"Complete Child's Play",1,"ch4-17"],
+ ["dwn","DWNFALL","B",15,"Complete Headliners",1,"ch4-18"],
+ ["hj","Hi-Jacked","B",25,"Complete VCIA Takedown",1,"ch4-23"],
+ ["ss","Snow Storm","B",25,"Complete Operation Savage Glory",1,"ch5-5"],
+ ["rtr","Road to Rehabilitation","B",15,"Finish Andy's final stranger mission",1],
+ ["nba","This Was No Boat Accident","B",15,"Finish Kenton's final mission",1],
+ ["tlr","The Lone Rider","B",15,"Finish Billy's final stranger mission",1],
+ ["sad","Supply & Demand","B",20,"Finish Randy's final mission",1],
+ ["sot","Spin On This!","B",15,"Finish Tyrone's final mission",1],
+ ["fg","Fair Game","B",15,"Hunt a unique animal for Bret",1],
+ ["cmi","Catch Me If You Can","B",10,"Make an unscheduled departure from VCIA",1],
+ ["ct","Challenging Tank","B",10,"A secret involving a Rhino tank",1],
+ ["itb","In The Beginning…","B",5,"Enjoy a cocktail with a view on Ocean Beach",1],
+ ["co","Capital Offense","B",5,"Smash your way out of a vehicle showroom",1],
+ ["lgb","Let's Go Bowling","B",5,"Follow through at Kolt & Associates' bowling alley",1],
+ ["pb","Personal Best","B",5,"Not yet confirmed. Hint: a partnership with mass appeal",1],
+ ["asl","Actions Speak Louder","B",5,"Not yet confirmed. Hint: choices with consequences",1],
+ ["blg","Bad Luck, I Guess","B",5,"Not yet confirmed. Hint: a second attempt",1],
+ ["tio","The Truth Is Out There","B",5,"Find and interact with the UFO event in Leonida",1],
+ ["tp","Ten Pin","B",5,"Bowl someone over with a melee drive-by",1]
+],
+
+/* ---------- 100% completion: [line, requirement, weight%] ---------- */
+hundred: [
+ {g:"Story & Tasks", rows:[["Story Completion","Finish the story",50],["Optional Tasks Completed","100",6],["Gang Operations Cleared","39 of 39",3],["Bank Jobs Fully Completed","22 of 22",2],
+  ["Payday Loan Jobs Fully Completed","7 of 7",2],["Smash 'N' Grabs Fully Completed","34 of 35",2],["Stick Ups Fully Completed","50 of 91",2],["Narcotics Fenced","$100,000",2],
+  ["Jewelry Fenced","$100,000",2],["Marked Bills Fenced","$250,000",2],["Vaults Hit","8 of 8",2],["Vehicles Fenced","$200,000",2]]},
+ {g:"Exploration & Activities", rows:[["Kenton Sets Completed","5 of 7",1],["Collectible Card Sets Found","15 of 18",1],["WAiNK Locations Scanned","100",1],["Underwater Discoveries Found","33 of 33",1],
+  ["Magazines, Books & Comics Found","30 of 34",1],["Meditation Spots Completed","15 of 18",1],["Cocaine Flamingos Destroyed","100 of 125",1],["Unique Playlists Completed","2 of 2",1],
+  ["Discovered Styles","70 of 79",1],["Unique Races Won","30 of 40",1],["Race Challenge Gold Medals","10 of 13",1],["Shooting Range Gold Medals","42 of 42",1],["Video Games Played","4 of 4",1],
+  ["Pool Opponents Defeated","5 of 7",1],["Mini Golf Locations Played","2 of 3",1],["Basketball Hoops","90 of 100",1],["Drone Time Trials Completed","42 of 42",1],["Stunts Completed","300 of 397",1],
+  ["Challenges Completed","70 of 80",1],["Bret's Target Decks","15 of 15",1]]},
+ {g:"Discovery", rows:[["Base Model Vehicles Scanned","200 of 277",1],["Standard Issue Weapons Found","50 of 66",1],["Animals Studied","100 of 255",1]]}
+],
+
+/* ---------- Cheats: [cat, name, effect, code (U D L R) or "", unlock] ---------- */
+cheatHow: ["Press Up on the D-pad to open your phone","Hold L1 (PS5) or LB (Xbox)","Press R1 (PS5) or RB (Xbox)","Enter the D-pad sequence"],
+cheats: [
+ ["Player","$250,000","Grants $250,000","URDLULDR","Finish the story"],
+ ["Player","Drunk","Makes you and your partner drunk","","Spend $2,500 on alcohol"],
+ ["Player","Raise Heat Level","Raises heat level across the map","LDRDUDU","Lose a 3-star wanted level 25 times"],
+ ["Player","Raise Wanted Level","Raises wanted level across the map","","Lose a 3-star wanted level 50 times"],
+ ["Player","Unlimited Focus","Focus never runs out","DUUDUDUDUR","Finish the story"],
+ ["Player","No Fall Damage","Immunity to fall damage","","Survive a 40ft freefall 20 times"],
+ ["Player","Parachute","Adds a parachute to your loadout","","Complete 50 skydives or BASE jumps from 300ft+"],
+ ["Player","Body Armor","Adds body armour to your loadout","DULUUUUUDD","Complete 100 workouts"],
+ ["Player","Repair Vehicle","Fully repairs your current vehicle","","Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway"],
+ ["Player","Unlimited Nitrous","Nitrous and fuel never run out","","Complete 50 stunt jumps"],
+ ["Combat","Max Ammo","Fills all ammo","DURDLLUUDL","Win 25 bronze or better at shooting ranges"],
+ ["Combat","Infinite Ammo","Ammo never runs out","DURDLLUDDD","Win 25 silver or better at shooting ranges"],
+ ["Combat","No Reload","Infinite ammo, no reloading","DURDLLUDDU","Win 25 gold medals at shooting ranges"],
+ ["Combat","All Explosive Weapons","All explosive weapons, full ammo","","Throw 100 grenades"],
+ ["Combat","Incendiary Ammo","All ammo is incendiary","","Burn 100 enemies with fire damage"],
+ ["Combat","Exploding Bottles","Bottles explode when damaged","","Throw 100 molotovs"],
+ ["Combat","Explosive Shotgun","Mason & Keen Shortstraw with explosive shells","","Hit 100 enemies with explosive damage"],
+ ["Combat","Hauners H-AT","Adds a Hauners H-AT","","Blow up 100 vehicles"],
+ ["Combat","Attack Force","Bullets and melee launch targets","DULLRDDUD","Finish the story"],
+ ["Combat","Exploding Balls","Sports balls explode on impact","DULLRDDUR","Hit 20 enemies with explosive damage"],
+ ["Combat","Vehicle Force","Vehicle hits launch targets","DULLRDLUD","Kill 25 enemies with a vehicle (civilians count)"],
+ ["Vehicle","Interstate Ambulance","Spawns vehicle","","Discover it in the Progress menu"],
+ ["Vehicle","Airboat 09","Spawns vehicle","","Complete 5 survival challenges"],
+ ["Vehicle","Bravado Banshee","Spawns vehicle","","Complete all combat challenges"],
+ ["Vehicle","Tuff BMX","Spawns vehicle","","Complete 5 fitness challenges"],
+ ["Vehicle","Maibatsu Boomazoom","Spawns vehicle","LURDLLUL","Complete 5 shopping challenges"],
+ ["Vehicle","Nagasaki Carbon RS","Spawns vehicle","","Complete all exploration challenges"],
+ ["Vehicle","'65 Vapid Dominator","Spawns vehicle","","Complete all fitness challenges"],
+ ["Vehicle","Progen Emerus","Spawns vehicle","","Complete all vehicle challenges"],
+ ["Vehicle","Inflatable Flamingo","Spawns vehicle","","Destroy 50 cocaine flamingos"],
+ ["Vehicle","MTL Pumper","Spawns vehicle","LURDLRRU","Unknown"],
+ ["Vehicle","Vapid Stanier G2 Taxi","Spawns vehicle","","Complete 5 sports challenges"],
+ ["Vehicle","Hauners P-996 Lazer","Spawns vehicle","","Complete all challenges"],
+ ["Vehicle","HVY Bulldozer","Spawns vehicle","LURDLRRD","Discover it in the Progress menu"],
+ ["Vehicle","Lapwing Mallard","Spawns vehicle","","Complete 5 vehicle challenges"],
+ ["Vehicle","Brimstone Golfer","Spawns vehicle","","Complete all sports challenges"],
+ ["Vehicle","Hauners Rhino Tank","Spawns vehicle","","Complete all survival challenges"],
+ ["Vehicle","Maibatsu Sanchez","Spawns vehicle","","Complete 5 criminal challenges"],
+ ["Vehicle","Nagasaki Sea Sparrow","Spawns vehicle","","Complete 5 exploration challenges"],
+ ["Vehicle","Speeder 700 GT","Spawns vehicle","","Complete 5 combat challenges"],
+ ["Vehicle","Truffade Thrax","Spawns vehicle","","Complete all shopping challenges"],
+ ["Vehicle","Western Zombie Bobber","Spawns vehicle","","Complete all criminal challenges"],
+ ["Environment","Move Time Forward","Advances time of day","","Find 10 collectible watches"],
+ ["Environment","Pause Time of Day","Pauses time of day","","Find 20 collectible watches"],
+ ["Environment","Cycle Weather","Cycles weather","DRUDRUR","Finish the story"],
+ ["Filter","Golden Hour","Golden filter, widescreen","","Spend 4 hours holding hands"],
+ ["Filter","Powdered Sugar","Whitened world with sparkles","","Scan all space debris with WAiNK"],
+ ["Filter","Pinhole","Pinhole camera look","","Clear 25 gang operations with your partner"],
+ ["Filter","Neon Jungle","Neon highlights","","Discover all 16 Girlypop Vehicles"],
+ ["Filter","Yesteryear","Black-and-white CRT look","","Discover the Ridgeway"],
+ ["Filter","Cataclysm","Murky smoke fills the world","DDURRULLRR","Discover Martha's Vamos in the Progress menu"],
+ ["Filter","Videotape","Videotape look","","Complete 50 activities with your partner"],
+ ["Filter","Dark Mirror","World flipped upside down and black","","Make $500,000 selling vehicles"],
+ ["Filter","Migraine","Blurred, distorted look","","Survive 6 minutes at a 6-star wanted level"],
+ ["Filter","Dollhouse","Vivid, narrow aspect ratio","DDURRULLDR","Spend 8 hours with your partner"],
+ ["Filter","Bubblegum","Purple and yellow with sparkles","","Find all 24 Vice City Flamingo collectible cards"],
+ ["Filter","Fast Forward","Motion blur, faster clouds","","Complete 50 meditations"],
+ ["Filter","Fisheye","Fisheye lens look","","Catch 100 fish"],
+ ["Filter","Faded Glory","Colour CRT look","DDURRULLLR","Rob 50 stores with your partner"],
+ ["Filter","Pixel Art","Pixelated look","","Make $250,000 selling collectibles"],
+ ["Filter","Hellscape","Red and orange with heat haze","","Steal 100 cop vehicles"]
+],
+
+/* ---------- Money by stage ---------- */
+money: [
+ {when:"Chapter 1", items:[["Sell sunken treasure","$200–$2,600 per piece","Kenton buys what you dive up after Island Dreams."],["Rob gang hideouts","Varies","Sell the valuables you take. Deposit cash often so a bust or death doesn't cost you."]]},
+ {when:"Chapter 2", items:[["Sell stolen cars to Moses","$1,000–$4,000 per car","His garage is in Port Gellhorn. Untracked cars only."],["Bank $15,000 early","Needed","Checking Out won't start until you have it."]]},
+ {when:"Chapter 3", items:[["Jewelry jobs","High","Also counts toward Sneakthief if undetected."],["Randy's high-end deliveries","High","Steal specific cars to order."]]},
+ {when:"Chapter 4+", items:[["Bank vaults","Up to $200,000 per job","The most profitable method. 8 vaults count for 100%, 5 for Maximum Withdrawal."],["Pilot Pete's timed runs","$20,000 each","Three runs; all seven packages must land before the clock runs out."]]},
+ {when:"Anytime", items:[["Story missions","Steady","Each chapter adds new money schemes."],["Treat Yo Self & Little Boxes","Costs money","Save big purchases for later so the story isn't cash-blocked."]]}
+],
+
+/* ---------- Radio ---------- */
+radio: [["AfroBank FM","African"],["Back Country Radio","Country"],["The Chamber 106.6","Metal"],["Circoloco Records Radio","Electronic"],["Cocoteo FM","Latin"],["Dirty South Classics","Rap"],
+ ["Emotion 98.3","Power ballads"],["Flash FM","Pop"],["Gloriana Blues Radio","Blues"],["Honey FM","R&B"],["Kaleidoscope FM","Synth-pop"],["Leonida Jazz Radio","Jazz"],["Radio La Ola","Salsa"],
+ ["Radio On-U","Reggae"],["Stockyard FM","Party, electronica"],["Symphony FM","Classical"],["The Wipe","Talk"],["VCRR","Trap"],["Vice City FM","1980s"],["V-Rock","Rock"],["WKTT","Talk"],["Worldwide FM","House"]],
+
+tips: [
+ ["No mission replay","Make a manual save as each chapter starts and before chapter-ending missions."],
+ ["Cheats cost trophies","Cheats unlock after the story. Using one disables trophies and saving for that session."],
+ ["Nothing on 100% is missable","The checklist appears under Progress › Stats › 100% Completion after the story; earlier progress counts."],
+ ["Meditate twice","Ordinary meditation spots count once for Jason and once for Lucia."],
+ ["Keep WAiNK open","Scans, magazine tattoos and vehicles all add up while you explore."],
+ ["Start the long grinds early","The Shootist, Cunning Stunts, You WAiNKer! and Maximum Withdrawal take the longest."]
+],
+
+/* ---------- Map (schematic, 600 x 900) ---------- */
+regions: [
+ {id:"kalaga", lx:335, ly:195, t:"Mount Kalaga National Park", c:"Lummox County", x:250, y:120, col:"#6f9b5a"},
+ {id:"gellhorn", lx:250, ly:245, t:"Port Gellhorn", c:"Kelly County", x:115, y:250, col:"#c7a15a"},
+ {id:"ambrosia", t:"Ambrosia", c:"", x:330, y:300, col:"#b9a37a"},
+ {id:"leonard", lx:450, ly:480, t:"Leonard County", c:"East coast", x:470, y:430, col:"#8fb2a0"},
+ {id:"grass", t:"Grassrivers", c:"", x:310, y:590, col:"#5f9d7c"},
+ {id:"vice", lx:430, ly:735, t:"Vice City", c:"Vice-Dale County", x:470, y:650, col:"#e07a9a"},
+ {id:"keys", lx:175, ly:800, t:"Leonida Keys", c:"Mariana County", x:330, y:820, col:"#4fb8b4"}
+],
+pins: [
+ {id:"p-jhouse", t:"Jason's house", cat:"story", r:"keys", x:300, y:800, ch:"ch1", d:"Peach Palm Drive, Key Lento. Five missable reads, five repairs and the balcony meditation.", ids:["m-ashes","m-body","m-lethal","m-orca","m-hook","med-1","r-stairs","r-roof","r-rail","r-wall","r-paint"]},
+ {id:"p-kenton", t:"Kenton's dive shop", cat:"shop", r:"keys", x:318, y:812, ch:"ch1", d:"Key Lento. Sell treasure here; diving unlocks after Island Dreams."},
+ {id:"p-247", t:"247 store, Sunbelt Hwy", cat:"collect", r:"keys", x:285, y:812, d:"Backup copy of Off the Hook: Reel Talk.", ids:["m-hook"]},
+ {id:"p-ocio", t:"Nuestra Señora del Ocio", cat:"wreck", r:"keys", x:350, y:790, ch:"ch1", d:"East of Key Lento, past the island northeast of Kenton's shop. 10 doubloons.", cnt:"c-ocio"},
+ {id:"p-noche", t:"Nuestra Señora de la Noche", cat:"wreck", r:"keys", x:330, y:845, ch:"ch1", d:"Southeast of Key Lento's southern tip.", grp:"noche-"},
+ {id:"p-laxa", t:"Nuestra Señora de la Ética Laxa", cat:"wreck", r:"keys", x:300, y:870, ch:"ch1", d:"Farther south, off Abismo Key.", grp:"laxa-"},
+ {id:"p-luj", t:"Nuestra Señora Lujuriosa", cat:"wreck", r:"keys", x:430, y:850, ch:"ch2", d:"Southeastern island cluster. 6 treasures.", grp:"c2-luj-"},
+ {id:"p-urca", t:"Urca de Cinco Torres", cat:"wreck", r:"keys", x:455, y:835, ch:"ch2", d:"Same southeastern waters as Lujuriosa. Do both in one trip.", grp:"c2-se-"},
+ {id:"p-smooth", t:"Smooth Sand meditation", cat:"med", r:"keys", x:245, y:830, d:"Sandbar west of Capri, Mariana County.", ids:["ss-j","ss-l"]},
+ {id:"p-motel", t:"Starlet Motel", cat:"story", r:"gellhorn", x:130, y:270, ch:"ch2", d:"US-183, Port Gellhorn. Two missable cards and two magazines. Closes after Checking Out.", ids:["c2-card-vicki","c2-card-victor","c2-mag-pyramid","c2-mag-wang"]},
+ {id:"p-delights", t:"Delights club", cat:"collect", r:"gellhorn", x:100, y:285, ch:"ch2", d:"Kelly County. Card: Harley (#83), booth on the east wall.", ids:["c2-card-harley"]},
+ {id:"p-moses", t:"Moses' garage", cat:"shop", r:"gellhorn", x:145, y:240, ch:"ch2", d:"Port Gellhorn. Sell untracked stolen cars."},
+ {id:"p-raceway", t:"Gellhorn Raceway", cat:"activity", r:"gellhorn", x:90, y:225, d:"Races here count toward the Repair Vehicle cheat."},
+ {id:"p-swamp", t:"Swamp meditation", cat:"med", r:"gellhorn", x:160, y:330, d:"Buckskin Swamp, Kelly County: wooden dock by a lookout tower.", ids:["any-med-swamp-j","any-med-swamp-l"]},
+ {id:"p-worn", t:"Worn Stone meditation", cat:"med", r:"gellhorn", x:180, y:205, d:"Emerald River bank at Camp Moonflower, Kelly County.", ids:["any-med-worn-j","any-med-worn-l"]},
+ {id:"p-red", t:"Red Rocks meditation", cat:"med", r:"gellhorn", x:75, y:190, d:"Manifest Canyon, Kelly County, near where the train tracks cross the highway.", ids:["any-med-red-j","any-med-red-l"]},
+ {id:"p-wheel", t:"Water Wheel meditation", cat:"med", r:"kalaga", x:200, y:160, d:"Ruined paper mill on a river in south Moreau, Lummox County.", ids:["any-med-wheel-j","any-med-wheel-l"]},
+ {id:"p-cliff", t:"Jutting Cliff meditation", cat:"med", r:"kalaga", x:265, y:95, d:"By a tower overlooking a mine, Mount Kalaga National Park.", ids:["any-med-cliff-j","any-med-cliff-l"]},
+ {id:"p-fall", t:"Waterfall meditation", cat:"med", r:"kalaga", x:315, y:135, d:"Northwest of Tallaloko, overlooking a waterfall, Lummox County.", ids:["any-med-fall-j","any-med-fall-l"]},
+ {id:"p-ascent", t:"Ascent Mountain meditation", cat:"med", r:"kalaga", x:245, y:70, d:"Stone circle at the peak of Mount Kalaga.", ids:["any-med-ascent"]},
+ {id:"p-seaside", t:"Seaside meditation", cat:"med", r:"leonard", x:505, y:420, d:"Rocky outcrop on the beach east of Waning Sands, Leonard County.", ids:["any-med-sea-j","any-med-sea-l"]},
+ {id:"p-bayside", t:"Jason's Bayside Apartment", cat:"story", r:"vice", x:455, y:640, ch:"ch3", d:"#201 Catalan Blvd, Vice City. Two missable magazines.", ids:["c3-mag-passion","c3-mag-pricks"]},
+ {id:"p-ajax", t:"Ajax Gym", cat:"story", r:"vice", x:500, y:625, ch:"ch4", d:"Vickery Drive, Oldby Island, Vice Beach. Remote Strike, Lucia only, during Blood Sweat and Gear.", ids:["c4-mag-remote"]},
+ {id:"p-pegassi", t:"Pegassi Residences", cat:"story", r:"vice", x:510, y:665, ch:"ch5", d:"Tequesta Retreat, Vice Beach. Penthouse Level 3 magazine.", ids:["c5-mag-lights"]},
+ {id:"p-ocean", t:"Ocean Beach", cat:"secret", r:"vice", x:520, y:690, d:"Trophy In The Beginning…: enjoy a cocktail with a view."},
+ {id:"p-washington", t:"Washington Beach", cat:"secret", r:"vice", x:525, y:645, ch:"ch4", d:"Ultimate Edition boat. Use it in Chapter 4 to be safe.", ids:["c4-ue-boat"]}
+],
+cats: {story:["Story places","#ff4f8b"], wreck:["Shipwrecks","#2f7fd8"], med:["Meditation","#8a5cd6"], collect:["Collectibles","#e5a100"], shop:["Shops & contacts","#0b7a5c"], activity:["Activities","#d2691e"], secret:["Secrets & trophies","#444"], mine:["My pins","#d23a5f"]}
+};
+
 </script>
 <script>
 {
-const T = window.TRACKER, MAP = T.map, CHAPTERS = T.chapters, DATA = T.data;
+const T = window.TRACKER, C = window.CONTENT;
 const LS = "gta6-tracker-v1";
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TICK = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TABS = [
+ ["home","Home",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+ ["map","Map",'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>'],
+ ["collect","Collect",'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/>'],
+ ["story","Story",'<path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/>'],
+ ["trophies","Trophies",'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/>'],
+ ["more","More",'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>']
+];
 
-let S = {c:{}, n:{}, ed:"ue"}, last = null;
-let chap = CHAPTERS.some(c => c.id === location.hash.slice(1)) ? location.hash.slice(1) : "ch1";
+/* ---------- state ---------- */
+const DEF = {c:{}, n:{}, ed:"ue", m:{}, t:{}, h:{}, cu:{}, str:{}, rf:{}, pins:[], spoil:true, tab:"home", cch:"ch1", more:"hundred", mf:[], mhide:false, open:{}};
+let S = structuredClone(DEF), last = null;
+try { const v = JSON.parse(localStorage.getItem(LS) || "null"); if (v && typeof v === "object") S = {...S, ...v, ed: v.ed === "std" ? "std" : "ue"}; } catch(e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} };
+const snap = () => JSON.parse(JSON.stringify(S));
 
-function load(){
-  try {
-    const v = JSON.parse(localStorage.getItem(LS) || "null");
-    if (v && typeof v === "object") S = {c:v.c || {}, n:v.n || {}, ed:v.ed === "std" ? "std" : "ue"};
-  } catch(e) {}
-}
-function save(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} }
-load();
-
-const tick = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---------- derived data ---------- */
+const CH = C.chapters;
+const MIS = CH.flatMap(ch => C.missions[ch.id].map(([t, note, warn], i) => ({id: ch.id + "-" + (i + 1), ch: ch.id, n: i + 1, t, note, warn: warn === "warn"})));
 const showGroup = g => !(g.ue && S.ed === "std");
 const groups = s => s.groups.filter(showGroup);
 const secItems = s => groups(s).flatMap(g => g.items || []);
 const secCounters = s => groups(s).flatMap(g => g.counters || []);
-const chapItems = id => (DATA[id] || []).flatMap(secItems);
-const isMiss = it => it.tag === "Missable";
-
-function itemHTML(it, q, hide, missOnly){
-  const done = !!S.c[it.id];
-  if ((hide && done) || (missOnly && !isMiss(it))) return "";
-  const hay = [it.t, it.w, it.d, it.n].join(" ").toLowerCase();
-  if (q && !hay.includes(q)) return "";
-  const tag = it.tag ? `<span class="tag${isMiss(it) ? "" : " soft"}">${esc(it.tag)}</span>` : "";
-  return `<li class="it${done ? " done" : ""}" data-id="${esc(it.id)}" tabindex="0" role="checkbox" aria-checked="${done}">
-    <span class="box">${tick}</span>
-    <div><div class="nm">${esc(it.t)}${tag}</div>${it.w ? `<div class="wh">${esc(it.w)}</div>` : ""}${it.d ? `<div class="wh">${esc(it.d)}</div>` : ""}${it.n ? `<div class="nt">${esc(it.n)}</div>` : ""}</div></li>`;
+const chapItems = id => (T.data[id] || []).flatMap(secItems);
+const ITEM = {}, COUNTER = {};
+for (const [k, secs] of Object.entries(T.data)) for (const s of secs) for (const g of s.groups) {
+  for (const i of g.items || []) ITEM[i.id] = {...i, ch: k, g: g.g};
+  for (const c of g.counters || []) COUNTER[c.id] = c;
 }
-function counterHTML(c, q, missOnly){
-  if (missOnly) return "";
-  if (q && !(c.t + " " + (c.n || "")).toLowerCase().includes(q)) return "";
+const isMiss = it => it.tag === "Missable";
+const nextMission = () => MIS.find(m => !S.m[m.id]);
+const curCh = () => { const n = nextMission(); return CH.find(c => c.id === (n ? n.ch : "ch5")); };
+const troDone = t => !!S.t[t[0]] || !!(t[6] && S.m[t[6]]);
+const hunKey = (g, i) => "h" + g + "-" + i;
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+/* ---------- small renderers ---------- */
+function row(kind, id, title, extra = "", tag = "", opts = {}){
+  const done = !!(opts.done ?? S[kind][id]);
+  return `<li class="it${done ? " done" : ""}" data-k="${kind}" data-id="${esc(id)}" tabindex="0" role="checkbox" aria-checked="${done}">
+   <span class="box">${TICK}</span><div><div class="nm">${title}${tag}</div>${extra}</div></li>`;
+}
+const tagHTML = it => it.tag ? `<span class="tag${isMiss(it) ? "" : " soft"}">${esc(it.tag)}</span>` : "";
+const itemExtra = it => (it.w ? `<div class="wh">${esc(it.w)}</div>` : "") + (it.d ? `<div class="wh">${esc(it.d)}</div>` : "") + (it.n ? `<div class="nt">${esc(it.n)}</div>` : "");
+function counterHTML(c){
   const v = S.n[c.id] || 0, p = Math.min(100, v / c.max * 100);
   const ms = (c.ms || []).map(([at, l]) => v >= at ? `<b>✓ ${at}: ${esc(l)}</b>` : `${at}: ${esc(l)}`).join(" · ");
-  return `<div class="cn" data-c="${esc(c.id)}">
-    <div><div class="nm">${esc(c.t)}</div><div class="wh">${v} of ${c.max}</div></div>
-    <div class="step"><button type="button" data-d="-1" aria-label="One fewer ${esc(c.t)}">−</button>
-      <input inputmode="numeric" value="${v}" aria-label="${esc(c.t)} found" data-max="${c.max}">
-      <button type="button" data-d="1" aria-label="One more ${esc(c.t)}">+</button></div>
-    <div class="meter"><s style="width:${p}%"></s></div>
-    ${ms || c.n ? `<div class="ms">${ms}${ms && c.n ? "<br>" : ""}${c.n ? esc(c.n) : ""}</div>` : ""}</div>`;
+  return `<div class="cn" data-c="${esc(c.id)}"><div><div class="nm">${esc(c.t)}</div><div class="wh">${v} of ${c.max}</div></div>
+   <div class="step"><button type="button" data-d="-1" aria-label="One fewer ${esc(c.t)}">−</button><input inputmode="numeric" value="${v}" aria-label="${esc(c.t)} found" data-max="${c.max}"><button type="button" data-d="1" aria-label="One more ${esc(c.t)}">+</button></div>
+   <div class="meter"><s style="width:${p}%"></s></div>${ms || c.n ? `<div class="ms">${ms}${ms && c.n ? "<br>" : ""}${c.n ? esc(c.n) : ""}</div>` : ""}</div>`;
 }
 
-function render(){
-  const secs = DATA[chap] || [], ch = CHAPTERS.find(c => c.id === chap);
-  $("chaps").innerHTML = CHAPTERS.map(c => {
-    const it = chapItems(c.id), left = it.filter(i => isMiss(i) && !S.c[i.id]).length;
-    return `<button class="chap" type="button" data-ch="${c.id}" aria-pressed="${c.id === chap}">${esc(c.name)}${left ? ` · ${left}!` : ""}</button>`;
+/* ---------- HOME ---------- */
+function vHome(){
+  const ch = curCh(), nx = nextMission(), done = MIS.filter(m => S.m[m.id]).length;
+  const miss = chapItems(ch.id).filter(i => isMiss(i) && !S.c[i.id]);
+  const tro = C.trophies.filter(troDone).length;
+  const hRows = C.hundred.flatMap((g, gi) => g.rows.map((r, i) => ({k: hunKey(gi, i), w: r[2]})));
+  const hW = hRows.filter(r => S.h[r.k] || (r.k === "h0-0" && storyDone())).reduce((a, r) => a + r.w, 0);
+  const ci = Object.keys(T.data).flatMap(chapItems), cDone = ci.filter(i => S.c[i.id]).length;
+  const money = C.money.find(m => m.when.startsWith("Chapter " + ch.n)) || C.money.find(m => m.when === "Chapter 4+");
+  const tip = C.tips[new Date().getDate() % C.tips.length];
+  return `<div class="stack">
+  <section class="hero"><div class="gauge" style="--p:${pct(done, MIS.length)}"><div><span><b>${pct(done, MIS.length)}%</b><small>story</small></span></div></div>
+   <div><div class="k">${nx ? "You're in Chapter " + ch.n : "Story complete"}</div><h2>${esc(nx ? ch.name : "Free roam")}</h2>
+   <p>${nx ? "Next: " + esc(nx.t) + (nx.note ? " · " + esc(nx.note) : "") : "Cheats and the 100% checklist are open. Go get A Long Road."}</p></div></section>
+  <div class="tiles">
+   <button class="tile" data-tab="story"><span>Story missions</span><b>${done}/${MIS.length}</b><div class="meter sea"><s style="width:${pct(done, MIS.length)}%"></s></div></button>
+   <button class="tile" data-tab="trophies"><span>Trophies</span><b>${tro}/55</b><div class="meter sea"><s style="width:${pct(tro, 55)}%"></s></div></button>
+   <button class="tile" data-tab="more" data-more="hundred"><span>100% checklist</span><b>${hW}%</b><div class="meter sea"><s style="width:${hW}%"></s></div></button>
+   <button class="tile" data-tab="collect"><span>Collectibles checklist</span><b>${cDone}/${ci.length}</b><div class="meter sea"><s style="width:${pct(cDone, ci.length)}%"></s></div></button>
+  </div>
+  <div class="split">
+   <section class="card"><h2 class="h">${miss.length ? "Before you leave Chapter " + ch.n : "Chapter " + ch.n + " missables done"}</h2>
+    <p class="sub">${miss.length ? miss.length + " missable item" + (miss.length > 1 ? "s" : "") + " go away when this chapter ends." : "Nothing here can be missed any more. Carry on."}</p>
+    ${miss.length ? `<ul>${miss.slice(0, 6).map(i => row("c", i.id, esc(i.t), itemExtra(i))).join("")}</ul>${miss.length > 6 ? `<button class="btn" data-tab="collect" data-chap="${ch.id}">See all ${miss.length}</button>` : ""}` : ""}
+   </section>
+   <div class="stack">
+    ${nx && nx.warn ? `<div class="callout"><div class="warnt">Heads up for your next mission</div><div><b>${esc(nx.t)}</b>: ${esc(nx.note)}</div></div>` : ""}
+    <section class="card"><h3 class="grp" style="margin-top:0">Money right now</h3>${money.items.map(([a, b, c]) => `<div style="margin-top:8px"><b>${esc(a)}</b> <span class="tag soft">${esc(b)}</span><div class="wh">${esc(c)}</div></div>`).join("")}</section>
+    <section class="card"><h3 class="grp" style="margin-top:0">Tip</h3><b>${esc(tip[0])}</b><div class="wh">${esc(tip[1])}</div></section>
+    <button class="btn primary" data-tab="map">Open the map</button>
+   </div>
+  </div></div>`;
+}
+const storyDone = () => MIS.every(m => S.m[m.id]);
+
+/* ---------- STORY ---------- */
+let revealed = new Set();
+function vStory(){
+  const nx = nextMission(), nxIdx = nx ? MIS.indexOf(nx) : MIS.length, cur = curCh();
+  const chHTML = CH.map(ch => {
+    const ms = MIS.filter(m => m.ch === ch.id), d = ms.filter(m => S.m[m.id]).length;
+    const open = S.open[ch.id] ?? (ch.id === cur.id);
+    const list = ms.map(m => {
+      const hide = S.spoil && MIS.indexOf(m) > nxIdx && !revealed.has(ch.id);
+      const title = hide ? `<span class="blur">${esc(m.t)}</span>` : esc(m.t);
+      const extra = !hide && m.note ? `<div class="${m.warn ? "warnt" : "wh"}">${esc(m.note)}</div>` : "";
+      const done = !!S.m[m.id];
+      return `<li class="mis it${done ? " done" : ""}" data-k="m" data-id="${m.id}" tabindex="0" role="checkbox" aria-checked="${done}"><span class="box">${TICK}</span><span class="no">${m.n}</span><div><div class="nm">${title}</div>${extra}</div></li>`;
+    }).join("");
+    const anyHidden = S.spoil && ms.some(m => MIS.indexOf(m) > nxIdx) && !revealed.has(ch.id);
+    return `<section class="card"><button class="chh" data-open="${ch.id}" aria-expanded="${open}"><h2>${ch.n}. ${esc(ch.name)}</h2><span class="ct">${d}/${ms.length}</span></button>
+     <div class="meter sea" style="margin:8px 0"><s style="width:${pct(d, ms.length)}%"></s></div><p class="sub">${esc(ch.where)} · ${esc(ch.lead)}</p>
+     ${open ? `${anyHidden ? `<div class="row" style="margin-top:8px"><button class="reveal" data-reveal="${ch.id}">Spoiler shield is on · show mission names</button></div>` : ""}<ul style="margin-top:6px">${list}</ul>` : ""}</section>`;
   }).join("");
-  $("chTitle").textContent = ch.name;
-  const items = chapItems(chap), done = items.filter(i => S.c[i.id]).length;
-  const pct = items.length ? Math.round(done / items.length * 100) : 0;
-  $("gauge").style.setProperty("--p", pct); $("pct").textContent = pct + "%";
-  $("pctl").textContent = done + " of " + items.length;
-  const misses = items.filter(isMiss), missLeft = misses.filter(i => !S.c[i.id]).length;
-  $("chSub").textContent = (ch.sub ? ch.sub + " · " : "") + (misses.length ? (missLeft ? missLeft + " missable left" : "All missables done") : "Nothing missable here");
-  $("bars").innerHTML = secs.map(s => {
-    const it = secItems(s), cs = secCounters(s);
-    let a, b;
+  const st = C.strands.filter(s => S.str[s.id]).length;
+  return `<div class="stack"><div><h2 class="h">Story</h2><p class="sub">${MIS.filter(m => S.m[m.id]).length} of ${MIS.length} missions. There's no mission replay, so save as each chapter starts. Mission order differs slightly between guides.</p></div>
+   <div class="split"><div class="stack">${chHTML}</div>
+   <section class="card"><div class="sh"><h2>Strangers &amp; Freaks</h2><span class="ct">${st}/${C.strands.length}</span></div>
+    <p class="sub">63 optional missions across the strands. Finish 8 strands for the Strangers &amp; Freaks trophy.</p>
+    <ul>${C.strands.map(s => row("str", s.id, esc(s.t), `<div class="wh">${esc(s.n)}</div>`, s.who ? `<span class="tag soft">${esc(s.who)}</span>` : "")).join("")}</ul></section></div></div>`;
+}
+
+/* ---------- TROPHIES ---------- */
+let troFilter = "all";
+function vTrophies(){
+  const list = C.trophies.filter(t => troFilter === "all" || (troFilter === "todo" ? !troDone(t) : troDone(t)));
+  const done = C.trophies.filter(troDone), g = done.reduce((a, t) => a + t[3], 0);
+  const rows = list.map(t => {
+    const [id, name, gr, gs, how, hidden, mis] = t, d = troDone(t), auto = !S.t[id] && mis && S.m[mis];
+    const hide = hidden && !d && S.spoil && !revealed.has("t-" + id);
+    return `<li class="tro${d ? " done" : ""}" data-k="t" data-id="${id}" tabindex="0" role="checkbox" aria-checked="${d}">
+     <span class="box">${TICK}</span><span class="cup ${gr}">${gr}</span>
+     <div><div class="nm">${hide ? `<span class="blur">${esc(name)}</span>` : esc(name)}${hidden ? '<span class="tag soft">Hidden</span>' : ""}${auto ? '<span class="tag ok">From story</span>' : ""}</div>
+      <div class="wh">${hide ? `<button class="reveal" data-reveal="t-${id}">Reveal</button>` : esc(how)}</div></div><span class="gs">${gs ? gs + "G" : ""}</span></li>`;
+  }).join("");
+  return `<div class="stack"><div><h2 class="h">Trophies</h2><p class="sub">${done.length} of 55 · ${g} of 1,000 Gamerscore. Story trophies tick themselves when you mark the mission.</p></div>
+   <div class="meter sea"><s style="width:${pct(done.length, 55)}%"></s></div>
+   <div class="seg">${[["all","All"],["todo","To do"],["done","Earned"]].map(([k, l]) => `<button class="pill" data-tf="${k}" aria-pressed="${troFilter === k}">${l}</button>`).join("")}</div>
+   <section class="card"><ul>${rows || '<p class="sub">Nothing here.</p>'}</ul></section>
+   <div class="callout"><b>Platinum tips</b><div class="wh">Start the long grinds early (The Shootist, Cunning Stunts, You WAiNKer!, Maximum Withdrawal). Do Hot Together, Retail Therapy and Personal Best with your partner. Cheats switch trophies off for the session.</div></div></div>`;
+}
+
+/* ---------- COLLECT ---------- */
+let cq = "", chide = false, cmiss = false;
+function vCollect(){
+  const chapIds = [...CH.map(c => c.id), "any"], ch = chapIds.includes(S.cch) ? S.cch : "ch1";
+  const secs = T.data[ch] || [], items = chapItems(ch), done = items.filter(i => S.c[i.id]).length;
+  const label = ch === "any" ? "Anytime" : "Chapter " + ch.slice(2);
+  const misses = items.filter(isMiss), ml = misses.filter(i => !S.c[i.id]).length;
+  const q = cq.trim().toLowerCase();
+  const bars = secs.map(s => {
+    const it = secItems(s), cs = secCounters(s); let a, b;
     if (it.length) { a = it.filter(i => S.c[i.id]).length; b = it.length; }
     else { a = cs.reduce((x, c) => x + Math.min(S.n[c.id] || 0, c.max), 0); b = cs.reduce((x, c) => x + c.max, 0); }
-    return b ? `<div class="bar"><span>${esc(s.short)}</span><i><s style="width:${a / b * 100}%"></s></i><span>${a}/${b}</span></div>` : "";
+    return b ? `<div class="cbar"><span>${esc(s.short)}</span><i><s style="width:${a / b * 100}%"></s></i><span>${a}/${b}</span></div>` : "";
   }).join("");
-  const all = CHAPTERS.flatMap(c => chapItems(c.id)), allDone = all.filter(i => S.c[i.id]).length;
-  $("overall").textContent = `Whole game: ${allDone} of ${all.length} checklist items`;
-  $("rail").innerHTML = secs.map(s => `<a href="#${s.id}" data-jump="${s.id}">${esc(s.short)}</a>`).join("");
-  const q = $("q").value.trim().toLowerCase(), hide = $("hide").checked, missOnly = $("missOnly").checked;
-  $("main").innerHTML = secs.map(s => {
-    const it = secItems(s), dn = it.filter(i => S.c[i.id]).length;
-    const body = groups(s).map(g => {
-      const li = (g.items || []).map(i => itemHTML(i, q, hide, missOnly)).join("");
-      const cn = (g.counters || []).map(c => counterHTML(c, q, missOnly)).join("");
-      if (!li && !cn) return "";
-      return `<h3 class="grp">${esc(g.g)}${g.ue ? '<span class="chip">Ultimate Edition</span>' : ""}</h3>${g.where ? `<div class="wh">${esc(g.where)}</div>` : ""}${li ? `<ul>${li}</ul>` : ""}${cn}`;
+  const body = secs.map(s => {
+    const inner = groups(s).map(g => {
+      const li = (g.items || []).filter(i => !(chide && S.c[i.id]) && !(cmiss && !isMiss(i)) && (!q || [i.t, i.w, i.d, i.n].join(" ").toLowerCase().includes(q)))
+        .map(i => row("c", i.id, esc(i.t), itemExtra(i), tagHTML(i))).join("");
+      const cn = cmiss ? "" : (g.counters || []).filter(c => !q || (c.t + " " + (c.n || "")).toLowerCase().includes(q)).map(counterHTML).join("");
+      return li || cn ? `<h3 class="grp">${esc(g.g)}${g.ue ? '<span class="tag soft">Ultimate Edition</span>' : ""}</h3>${g.where ? `<div class="wh">${esc(g.where)}</div>` : ""}${li ? `<ul>${li}</ul>` : ""}${cn}` : "";
     }).join("");
-    if (!body && (missOnly || q || hide) && !it.length && !secCounters(s).length) return "";
-    return `<section id="${s.id}" class="${s.wide ? "wide" : ""}"><div class="sh"><h2>${esc(s.title)}</h2>${it.length ? `<span class="ct">${dn}/${it.length}</span>` : ""}</div>
-      <p class="intro">${esc(s.intro)}</p>${body || `<p class="empty">${hide && !q && !missOnly ? "All collected here." : "Nothing matches here."}</p>`}
-      <a class="maplink" href="${MAP}" target="_blank" rel="noopener">Open the interactive Leonida map ↗</a></section>`;
-  }).join("") + `<p class="foot">Locations and totals come from launch-week community guides (PowerPyx, GTABase, itemlevel, KeenGamer, Screenhype, games.gg and others) and may shift as guides are updated. Unconfirmed details say so in their notes. Unofficial fan project, not affiliated with Rockstar Games.</p>`;
+    const it = secItems(s);
+    return inner ? `<section class="card"><div class="sh"><h2>${esc(s.title)}</h2>${it.length ? `<span class="ct">${it.filter(i => S.c[i.id]).length}/${it.length}</span>` : ""}</div><p class="sub">${esc(s.intro)}</p>${inner}</section>` : "";
+  }).join("");
+  return `<div class="stack"><div class="seg">${chapIds.map(id => {
+      const left = chapItems(id).filter(i => isMiss(i) && !S.c[i.id]).length;
+      return `<button class="pill" data-chap="${id}" aria-pressed="${id === ch}">${id === "any" ? "Anytime" : "Ch " + id.slice(2)}${left ? " · " + left + "!" : ""}</button>`; }).join("")}</div>
+   <div class="collect"><aside class="cside stack"><section class="card"><div class="csum"><div class="cgauge" style="--p:${pct(done, items.length)}"><div><span><b>${pct(done, items.length)}%</b><small>${done} of ${items.length}</small></span></div></div>
+     <div><h2 style="font-size:24px">${label}</h2><p class="sub">${misses.length ? (ml ? ml + " missable left" : "All missables done") : "Nothing missable here"}</p></div></div><div class="bars">${bars}</div></section>
+     <input type="search" id="cq" value="${esc(cq)}" placeholder="Search items or places" aria-label="Search collectibles">
+     <div class="row"><label class="ck"><input type="checkbox" id="chide" ${chide ? "checked" : ""}> Hide collected</label><label class="ck"><input type="checkbox" id="cmiss" ${cmiss ? "checked" : ""}> Missables only</label></div></aside>
+    <div class="csections">${body || '<p class="sub">Nothing matches.</p>'}</div></div></div>`;
 }
 
-function toast(msg, undo = true){
-  $("tmsg").textContent = msg; $("undo").hidden = !undo; $("toast").classList.add("on");
-  clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("on"), 4000);
+/* ---------- MORE ---------- */
+let chq = "", chcat = "All", chknown = false;
+function vMore(){
+  const subs = [["hundred","100%"],["cheats","Cheats"],["money","Money"],["radio","Radio"],["tips","Tips"]];
+  const k = subs.some(s => s[0] === S.more) ? S.more : "hundred";
+  let body = "";
+  if (k === "hundred") {
+    let tot = 0;
+    const gs = C.hundred.map((g, gi) => `<section class="card"><h3 class="grp" style="margin-top:0">${esc(g.g)}</h3><ul>${g.rows.map((r, i) => {
+      const key = hunKey(gi, i), auto = key === "h0-0" && storyDone(), d = !!S.h[key] || auto; if (d) tot += r[2];
+      return row("h", key, esc(r[0]), `<div class="wh">${esc(r[1])} · worth ${r[2]}%</div>`, auto ? '<span class="tag ok">From story</span>' : "", {done: d});
+    }).join("")}</ul></section>`).join("");
+    body = `<div><h2 class="h">100% completion</h2><p class="sub">${tot}% done. 35 lines, shown in-game under Progress › Stats › 100% Completion after the story. Nothing on it is missable, and many lines need only part of the total.</p></div>
+     <div class="meter sea"><s style="width:${tot}%"></s></div><div class="split">${gs}</div>`;
+  } else if (k === "cheats") {
+    const cats = ["All", "Player", "Combat", "Vehicle", "Environment", "Filter"], q = chq.trim().toLowerCase();
+    const list = C.cheats.filter(c => (chcat === "All" || c[0] === chcat) && (!chknown || c[3]) && (!q || (c[1] + " " + c[2] + " " + c[4]).toLowerCase().includes(q)));
+    const arrow = {U:"↑", D:"↓", L:"←", R:"→"};
+    const un = Object.values(S.cu).filter(Boolean).length;
+    body = `<div><h2 class="h">Cheats</h2><p class="sub">61 cheats, available after the story. Each has its own unlock. ${un} marked unlocked.</p></div>
+     <div class="split"><section class="card"><h3 class="grp" style="margin-top:0">How to enter</h3><ol class="howto">${C.cheatHow.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      <p class="warnt" style="margin-top:10px">Using a cheat turns off trophies and saving for that session. Save first.</p></section>
+      <div class="stack"><input type="search" id="chq" value="${esc(chq)}" placeholder="Search cheats" aria-label="Search cheats">
+       <div class="seg">${cats.map(c => `<button class="pill" data-cc="${c}" aria-pressed="${c === chcat}">${c}</button>`).join("")}</div>
+       <label class="ck"><input type="checkbox" id="chknown" ${chknown ? "checked" : ""}> Only cheats with a known code</label></div></div>
+     <section class="card"><ul>${list.map(c => { const id = "cu-" + c[1];
+       const keys = c[3] ? `<div class="keys" aria-label="Code: ${[...c[3]].map(x => ({U:"up",D:"down",L:"left",R:"right"})[x]).join(", ")}">${[...c[3]].map(x => `<span class="key">${arrow[x]}</span>`).join("")}</div>` : '<div class="nt">Code not found yet</div>';
+       return row("cu", id, esc(c[1]), `<div class="wh">${esc(c[2])} · Unlock: ${esc(c[4])}</div>${keys}`, `<span class="tag soft">${esc(c[0])}</span>`); }).join("") || '<p class="sub">No cheats match.</p>'}</ul>
+      <p class="foot">Tick a cheat once it shows as unlocked in Progress › Cheats.</p></section>`;
+  } else if (k === "money") {
+    const cur = "Chapter " + curCh().n;
+    body = `<div><h2 class="h">Making money</h2><p class="sub">The best method changes as the story opens things up. Deposit cash often so a bust or death doesn't cost you.</p></div>
+     <div class="split">${C.money.map(m => `<section class="card"><h3 class="grp" style="margin-top:0">${esc(m.when)}${m.when.startsWith(cur) ? '<span class="tag">You are here</span>' : ""}</h3>
+      ${m.items.map(([a, b, c]) => `<div style="padding:8px 0;border-top:1px dashed var(--line)"><b>${esc(a)}</b> <span class="tag soft">${esc(b)}</span><div class="wh">${esc(c)}</div></div>`).join("")}</section>`).join("")}</div>`;
+  } else if (k === "radio") {
+    body = `<div><h2 class="h">Radio</h2><p class="sub">22 stations. Star your favourites to keep them on top.</p></div>
+     <section class="card"><table><thead><tr><th>Station</th><th>Plays</th><th class="r">Fav</th></tr></thead><tbody>${[...C.radio].sort((a, b) => (S.rf[b[0]] ? 1 : 0) - (S.rf[a[0]] ? 1 : 0)).map(([n, g]) =>
+      `<tr><td><b>${esc(n)}</b></td><td>${esc(g)}</td><td class="r"><button class="star" data-rf="${esc(n)}" aria-pressed="${!!S.rf[n]}" aria-label="Favourite ${esc(n)}">${S.rf[n] ? "★" : "☆"}</button></td></tr>`).join("")}</tbody></table></section>`;
+  } else {
+    body = `<div><h2 class="h">Tips</h2></div><div class="split">${C.tips.map(([a, b]) => `<section class="card"><b>${esc(a)}</b><div class="wh">${esc(b)}</div></section>`).join("")}</div>`;
+  }
+  return `<div class="stack"><div class="seg">${subs.map(([id, l]) => `<button class="pill" data-more="${id}" aria-pressed="${id === k}">${l}</button>`).join("")}</div>${body}
+   <p class="foot">Info from launch-week community guides (PowerPyx, GTABase, Dexerto, AltChar, GamesFuze, Stealthy Gaming, Digit and others). Some details are still being confirmed.</p></div>`;
 }
-const snap = () => ({c:{...S.c}, n:{...S.n}, ed:S.ed});
-function toggle(id){
+
+/* ---------- MAP ---------- */
+let vb = {x:0, y:0, w:600, h:900}, sel = null, adding = false;
+const LAND = "M20,40 L560,40 C575,150 590,250 575,360 C560,470 560,600 540,700 C525,750 495,775 455,770 C410,765 360,740 330,700 C300,650 285,580 270,520 C255,460 240,400 215,350 C190,320 150,300 100,300 C60,300 30,290 20,280 Z";
+const ISLES = [[440,790,26,9,-15],[400,805,22,8,-20],[355,818,24,8,-18],[310,826,22,7,-10],[270,834,20,7,-8],[232,842,16,6,-5],[300,862,12,6,0],[440,848,14,7,10],[462,833,10,5,0]];
+function pinState(p){
+  if (p.ids) { const d = p.ids.filter(i => S.c[i]).length; return {d, n: p.ids.length}; }
+  if (p.grp) { const ids = Object.keys(ITEM).filter(i => i.startsWith(p.grp)); return {d: ids.filter(i => S.c[i]).length, n: ids.length}; }
+  if (p.cnt) { const c = COUNTER[p.cnt]; return {d: Math.min(S.n[p.cnt] || 0, c.max), n: c.max}; }
+  return null;
+}
+const allPins = () => [...C.pins, ...S.pins.map(p => ({...p, cat: "mine", mine: true}))];
+function pinsSVG(){
+  const k = vb.w / 600;
+  return allPins().filter(p => !S.mf.includes(p.cat)).map(p => {
+    const st = pinState(p), fin = st && st.d >= st.n, col = (C.cats[p.cat] || C.cats.mine)[1];
+    if (S.mhide && fin) return "";
+    const on = sel === p.id;
+    return `<g class="pin" data-pin="${esc(p.id)}" transform="translate(${p.x} ${p.y}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.t)}">
+     <circle r="${on ? 15 : 11}" fill="${fin ? "#8aa" : col}" stroke="#fff" stroke-width="2.5" opacity="${fin ? .75 : 1}"/>
+     ${fin ? '<path d="M-5 0l3.5 3.5L5.5-4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' : (p.ch ? `<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Barlow">${p.ch.slice(2)}</text>` : "")}
+     ${on ? `<text y="-22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" stroke="var(--card)" stroke-width="4" paint-order="stroke" font-family="Barlow">${esc(p.t)}</text>` : ""}</g>`;
+  }).join("");
+}
+function mapSVG(){
+  const k = vb.w / 600;
+  return `<svg id="msvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)" aria-label="Schematic map of Leonida">
+   <defs><pattern id="waves" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 8 q6 -5 12 0 t12 0" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.2"/></pattern></defs>
+   <rect x="-600" y="-600" width="1800" height="2100" fill="url(#waves)"/>
+   <rect x="-600" y="-600" width="1800" height="640" fill="var(--sand)" opacity=".55"/>
+   <text x="290" y="28" text-anchor="middle" font-family="Barlow Condensed" font-size="16" fill="var(--mute)" letter-spacing="2">GLORIANA</text>
+   <path d="${LAND}" fill="var(--land)" stroke="var(--sea)" stroke-width="2.5" stroke-linejoin="round"/>
+   ${ISLES.map(([x, y, rx, ry, r]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="var(--land)" stroke="var(--sea)" stroke-width="2"/>`).join("")}
+   ${C.regions.map(r => `<ellipse cx="${r.x}" cy="${r.y}" rx="${r.id === "keys" ? 150 : 95}" ry="${r.id === "keys" ? 45 : 75}" fill="${r.col}" opacity=".22"/>`).join("")}
+   ${C.regions.map(r => `<g transform="translate(${r.lx ?? r.x} ${r.ly ?? r.y}) scale(${Math.min(1.4, k)})"><text text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="19" fill="currentColor" opacity=".8" stroke="var(--land)" stroke-width="5" paint-order="stroke">${esc(r.t)}</text>${r.c ? `<text y="16" text-anchor="middle" font-family="Barlow" font-size="12" fill="var(--mute)" stroke="var(--land)" stroke-width="4" paint-order="stroke">${esc(r.c)}</text>` : ""}</g>`).join("")}
+   <text x="70" y="560" font-family="Barlow Condensed" font-size="18" fill="var(--sea)" opacity=".6" font-style="italic">Gulf</text>
+   <text x="560" y="820" text-anchor="end" font-family="Barlow Condensed" font-size="18" fill="var(--sea)" opacity=".6" font-style="italic">Atlantic</text>
+   <g id="pins">${pinsSVG()}</g></svg>`;
+}
+function mapSide(){
+  if (sel) {
+    const p = allPins().find(x => x.id === sel);
+    if (p && p.mine) return `<section class="card stack"><div class="sh"><h2>My pin</h2><button class="btn" data-msel="">Close</button></div>
+      <input type="text" id="pinT" value="${esc(p.t)}" placeholder="Name" aria-label="Pin name"><textarea id="pinN" placeholder="Notes" aria-label="Pin notes">${esc(p.n || "")}</textarea>
+      <div class="row"><button class="btn primary" data-pinsave="${esc(p.id)}">Save</button><button class="btn danger" data-pindel="${esc(p.id)}">Delete pin</button></div></section>`;
+    if (p) {
+      const st = pinState(p), cat = C.cats[p.cat];
+      const ids = p.ids || (p.grp ? Object.keys(ITEM).filter(i => i.startsWith(p.grp)) : []);
+      return `<section class="card"><div class="sh"><h2>${esc(p.t)}</h2><button class="btn" data-msel="">Close</button></div>
+       <p class="sub"><span class="dot" style="background:${cat[1]}"></span> ${esc(cat[0])}${p.ch ? " · Chapter " + p.ch.slice(2) : ""}${st ? ` · ${st.d}/${st.n} done` : ""}</p><p>${esc(p.d)}</p>
+       ${ids.length ? `<ul>${ids.filter(i => ITEM[i]).map(i => row("c", i, esc(ITEM[i].t), ITEM[i].d ? `<div class="wh">${esc(ITEM[i].d)}</div>` : "", tagHTML(ITEM[i]))).join("")}</ul>` : ""}
+       ${p.cnt ? counterHTML(COUNTER[p.cnt]) : ""}
+       <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener" style="margin-top:10px">Exact spot on GTABase's map ↗</a></section>`;
+    }
+  }
+  const pins = allPins().filter(p => !S.mf.includes(p.cat));
+  const byR = [...C.regions.map(r => [r.t, pins.filter(p => p.r === r.id)]), ["My pins", pins.filter(p => p.mine)]].filter(([, l]) => l.length);
+  return `<section class="card"><h2 style="font-size:24px">Places</h2><p class="sub">Tap a pin or a place. Numbers on pins are the chapter they matter in.</p>
+   ${byR.map(([t, l]) => `<h3 class="grp">${esc(t)}</h3><ul class="pinlist">${l.map(p => { const st = pinState(p);
+     return `<li><button data-msel="${esc(p.id)}"><span class="dot" style="background:${(C.cats[p.cat] || C.cats.mine)[1]}"></span><span><b>${esc(p.t)}</b><br><span class="wh">${esc((p.d || p.n || "").slice(0, 80))}</span></span><span class="gs">${st ? st.d + "/" + st.n : ""}</span></button></li>`; }).join("")}</ul>`).join("")}</section>`;
+}
+function vMap(){
+  return `<div class="mapwrap"><div class="stack"><div class="mapbox${adding ? " adding" : ""}" id="mbox">${mapSVG()}
+     <div class="mapctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Reset view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="padd" aria-pressed="${adding}" aria-label="Add my own pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M12 7v6M9 10h6"/></svg></button></div>
+     <div class="maphint">${adding ? "Tap the map to drop your pin." : "Schematic, not to scale. Drag to pan, pinch or scroll to zoom."}</div></div>
+    <div class="legend">${Object.entries(C.cats).map(([k, [l, c]]) => `<button class="pill" data-mf="${k}" aria-pressed="${!S.mf.includes(k)}"><span class="dot" style="background:${c}"></span>${esc(l)}</button>`).join("")}
+     <label class="ck"><input type="checkbox" id="mhide" ${S.mhide ? "checked" : ""}> Hide finished</label></div></div>
+   <div class="mapside">${mapSide()}</div></div>`;
+}
+function applyVB(){
+  const svg = $("msvg"); if (!svg) return;
+  svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const k = vb.w / 600;
+  svg.querySelectorAll(".pin").forEach(g => { const t = g.getAttribute("transform").replace(/scale\([^)]*\)/, `scale(${k})`); g.setAttribute("transform", t); });
+}
+function zoom(f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2){
+  const nw = Math.max(90, Math.min(900, vb.w * f)), r = nw / vb.w;
+  vb = {x: cx - (cx - vb.x) * r, y: cy - (cy - vb.y) * r, w: nw, h: vb.h * r}; applyVB();
+}
+function svgPt(svg, cx, cy){ const p = svg.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function bindMap(){
+  const svg = $("msvg"); if (!svg) return;
+  const pts = new Map(); let start = null, moved = 0, pinch = null;
+  svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); moved = 0;
+    start = {x: e.clientX, y: e.clientY, vb: {...vb}, pin: e.target.closest(".pin")};
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y), w: vb.w}; } });
+  svg.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); const m = svgPt(svg, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      zoom(pinch.w * pinch.d / d / vb.w, m.x, m.y); moved = 99; return; }
+    const p0 = svgPt(svg, start.x, start.y), p1 = svgPt(svg, e.clientX, e.clientY);
+    moved = Math.max(moved, Math.hypot(e.clientX - start.x, e.clientY - start.y));
+    if (moved > 6) { vb.x -= p1.x - p0.x; vb.y -= p1.y - p0.y; start.x = e.clientX; start.y = e.clientY; applyVB(); }
+  });
+  const end = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (moved <= 6 && start) {
+      if (adding) { const p = svgPt(svg, e.clientX, e.clientY); const id = "my-" + Date.now();
+        last = snap(); S.pins.push({id, x: Math.round(p.x), y: Math.round(p.y), t: "My pin", n: ""}); adding = false; sel = id; save(); render(); toast("Pin added"); }
+      else if (start.pin) { sel = start.pin.dataset.pin; render(); }
+    }
+    start = null;
+  };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+  svg.addEventListener("wheel", e => { e.preventDefault(); const p = svgPt(svg, e.clientX, e.clientY); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, {passive: false});
+  svg.addEventListener("keydown", e => { const g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sel = g.dataset.pin; render(); } });
+  $("zin").onclick = () => zoom(1 / 1.4); $("zout").onclick = () => zoom(1.4);
+  $("zfit").onclick = () => { vb = {x:0, y:0, w:600, h:900}; applyVB(); };
+  $("padd").onclick = () => { adding = !adding; render(); };
+}
+
+/* ---------- shell ---------- */
+const VIEWS = {home: vHome, map: vMap, collect: vCollect, story: vStory, trophies: vTrophies, more: vMore};
+function render(keepScroll = true){
+  const tab = VIEWS[S.tab] ? S.tab : "home";
+  $("tabs").innerHTML = TABS.map(([id, l, ic]) => `<button class="tab" data-tab="${id}" ${id === tab ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
+  const ch = curCh(); $("chip").textContent = nextMission() ? "Chapter " + ch.n : "Free roam";
+  const y = window.scrollY, focusId = document.activeElement && document.activeElement.id;
+  $("view").innerHTML = VIEWS[tab]();
+  if (tab === "map") bindMap();
+  if (keepScroll) window.scrollTo(0, y);
+  if (focusId && $(focusId) && /^(cq|chq|pinT|pinN)$/.test(focusId)) { const el = $(focusId); el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); }
+}
+function go(tab, extra){
+  S.tab = tab; if (extra) Object.assign(S, extra); save();
+  if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
+  render(false); window.scrollTo(0, 0);
+  const v = $("view"); v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in");
+}
+
+let toastFn = null;
+function toast(msg, label = "Undo", fn = null){
+  $("tmsg").textContent = msg; $("tact").textContent = label; toastFn = fn; $("tact").hidden = !(fn || last);
+  $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("on"), 4500);
+}
+$("tact").addEventListener("click", () => { if (toastFn) toastFn(); else if (last) { S = last; last = null; save(); render(); } toastFn = null; $("toast").classList.remove("on"); });
+
+function toggle(kind, id){
   last = snap();
-  if (S.c[id]) delete S.c[id]; else S.c[id] = true;
-  const it = CHAPTERS.flatMap(c => chapItems(c.id)).find(i => i.id === id);
-  save(); render(); toast((S.c[id] ? "Collected: " : "Unmarked: ") + (it ? it.t : ""));
+  if (kind === "t") { const t = C.trophies.find(x => x[0] === id); if (t && t[6] && S.m[t[6]] && !S.t[id]) { toast("Earned from your story progress"); return; } }
+  if (S[kind][id]) delete S[kind][id]; else S[kind][id] = true;
+  save(); render();
+  if (kind === "m" && S.m[id]) {
+    const i = MIS.findIndex(m => m.id === id), before = MIS.slice(0, i).filter(m => !S.m[m.id]);
+    if (before.length) return toast(`${before.length} earlier mission${before.length > 1 ? "s" : ""} not ticked`, "Tick them too", () => { before.forEach(m => S.m[m.id] = true); save(); render(); });
+    const m = MIS[i]; return toast("Done: " + m.t);
+  }
+  const name = kind === "c" ? ITEM[id]?.t : kind === "str" ? C.strands.find(s => s.id === id)?.t : kind === "t" ? C.trophies.find(x => x[0] === id)?.[1] : "";
+  if (name) toast((S[kind][id] ? "Ticked: " : "Unticked: ") + name);
 }
 function setCount(id, v, max){
   v = Math.max(0, Math.min(max, Math.round(+v || 0)));
-  if ((S.n[id] || 0) === v) { render(); return; }
+  if ((S.n[id] || 0) === v) return render();
   last = snap(); S.n[id] = v; save(); render();
 }
-function go(id){ chap = id; render(); window.scrollTo({top:0}); }
 
-$("main").addEventListener("click", e => {
-  const b = e.target.closest(".step button");
-  if (b) { const c = b.closest(".cn"), inp = c.querySelector("input"); setCount(c.dataset.c, (+inp.value || 0) + (+b.dataset.d), +inp.dataset.max); return; }
-  if (e.target.closest(".step,a")) return;
-  const li = e.target.closest(".it"); if (li) toggle(li.dataset.id);
+document.addEventListener("click", e => {
+  const t = e.target;
+  const st = t.closest(".step button"); if (st) { const c = st.closest(".cn"), inp = c.querySelector("input"); return setCount(c.dataset.c, (+inp.value || 0) + (+st.dataset.d), +inp.dataset.max); }
+  if (t.closest(".step,input,textarea,a")) return;
+  const rv = t.closest("[data-reveal]"); if (rv) { revealed.add(rv.dataset.reveal); return render(); }
+  const tb = t.closest("[data-tab]"); if (tb) { const ex = {}; if (tb.dataset.more) ex.more = tb.dataset.more; if (tb.dataset.chap) ex.cch = tb.dataset.chap; return go(tb.dataset.tab, ex); }
+  const it = t.closest(".it[data-k],.tro[data-k]"); if (it) return toggle(it.dataset.k, it.dataset.id);
+  const o = t.closest("[data-open]"); if (o) { const id = o.dataset.open, cur = S.open[id] ?? (id === curCh().id); S.open[id] = !cur; save(); return render(); }
+  const cp = t.closest("[data-chap]"); if (cp) { S.cch = cp.dataset.chap; save(); return render(); }
+  const mo = t.closest("[data-more]"); if (mo) { S.more = mo.dataset.more; save(); return render(false); }
+  const tf = t.closest("[data-tf]"); if (tf) { troFilter = tf.dataset.tf; return render(); }
+  const cc = t.closest("[data-cc]"); if (cc) { chcat = cc.dataset.cc; return render(); }
+  const rf = t.closest("[data-rf]"); if (rf) { const n = rf.dataset.rf; if (S.rf[n]) delete S.rf[n]; else S.rf[n] = true; save(); return render(); }
+  const mf = t.closest("[data-mf]"); if (mf) { const k = mf.dataset.mf; S.mf = S.mf.includes(k) ? S.mf.filter(x => x !== k) : [...S.mf, k]; save(); return render(); }
+  const ms = t.closest("[data-msel]"); if (ms) { sel = ms.dataset.msel || null; render(); if (sel && window.innerWidth < 900) $("mbox")?.scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  const ps = t.closest("[data-pinsave]"); if (ps) { const p = S.pins.find(x => x.id === ps.dataset.pinsave); if (p) { p.t = $("pinT").value.trim() || "My pin"; p.n = $("pinN").value; save(); sel = null; render(); toast("Pin saved"); } return; }
+  const pd = t.closest("[data-pindel]"); if (pd) { last = snap(); S.pins = S.pins.filter(x => x.id !== pd.dataset.pindel); sel = null; save(); render(); return toast("Pin deleted"); }
 });
-$("main").addEventListener("keydown", e => {
-  const li = e.target.closest(".it");
-  if (li && (e.key === " " || e.key === "Enter")) {
-    e.preventDefault(); const id = li.dataset.id; toggle(id);
-    const n = document.querySelector(`.it[data-id="${CSS.escape(id)}"]`); if (n) n.focus();
-  }
-  if (e.target.matches(".step input") && e.key === "Enter") e.target.blur();
+document.addEventListener("keydown", e => {
+  const it = e.target.closest && e.target.closest(".it[data-k],.tro[data-k]");
+  if (it && (e.key === " " || e.key === "Enter")) { e.preventDefault(); const k = it.dataset.k, id = it.dataset.id; toggle(k, id); const n = document.querySelector(`[data-k="${k}"][data-id="${CSS.escape(id)}"]`); if (n) n.focus(); }
+  if (e.target.matches && e.target.matches(".step input") && e.key === "Enter") e.target.blur();
 });
-$("main").addEventListener("change", e => {
-  if (e.target.matches(".step input")) setCount(e.target.closest(".cn").dataset.c, e.target.value, +e.target.dataset.max);
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.matches(".step input")) return setCount(t.closest(".cn").dataset.c, t.value, +t.dataset.max);
+  if (t.id === "chide") { chide = t.checked; return render(); }
+  if (t.id === "cmiss") { cmiss = t.checked; return render(); }
+  if (t.id === "chknown") { chknown = t.checked; return render(); }
+  if (t.id === "mhide") { S.mhide = t.checked; save(); return render(); }
 });
-$("chaps").addEventListener("click", e => {
-  const b = e.target.closest("[data-ch]"); if (!b) return;
-  history.replaceState(null, "", "#" + b.dataset.ch); go(b.dataset.ch);
+document.addEventListener("input", e => {
+  if (e.target.id === "cq") { cq = e.target.value; render(); }
+  if (e.target.id === "chq") { chq = e.target.value; render(); }
 });
-$("rail").addEventListener("click", e => {
-  const a = e.target.closest("[data-jump]"); if (!a) return;
-  e.preventDefault(); const el = $(a.dataset.jump); if (el) el.scrollIntoView({behavior:"smooth"});
-});
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (CHAPTERS.some(c => c.id === h)) go(h); });
-["q", "hide", "missOnly"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", render));
-$("undo").addEventListener("click", () => { if (last) { S = last; last = null; save(); render(); } $("toast").classList.remove("on"); });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (VIEWS[h] && h !== S.tab) go(h); });
 
-/* settings */
+/* ---------- settings ---------- */
 const dlg = $("settings"), msg = t => { $("msg").textContent = t; };
-const paintEd = () => document.querySelectorAll("#edition button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === S.ed));
-$("dver").textContent = T.version + " (" + T.updated + ")";
-$("openSettings").addEventListener("click", () => { msg(""); paintEd(); resetRow(); dlg.showModal(); });
-dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
-$("edition").addEventListener("click", e => { const b = e.target.closest("[data-ed]"); if (!b) return; S.ed = b.dataset.ed; save(); paintEd(); render(); });
-
-const backup = () => JSON.stringify({app:"gta6-tracker", v:1, saved:new Date().toISOString(), c:S.c, n:S.n, ed:S.ed});
+function paintSettings(){
+  document.querySelectorAll("#edition button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === S.ed));
+  $("spoil").checked = !!S.spoil;
+  $("resetRow").innerHTML = '<button class="btn danger" type="button" id="reset">Reset all progress</button>';
+}
+$("openSettings").addEventListener("click", () => { msg(""); paintSettings(); dlg.showModal(); });
+dlg.addEventListener("click", e => {
+  if (e.target === dlg || e.target.closest("[data-close]")) return dlg.close();
+  const b = e.target.closest("[data-ed]"); if (b) { S.ed = b.dataset.ed; save(); paintSettings(); render(); }
+  if (e.target.id === "reset") $("resetRow").innerHTML = '<span style="align-self:center">Erase everything?</span><button class="btn danger" type="button" id="resetYes">Yes, reset</button><button class="btn" type="button" id="resetNo">Cancel</button>';
+  if (e.target.id === "resetNo") paintSettings();
+  if (e.target.id === "resetYes") { last = snap(); S = {...structuredClone(DEF), ed: S.ed, tab: S.tab}; save(); render(); paintSettings(); msg("Progress reset. Undo is on the toast for a few seconds."); toast("Progress reset"); }
+});
+$("spoil").addEventListener("change", e => { S.spoil = e.target.checked; revealed = new Set(); save(); render(); });
+const backup = () => JSON.stringify({app: "gta6-tracker", v: 2, saved: new Date().toISOString(), ...S});
 $("dl").addEventListener("click", () => {
-  try {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([backup()], {type:"application/json"}));
-    a.download = "gta6-tracker-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    msg("Backup downloaded.");
-  } catch(e) { msg("Download didn't work here. Use Copy backup code instead."); }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([backup()], {type: "application/json"}));
+    a.download = "gta6-companion-backup-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000); msg("Backup downloaded."); } catch(e) { msg("Download didn't work here. Use Copy backup code instead."); }
 });
 $("copy").addEventListener("click", async () => {
   const t = btoa(unescape(encodeURIComponent(backup())));
   try { await navigator.clipboard.writeText(t); msg("Backup code copied. Paste it somewhere safe."); }
-  catch(e) { $("code").value = t; $("code").select(); msg("Couldn't copy automatically. The code is in the box below; copy it by hand."); }
+  catch(e) { $("code").value = t; $("code").select(); msg("Couldn't copy automatically. The code is in the box below."); }
 });
 function restore(text){
-  let o;
-  try { o = JSON.parse(text); } catch(e) { try { o = JSON.parse(decodeURIComponent(escape(atob(text.trim())))); } catch(e2) {} }
-  if (!o || o.app !== "gta6-tracker" || typeof o.c !== "object") { msg("That doesn't look like a tracker backup."); return; }
-  last = snap(); S = {c:o.c || {}, n:o.n || {}, ed:o.ed === "std" ? "std" : "ue"};
-  save(); paintEd(); render(); msg("Progress restored."); toast("Progress restored");
+  let o; try { o = JSON.parse(text); } catch(e) { try { o = JSON.parse(decodeURIComponent(escape(atob(text.trim())))); } catch(e2) {} }
+  if (!o || o.app !== "gta6-tracker" || typeof o.c !== "object") return msg("That doesn't look like a backup from this app.");
+  last = snap(); const {app, v, saved, ...rest} = o; S = {...structuredClone(DEF), ...rest, ed: o.ed === "std" ? "std" : "ue"};
+  save(); paintSettings(); render(); msg("Progress restored."); toast("Progress restored");
 }
 $("restore").addEventListener("click", () => restore($("code").value));
 $("file").addEventListener("change", e => { const f = e.target.files[0]; if (f) f.text().then(restore); e.target.value = ""; });
-function resetRow(){ $("resetRow").innerHTML = '<button class="btn danger" type="button" id="reset">Reset all progress</button>'; }
-$("resetRow").addEventListener("click", e => {
-  if (e.target.id === "reset") $("resetRow").innerHTML = '<span style="align-self:center">Erase every tick and count?</span><button class="btn danger" type="button" id="resetYes">Yes, reset</button><button class="btn" type="button" id="resetNo">Cancel</button>';
-  if (e.target.id === "resetNo") resetRow();
-  if (e.target.id === "resetYes") { last = snap(); S = {c:{}, n:{}, ed:S.ed}; save(); render(); resetRow(); msg("Progress reset. Undo is on the toast for a few seconds."); toast("Progress reset"); }
-});
+$("dver").textContent = C.updated;
 
-/* install + offline */
-let deferred = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").hidden = false; });
-$("install").addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("install").hidden = true; });
-
-render();
+const h0 = location.hash.slice(1); if (VIEWS[h0]) S.tab = h0;
+render(false);
 }
+
 </script>
 </body>
 </html>
