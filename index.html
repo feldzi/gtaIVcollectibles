@@ -30,8 +30,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
- padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
+ padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+ height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
 button,label,.it,a{touch-action:manipulation}
 button{font:inherit;color:inherit}
@@ -39,18 +41,19 @@ a{color:var(--sea)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 
 /* app bar */
-.bar{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+.bar{grid-row:1;z-index:20;background:var(--sea);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
 .bar h1{font-size:24px;font-weight:800;flex:1}
 .bar .chip{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font:600 13px Barlow;white-space:nowrap}
 .iconbtn{flex:none;min-width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:inline-grid;place-items:center;padding:0 10px}
 .iconbtn[hidden]{display:none}
 
 /* bottom tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom))}
+.tabs{grid-row:3;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom))}
 .tab{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;font:600 12px Barlow;color:var(--mute);border-radius:12px}
 .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-current=page]{color:var(--sea);background:light-dark(#e8f3f1,#123f47)}
-#view{padding:14px 14px calc(var(--tabH) + 28px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+#view{grid-row:2;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 14px 28px;width:100%}
+#view>*{max-width:1240px;margin-left:auto;margin-right:auto}
 
 /* shared */
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -146,7 +149,8 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mapbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--water);height:min(64vh,560px);touch-action:none;user-select:none;-webkit-user-select:none}
 .mapbox>svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .mapbox.adding>svg{cursor:crosshair}
-.mapctl{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.mapctl{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:6}
+@media (max-width:640px){.mapctl{grid-template-columns:44px 44px}}
 .mapctl button{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 20px Barlow;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .mapctl button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
 .maphint{position:absolute;left:10px;bottom:10px;right:64px;font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:10px;padding:6px 10px}
@@ -186,29 +190,29 @@ dialog::backdrop{background:rgba(4,20,24,.55)}
 /* ---------- unfolded / wide: side rail + split panes ---------- */
 @media (min-width:640px){
   :root{--tabH:0px}
-  body{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100dvh}
+  body{grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .bar{grid-column:1/-1}
-  .tabs{position:sticky;top:calc(64px + env(safe-area-inset-top));align-self:start;grid-row:2;grid-template-columns:1fr;gap:4px;border-top:0;border-right:1px solid var(--line);height:calc(100dvh - 64px - env(safe-area-inset-top));align-content:start;padding:10px 8px}
+  .tabs{grid-row:2;grid-column:1;grid-template-columns:1fr;gap:4px;border-top:0;border-right:1px solid var(--line);align-content:start;padding:10px 8px;overflow:auto}
   .tab{min-height:62px;font-size:13px}
-  #view{grid-row:2;grid-column:2;width:100%;padding:18px 20px 40px}
+  #view{grid-row:2;grid-column:2;padding:18px 20px 40px}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .toast{bottom:calc(18px + env(safe-area-inset-bottom))}
 }
 @media (min-width:900px){
   .mapwrap{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}
-  .mapbox{height:calc(100dvh - 120px)}
-  .mapside{max-height:calc(100dvh - 120px);overflow:auto}
+  .mapbox{height:calc(100dvh - 210px)}
+  .mapside{max-height:calc(100dvh - 120px);overflow:auto;position:sticky;top:0}
   .collect{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:16px;align-items:start}
   .collect .cside{position:sticky;top:84px}
 }
 
 /* unfolded with a visible hinge: put each pane on its own side of the fold */
 @media (horizontal-viewport-segments:2){
-  body{display:block}
-  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;grid-template-columns:repeat(6,minmax(0,1fr));border-right:0;border-top:1px solid var(--line);padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .tabs{grid-row:3;grid-column:1;grid-template-columns:repeat(6,minmax(0,1fr));border-right:0;border-top:1px solid var(--line);padding-bottom:calc(4px + env(safe-area-inset-bottom))}
   :root{--tabH:64px}
-  #view{max-width:none;padding:0 0 calc(var(--tabH) + 20px)}
+  #view{grid-column:1;padding:0 0 20px}#view>*{max-width:none}
   .split,.mapwrap,.collect{display:grid;grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))}
   .split>*,.mapwrap>*,.collect>*{padding:14px}
   .mapbox{height:calc(100dvh - 150px)}
@@ -219,6 +223,31 @@ dialog::backdrop{background:rgba(4,20,24,.55)}
   .mapbox{height:calc(env(viewport-segment-height 0 0) - 70px)}
   .mapside{max-height:none}
 }
+
+/* map v2 */
+.mapbox{height:max(340px,calc(100dvh - 330px))}
+.mtools{display:flex;gap:8px;align-items:center}
+.msearch{position:relative;flex:1}
+.mhits{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:320px;overflow:auto}
+.mhits button{width:100%;text-align:left;border:0;background:none;padding:10px 12px;display:grid;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.mhits li:first-child button{border-top:0}
+.mapchip{margin-top:6px;border:1px solid var(--sea);color:var(--sea);background:transparent;border-radius:999px;font:600 13px Barlow;padding:4px 10px;min-height:32px;cursor:pointer}
+.maphint.calib{background:var(--pink);color:#fff;font-weight:600}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;max-height:46%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 -8px 30px rgba(0,0,0,.2);z-index:5}
+.sheet .sh h2,.detail .sh h2{font-size:22px}
+.pin.on{filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.tile[aria-pressed=true]{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.mapside .detail{display:none}
+@media (min-width:900px){.mapbox .sheet{display:none}.mapside .detail{display:block}}
+body.mapfull .bar{display:none}
+body.mapfull #view{padding:8px}
+body.mapfull .mapwrap{grid-template-columns:1fr}
+body.mapfull .mapside,body.mapfull .legend{display:none}
+body.mapfull .mapbox{height:calc(100dvh - var(--tabH) - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.mapfull .mapbox .sheet{display:block}
+@media (min-width:640px){body.mapfull .mapbox{height:calc(100dvh - 90px)}}
+@media (max-width:640px){.legend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.legend .pill,.legend .ck{flex:none}}
+.maphint{pointer-events:none}.maphint button{pointer-events:auto}
 
 </style>
 </head>
@@ -1290,45 +1319,214 @@ tips: [
  ["Start the long grinds early","The Shootist, Cunning Stunts, You WAiNKer! and Maximum Withdrawal take the longest."]
 ],
 
-/* ---------- Map (schematic, 600 x 900) ---------- */
-regions: [
- {id:"kalaga", lx:335, ly:195, t:"Mount Kalaga National Park", c:"Lummox County", x:250, y:120, col:"#6f9b5a"},
- {id:"gellhorn", lx:250, ly:245, t:"Port Gellhorn", c:"Kelly County", x:115, y:250, col:"#c7a15a"},
- {id:"ambrosia", t:"Ambrosia", c:"", x:330, y:300, col:"#b9a37a"},
- {id:"leonard", lx:450, ly:480, t:"Leonard County", c:"East coast", x:470, y:430, col:"#8fb2a0"},
- {id:"grass", t:"Grassrivers", c:"", x:310, y:590, col:"#5f9d7c"},
- {id:"vice", lx:430, ly:735, t:"Vice City", c:"Vice-Dale County", x:470, y:650, col:"#e07a9a"},
- {id:"keys", lx:175, ly:800, t:"Leonida Keys", c:"Mariana County", x:330, y:820, col:"#4fb8b4"}
+/* ---------- Map: official grid, rows A–M (top to bottom) × columns 1–9. "≈" = estimated square ---------- */
+counties: [
+ {id:"keys", t:"Leonida Keys", r:[10,11,2,6], col:"#4fb8b4", lab:"L4"},
+ {id:"lummox", t:"Lummox County", r:[1,3,4,6], col:"#6f9b5a", lab:"B5"},
+ {id:"kelly", t:"Kelly County", r:[3,6,3,5], col:"#c7a15a", lab:"F4"},
+ {id:"leonard", t:"Leonard County", r:[3,5,6,7], col:"#8fb2a0", lab:"D7"},
+ {id:"vicedale", t:"Vice-Dale County", r:[6,9,6,8], col:"#e07a9a", lab:"I7"},
+ {id:"mariana", t:"Mariana County", r:[6,10,3,5], col:"#5f9d7c", lab:"H4"}
 ],
+towns: [["Mount Kalaga","C5"],["Port Gellhorn","E3"],["Ambrosia","≈E5"],["Lake Leonida","E6"],["Vice City","G7"],["Vice Beach","G8"],["VCIA","H6"],["Hamlet","I6"],["Balsero","G6"],["Stockyard","F7"],["Capri","G3"],["Grassrivers","I4"],["Pelican Valley","J5"],["Key Lento","K6"],["Mile Zero","L3"],["Buckskin Swamp","G5"]],
 pins: [
- {id:"p-jhouse", t:"Jason's house", cat:"story", r:"keys", x:300, y:800, ch:"ch1", d:"Peach Palm Drive, Key Lento. Five missable reads, five repairs and the balcony meditation.", ids:["m-ashes","m-body","m-lethal","m-orca","m-hook","med-1","r-stairs","r-roof","r-rail","r-wall","r-paint"]},
- {id:"p-kenton", t:"Kenton's dive shop", cat:"shop", r:"keys", x:318, y:812, ch:"ch1", d:"Key Lento. Sell treasure here; diving unlocks after Island Dreams."},
- {id:"p-247", t:"247 store, Sunbelt Hwy", cat:"collect", r:"keys", x:285, y:812, d:"Backup copy of Off the Hook: Reel Talk.", ids:["m-hook"]},
- {id:"p-ocio", t:"Nuestra Señora del Ocio", cat:"wreck", r:"keys", x:350, y:790, ch:"ch1", d:"East of Key Lento, past the island northeast of Kenton's shop. 10 doubloons.", cnt:"c-ocio"},
- {id:"p-noche", t:"Nuestra Señora de la Noche", cat:"wreck", r:"keys", x:330, y:845, ch:"ch1", d:"Southeast of Key Lento's southern tip.", grp:"noche-"},
- {id:"p-laxa", t:"Nuestra Señora de la Ética Laxa", cat:"wreck", r:"keys", x:300, y:870, ch:"ch1", d:"Farther south, off Abismo Key.", grp:"laxa-"},
- {id:"p-luj", t:"Nuestra Señora Lujuriosa", cat:"wreck", r:"keys", x:430, y:850, ch:"ch2", d:"Southeastern island cluster. 6 treasures.", grp:"c2-luj-"},
- {id:"p-urca", t:"Urca de Cinco Torres", cat:"wreck", r:"keys", x:455, y:835, ch:"ch2", d:"Same southeastern waters as Lujuriosa. Do both in one trip.", grp:"c2-se-"},
- {id:"p-smooth", t:"Smooth Sand meditation", cat:"med", r:"keys", x:245, y:830, d:"Sandbar west of Capri, Mariana County.", ids:["ss-j","ss-l"]},
- {id:"p-motel", t:"Starlet Motel", cat:"story", r:"gellhorn", x:130, y:270, ch:"ch2", d:"US-183, Port Gellhorn. Two missable cards and two magazines. Closes after Checking Out.", ids:["c2-card-vicki","c2-card-victor","c2-mag-pyramid","c2-mag-wang"]},
- {id:"p-delights", t:"Delights club", cat:"collect", r:"gellhorn", x:100, y:285, ch:"ch2", d:"Kelly County. Card: Harley (#83), booth on the east wall.", ids:["c2-card-harley"]},
- {id:"p-moses", t:"Moses' garage", cat:"shop", r:"gellhorn", x:145, y:240, ch:"ch2", d:"Port Gellhorn. Sell untracked stolen cars."},
- {id:"p-raceway", t:"Gellhorn Raceway", cat:"activity", r:"gellhorn", x:90, y:225, d:"Races here count toward the Repair Vehicle cheat."},
- {id:"p-swamp", t:"Swamp meditation", cat:"med", r:"gellhorn", x:160, y:330, d:"Buckskin Swamp, Kelly County: wooden dock by a lookout tower.", ids:["any-med-swamp-j","any-med-swamp-l"]},
- {id:"p-worn", t:"Worn Stone meditation", cat:"med", r:"gellhorn", x:180, y:205, d:"Emerald River bank at Camp Moonflower, Kelly County.", ids:["any-med-worn-j","any-med-worn-l"]},
- {id:"p-red", t:"Red Rocks meditation", cat:"med", r:"gellhorn", x:75, y:190, d:"Manifest Canyon, Kelly County, near where the train tracks cross the highway.", ids:["any-med-red-j","any-med-red-l"]},
- {id:"p-wheel", t:"Water Wheel meditation", cat:"med", r:"kalaga", x:200, y:160, d:"Ruined paper mill on a river in south Moreau, Lummox County.", ids:["any-med-wheel-j","any-med-wheel-l"]},
- {id:"p-cliff", t:"Jutting Cliff meditation", cat:"med", r:"kalaga", x:265, y:95, d:"By a tower overlooking a mine, Mount Kalaga National Park.", ids:["any-med-cliff-j","any-med-cliff-l"]},
- {id:"p-fall", t:"Waterfall meditation", cat:"med", r:"kalaga", x:315, y:135, d:"Northwest of Tallaloko, overlooking a waterfall, Lummox County.", ids:["any-med-fall-j","any-med-fall-l"]},
- {id:"p-ascent", t:"Ascent Mountain meditation", cat:"med", r:"kalaga", x:245, y:70, d:"Stone circle at the peak of Mount Kalaga.", ids:["any-med-ascent"]},
- {id:"p-seaside", t:"Seaside meditation", cat:"med", r:"leonard", x:505, y:420, d:"Rocky outcrop on the beach east of Waning Sands, Leonard County.", ids:["any-med-sea-j","any-med-sea-l"]},
- {id:"p-bayside", t:"Jason's Bayside Apartment", cat:"story", r:"vice", x:455, y:640, ch:"ch3", d:"#201 Catalan Blvd, Vice City. Two missable magazines.", ids:["c3-mag-passion","c3-mag-pricks"]},
- {id:"p-ajax", t:"Ajax Gym", cat:"story", r:"vice", x:500, y:625, ch:"ch4", d:"Vickery Drive, Oldby Island, Vice Beach. Remote Strike, Lucia only, during Blood Sweat and Gear.", ids:["c4-mag-remote"]},
- {id:"p-pegassi", t:"Pegassi Residences", cat:"story", r:"vice", x:510, y:665, ch:"ch5", d:"Tequesta Retreat, Vice Beach. Penthouse Level 3 magazine.", ids:["c5-mag-lights"]},
- {id:"p-ocean", t:"Ocean Beach", cat:"secret", r:"vice", x:520, y:690, d:"Trophy In The Beginning…: enjoy a cocktail with a view."},
- {id:"p-washington", t:"Washington Beach", cat:"secret", r:"vice", x:525, y:645, ch:"ch4", d:"Ultimate Edition boat. Use it in Chapter 4 to be safe.", ids:["c4-ue-boat"]}
+ {id:"p-jhouse", t:"Jason's house", cat:"story", g:"K6", o:[-25,-12], ch:"ch1", d:"Peach Palm Drive, Key Lento. Five missable reads, five repairs and the balcony meditation.", ids:["m-ashes","m-body","m-lethal","m-orca","m-hook","med-1","r-stairs","r-roof","r-rail","r-wall","r-paint"]},
+ {id:"p-kenton", t:"Kenton's dive shop", cat:"shop", g:"K6", o:[18,-28], ch:"ch1", d:"Key Lento. Sell treasure here; diving unlocks after Island Dreams."},
+ {id:"p-chucks", t:"Chuck's Tackle & Shot", cat:"guns", g:"K6", o:[30,18], d:"Key Lento. Free Moreland 850 shotgun in the hunting tutorial; sells the Mahi Nipper .38 ($1,160)."},
+ {id:"p-247", t:"247 store, Sunbelt Hwy", cat:"collect", g:"K6", o:[-8,28], d:"Backup copy of Off the Hook: Reel Talk.", ids:["m-hook"]},
+ {id:"p-ocio", t:"Nuestra Señora del Ocio", cat:"wreck", g:"≈K7", o:[-25,0], ch:"ch1", d:"East of Key Lento, past the island northeast of Kenton's shop. 10 doubloons.", cnt:"c-ocio"},
+ {id:"p-noche", t:"Nuestra Señora de la Noche", cat:"wreck", g:"≈L6", o:[25,-15], ch:"ch1", d:"Southeast of Key Lento's southern tip.", grp:"noche-"},
+ {id:"p-laxa", t:"Nuestra Señora de la Ética Laxa", cat:"wreck", g:"≈L6", o:[-20,25], ch:"ch1", d:"Farther south, off Abismo Key.", grp:"laxa-"},
+ {id:"p-luj", t:"Nuestra Señora Lujuriosa", cat:"wreck", g:"≈L7", o:[-15,-10], ch:"ch2", d:"Southeastern island cluster. 6 treasures.", grp:"c2-luj-"},
+ {id:"p-urca", t:"Urca de Cinco Torres", cat:"wreck", g:"≈L7", o:[25,20], ch:"ch2", d:"Same southeastern waters as Lujuriosa. Do both in one trip.", grp:"c2-se-"},
+ {id:"p-smooth", t:"Smooth Sand meditation", cat:"med", g:"≈G2", o:[25,0], d:"Sandbar west of Capri, Mariana County.", ids:["ss-j","ss-l"]},
+ {id:"p-motel", t:"Starlet Motel", cat:"story", g:"E3", o:[12,-22], ch:"ch2", d:"US-183, Port Gellhorn. Two missable cards and two magazines. Closes after Checking Out.", ids:["c2-card-vicki","c2-card-victor","c2-mag-pyramid","c2-mag-wang"]},
+ {id:"p-delights", t:"Delights club", cat:"collect", g:"≈E3", o:[-28,8], ch:"ch2", d:"Kelly County. Card: Harley (#83), booth on the east wall.", ids:["c2-card-harley"]},
+ {id:"p-moses", t:"Moses", cat:"shop", g:"E3", o:[28,22], ch:"ch2", d:"Port Gellhorn. Register and sell untracked stolen cars."},
+ {id:"p-raceway", t:"Gellhorn Raceway", cat:"activity", g:"≈E4", o:[0,0], d:"Races here count toward the Repair Vehicle cheat."},
+ {id:"p-swamp", t:"Swamp meditation", cat:"med", g:"G5", o:[0,0], d:"Buckskin Swamp, Kelly County: wooden dock by a lookout tower.", ids:["any-med-swamp-j","any-med-swamp-l"]},
+ {id:"p-worn", t:"Worn Stone meditation", cat:"med", g:"≈D4", o:[0,0], d:"Emerald River bank at Camp Moonflower, Kelly County.", ids:["any-med-worn-j","any-med-worn-l"]},
+ {id:"p-red", t:"Red Rocks meditation", cat:"med", g:"≈D3", o:[0,-10], d:"Manifest Canyon, Kelly County, near where the train tracks cross the highway.", ids:["any-med-red-j","any-med-red-l"]},
+ {id:"p-wheel", t:"Water Wheel meditation", cat:"med", g:"≈C4", o:[0,0], d:"Ruined paper mill on a river in south Moreau, Lummox County.", ids:["any-med-wheel-j","any-med-wheel-l"]},
+ {id:"p-cliff", t:"Jutting Cliff meditation", cat:"med", g:"C5", o:[-25,-18], d:"By a tower overlooking a mine, Mount Kalaga National Park.", ids:["any-med-cliff-j","any-med-cliff-l"]},
+ {id:"p-ascent", t:"Ascent Mountain meditation", cat:"med", g:"C5", o:[18,12], d:"Stone circle at the peak of Mount Kalaga.", ids:["any-med-ascent"]},
+ {id:"p-fall", t:"Waterfall meditation", cat:"med", g:"≈C6", o:[0,0], d:"Northwest of Tallaloko, overlooking a waterfall, Lummox County.", ids:["any-med-fall-j","any-med-fall-l"]},
+ {id:"p-seaside", t:"Seaside meditation", cat:"med", g:"≈E7", o:[25,0], d:"Rocky outcrop on the beach east of Waning Sands, Leonard County.", ids:["any-med-sea-j","any-med-sea-l"]},
+ {id:"p-bayside", t:"Jason's Bayside Apartment", cat:"story", g:"G7", o:[-15,18], ch:"ch3", d:"#201 Catalan Blvd, Vice City. Two missable magazines.", ids:["c3-mag-passion","c3-mag-pricks"]},
+ {id:"p-ajax", t:"Ajax Gym", cat:"story", g:"G8", o:[-25,-28], ch:"ch4", d:"Vickery Drive, Oldby Island, Vice Beach. Remote Strike, Lucia only, during Blood Sweat and Gear.", ids:["c4-mag-remote"]},
+ {id:"p-pegassi", t:"Pegassi Residences", cat:"story", g:"G8", o:[22,-8], ch:"ch5", d:"Tequesta Retreat, Vice Beach. Penthouse Level 3 magazine.", ids:["c5-mag-lights"]},
+ {id:"p-ocean", t:"Ocean Beach", cat:"secret", g:"G8", o:[10,32], d:"Trophy In The Beginning…: enjoy a cocktail with a view."},
+ {id:"p-washington", t:"Washington Beach", cat:"secret", g:"G8", o:[-28,26], ch:"ch4", d:"Ultimate Edition boat. Use it in Chapter 4 to be safe.", ids:["c4-ue-boat"]},
+ {id:"p-vcia", t:"VCIA airport", cat:"secret", g:"H6", o:[0,0], d:"Trophy Catch Me If You Can: make an unscheduled departure."},
+ {id:"p-kingfish", t:"Kingfishers base", cat:"activity", g:"J4", o:[0,0], d:"West of Pelican Valley. Gang base; Kingfishers W-22 sniper rifle here."},
+ {id:"p-plane", t:"Old plane wreck", cat:"secret", g:"J5", o:[20,20], d:"Swamp bank in Pelican Valley. Notepad leads to a yacht stash."},
+ {id:"p-teddy", t:"Teddy bear factory", cat:"secret", g:"J6", o:[-20,-30], d:"Red warehouse south-east of Hamlet."},
+ {id:"p-paul", t:"Villa garage car", cat:"secret", g:"G8", o:[35,5], d:"Vespucci Island villa garage: the tribute car guides call the Paul Walker car."}
 ],
-cats: {story:["Story places","#ff4f8b"], wreck:["Shipwrecks","#2f7fd8"], med:["Meditation","#8a5cd6"], collect:["Collectibles","#e5a100"], shop:["Shops & contacts","#0b7a5c"], activity:["Activities","#d2691e"], secret:["Secrets & trophies","#444"], mine:["My pins","#d23a5f"]}
+cats: {story:["Story places","#ff4f8b"], wreck:["Shipwrecks","#2f7fd8"], med:["Meditation","#8a5cd6"], collect:["Collectibles","#e07a1f"], weapon:["Unique weapons","#c9a227"], guns:["Gun stores","#b3261e"], shop:["Shops & contacts","#0b7a5c"], activity:["Activities","#5b6b73"], secret:["Secrets & trophies","#2b2b2b"], mine:["My pins","#00a6c8"]}
+};
+
+// Weapons. Standard: [name, price, how]. Unique: [name, where, grid, flags].
+// flags: ch1..ch5 = tied to that chapter, miss = missable, ue = Ultimate Edition, lucia/jason = character-only,
+// shop = bought, op = illegal operation (gang op), story = after a story mission, unk = location not found yet.
+// grid "≈X" = estimated square (guide gives the area, not the square).
+window.WEAPONS = {
+standard: [
+ {c:"Pistols", l:[["Girardi ES9","$700","You start with it"],["Scorpio Nipper .38","$550","Ammu-Nation"],["Klose K17","$975","Ammu-Nation"],["Duke 1922","$1,050","Ammu-Nation"],["Girardi ES18","$1,550","Ammu-Nation"],["Klose K17 MCD","$1,700","Ammu-Nation"],["Schlamm DRX","$2,100","Ammu-Nation"],["Fairview Kalinga .50","$3,100","Ammu-Nation"]]},
+ {c:"Revolvers", l:[["Wortham WCR1","$600","Ammu-Nation, after buying 4 guns"],["Hawk & Little .38","$1,075","Ammu-Nation, after buying 4 guns"],["Duke Mustang .357","$1,800","Ammu-Nation, after buying 2 guns"],["Scorpio Akulus","$3,000","Ammu-Nation"],["Hawk & Little Morgan","Bonus","Ultimate Edition"]]},
+ {c:"SMGs", l:[["Wortham W-10","$825","Ammu-Nation"],["Zhang Wu Type 9","$1,100","Ammu-Nation"],["BZI Vatra","$1,200","Ammu-Nation"],["Deever Tech DSG","$1,350","Ammu-Nation"],["Schlamm DW-9","—","Ammu-Nation"],["Vom Feuer VF5","$2,325","Ammu-Nation"],["Vom Feuer VF5C","$2,600","Ammu-Nation"],["ADB PD-90","$3,350","Ammu-Nation"]]},
+ {c:"Shotguns", l:[["Fortune & Son Moreland 850","$700","Free in the hunting tutorial at Chuck's Tackle & Shot, Key Lento"],["Fortune & Son Gorse 425","$850","Ammu-Nation"],["Shrewsbury Drifter","$1,150","Ammu-Nation"],["Shrewsbury Hobo","$1,325","Ammu-Nation"],["Mason & Keen Longshot","$1,425","Ammu-Nation"],["Mason & Keen Shortstraw","$1,625","Ammu-Nation"],["Girardi AZ1200","$2,300","Ammu-Nation"],["Girardi Verro","$2,700","Ammu-Nation"],["Girardi Super400","$2,825","Ammu-Nation"],["Kozlov KVGA-12","$3,650","Ammu-Nation"],["Goodwin Comshot 12","$3,825","Ammu-Nation"]]},
+ {c:"Assault rifles", l:[["Duke 556","$1,450","Ammu-Nation"],["Kozlov KZ-59","$1,250","Ammu-Nation, after buying 2 guns"],["Kozlov Hind","$1,700","Ammu-Nation"],["Hillinger Heathen","$2,450","Ammu-Nation"],["ADB FRA","$2,900","Ammu-Nation, after buying 2 guns"],["Vom Feuer VF-G1","$3,700","Ammu-Nation"]]},
+ {c:"Tactical rifles", l:[["Hawk & Little Mediator","$900","Ammu-Nation"],["Wortham W-14","$1,400","Ammu-Nation"],["Hillinger M306","$2,375","Ammu-Nation, after buying 4 guns"],["Hillinger M306 TMR","$2,550","Ammu-Nation, after gold at every shooting range"]]},
+ {c:"Sniper rifles", l:[["Wortham W-22","—","Source not confirmed yet"],["Fortune & Son Laird 350","$950","Ammu-Nation"],["Shrewsbury SM-69","$1,850","Ammu-Nation after buying 2 guns, or free on a radio tower in Key Lento"],["Shrewsbury SMS-01","$2,150","Ammu-Nation"],["Fairview FF-SR","$2,950","Ammu-Nation"],["Fairview FF-50","$3,975","Ammu-Nation"]]},
+ {c:"Machine guns", l:[["Goodwin LMG 6","—","Source not confirmed yet"],["ADB M350","$10,000","Ammu-Nation"]]},
+ {c:"Launchers", l:[["Hillinger Boomer","$12,000","Ammu-Nation"],["Deever Tech GLR40","$15,500","Expanded Ammu-Nations, or free in a garage at the Sunrise Motel, Tequesta"],["Hauners H-AT","$16,000","Expanded Ammu-Nations (Big Shots in Hamlet, Woodhatch in Capri)"]]},
+ {c:"Melee", l:[["Baseball Bat","—","Found around Leonida"],["Brass Knuckles","$95","Shops"],["Golf Club","—","Found around Leonida"],["Hammer","—","Found around Leonida"],["Heavy-Duty Blade","—","Found around Leonida"],["Knife","—","Found around Leonida"],["Pool Cue","—","Found around Leonida"],["Switchblade","$290","Shops"],["Wrench","—","Found around Leonida"]]},
+ {c:"Explosives", l:[["Flash Grenade","—","Found or bought"],["Frag Grenade","$140","Shops"],["Molotov","—","Found or bought"],["Sticky Bomb","$185","Shops"]]}
+],
+unique: [
+ {c:"Pistols", l:[
+  ["Brainwasher 1922","","","unk"],["Brian's 1922","","","unk"],
+  ["Deadringer 1922","Mobile home on the south bank of the Moreau River, East Lummox County","≈C4",""],
+  ["Martha's 1922","Fireplace of the Outlaw's Cabin in Moreau, through the cellar","≈C4",""],
+  ["Money Bag 1922","Couch in the Moreau River mobile home","≈C4",""],
+  ["Monty's 1922","","","unk"],["Raul's 1922","","","unk"],
+  ["Russo's 1922","President Russo's hidden bunker on Sharktooth Island","",""],
+  ["The Silver 1922","Big Shots Ammu-Nation, Hamlet · $2,210","I6","shop"],
+  ["Black Eagle Import Kalinga .50","Office safe, Black Eagle warehouse, Balsero. The code is on the office computer","G6",""],
+  ["Convict Kalinga .50","","","unk"],
+  ["Gil's Kalinga .50","Practice safe in the mission Safe Word","","ch3 story"],
+  ["The Guardian ES18","Back-office safe, Saber Shipping Yard, Little Cuba. Code 8046","G7",""],
+  ["Duval Signature ES9","Ultimate Edition bonus","","ue"],
+  ["Quarter Mile ES9","Illegal operation at Chatfield Storage & Logistics, Waxman Island","≈G8","op"],
+  ["Sand Storm ES9","Big Shots Ammu-Nation, Hamlet · $1,470","I6","shop"],
+  ["Caminos Signature K17","Ultimate Edition bonus","","ue"],
+  ["DWNPLY's K17","","","unk"],
+  ["EJ's K17","Next to EJ's body by the railroad tracks in Manifest Canyon","≈D3",""],
+  ["Nite Raptor K17","Black Eagle, Balsero · $2,050","G6","shop"],
+  ["PTT Youngin$ K17","Illegal operation at Kamar Devon Community Center","","op"],
+  ["San4San K17","Illegal operation at Sound4Sound Studio","","op"],
+  ["Dumpster K17 MCD","","","unk"],
+  ["Stoner K17 MCD","Room 115, Big Day Motel, north of Ambrosia","≈D5",""],
+  ["Rogue Alpha DRX","Quickscope, Downtown Vice City · $4,410","G7","shop"],
+  ["The Patriarch DRX","Underwater by a sunken car, south-west Kalaga Reservoir","≈C5",""],
+  ["Assassin Nipper .38","Floor hatch of a wrecked boat, south-east Permit Keys, east of Mile Zero Air Station","L3",""],
+  ["Low Point Nipper .38","","","unk"],
+  ["Mahi Nipper .38","Chuck's Tackle & Shot, Key Lento · $1,160","K6","shop"],
+  ["Turnt Nipper .38","Seat of a crashed paratrike in a tree, north tip of Bobcat Bight","",""],
+  ["Zodiac Nipper .38","Illegal operation at Ocean Beach Lab","G8","op"]]},
+ {c:"Revolvers", l:[
+  ["Couch Potato Mustang .357","Couch hanging from a tree on Tanglewood Lane, Port Gellhorn. Shoot it down and sit on it","E3",""],
+  ["Honky Tonk Mustang .357","Phil's Ammu-Nation, Southside · $3,780","I6","shop"],
+  ["Cargo H&L .38","Yellow container, Port Vice City cargo yard. Needs a lock cutter","≈H7",""],
+  ["Donnie's H&L .38","Trunk of Donnie's car during a Chapter 1 mission","K6","ch1 miss"],
+  ["Jack Sheepe H&L .38","Biff's Gun Supply, Ambrosia · $2,260","≈E5","shop"],
+  ["Lyle's H&L .38","Trunk of a car in an old barn in Bonanza","",""],
+  ["Ride Free H&L .38","Thirsty Wolf biker hideout, east of Ambrosia","≈E6",""],
+  ["Kingfishers Akulus","Illegal operation at Sunrise RV Park, near Cottonwood Lake","","op"],
+  ["Swamp Bait Akulus","Hunter's cabin in the Pelican Valley marsh, south-west of Hamlet","J5",""],
+  ["Iron & Oak WCR-1","Iron & Oak, Stockyard · $1,260","F7","shop"]]},
+ {c:"SMGs", l:[
+  ["Chronic Vatra","Illegal operation at Industrial Weed Grow","","op"],
+  ["Double Cross Vatra","Seabed west of Bobcat Key, below floating bodies","",""],
+  ["Kolt & Associates Vatra","Illegal operation at June Warehouse, Port Gellhorn","E3","op"],
+  ["Spangled Vatra","Jackson Firearms, Salton · $2,520","G7","shop"],
+  ["Eris Fresh DSG","Ultimate Edition bonus","","ue"],
+  ["Pocketblast DSG","Griffin Shooting Range · $2,840","G6","shop"],
+  ["Dazzler DW-9","Iron & Oak, Stockyard · $3,680","F7","shop"],
+  ["Furry DW-9","","","unk"],
+  ["Crabshack VF5","Boat house at the Pelican Valley Outpost","J5",""],
+  ["Guardia Brothers VF5","Saber Shipping Facility, Balsero","G6",""],
+  ["Midlife Crisis VF5","","","unk"],
+  ["Scrapper VF5C","Top floor of the La Cascara Motel, Port Gellhorn","E3",""],
+  ["Bae-Luxe's W-10","","","unk"],
+  ["Chromium W-10","Illegal operation at La Perle Trap House","G7","op"],
+  ["Little Friend W-10","Second-floor room, Sunlite Motel, Ocean Beach","G8",""],
+  ["Moneymaker W-10","Tequesta Guns & Ammo · $1,557","","shop"],
+  ["Roxy's W-10","","","unk"],["Tyrone's W-10","","","unk"],
+  ["Conspiracist Type 9","Bunker under a mobile-home hatch, south-west of Griffin Shooting Range, Balsero","G6",""],
+  ["Marabunta Grande Type 9","Illegal operation at Weed Grow","","op"],
+  ["Neon Sunset Type 9","Vice City Firearms, Salton · $2,310","G7","shop"]]},
+ {c:"Shotguns", l:[
+  ["Basher Gorse 425","Pawn & Gun, Port Gellhorn · $1,790","E3","shop"],
+  ["San4San Gorse 425","Illegal operation at Parlor Apartments","","op"],
+  ["Smuggler Gorse 425","By an abandoned smuggler's boat on a small island east of Mile Zero Air Station","L3",""],
+  ["CPD Moreland 850","","","unk"],
+  ["Gutterball Moreland 850","Kingpin Bowling, Port Gellhorn","E3",""],
+  ["Watcher Pro Moreland 850","Tactical Outlet Guns, Belville · $1,470","","shop"],
+  ["Nitepower AZ1200","Black Eagle, Balsero · $4,830","G6","shop"],
+  ["Bruiser Super400","Vice City Gun & Pawn, Rockridge · $5,930","G7","shop"],
+  ["Hostile Super400","Illegal operation at Mill Station Radar Base, Grassrivers","I4","op"],
+  ["Throttler Verro","Farm Fix Meth Lab, Belville","",""],
+  ["Hellspawn Comshot 12","Carved-throne campsite, western North Kelly County. Survive the challenge","≈D3",""],
+  ["Unpacked Comshot 12","Upstairs bathroom of a house on Key Lento's north-west coast","K6",""],
+  ["Final Chapter KVGA-12","Irons Building Supply, Ambrosia","≈E5",""],
+  ["Woodhatch Longshot","Woodhatch Ammu-Nation, Capri · $2,990","G3","shop"],
+  ["Final Chapter Shortstraw","Illegal operation at Hog Stars Garage","","op"],
+  ["Darknite Drifter","Gellhorn Outfitters, Port Gellhorn · $2,420","E3","shop"],
+  ["Dirty Drifter","Trunk of a blue car caught in a mudslide off the Bonanza coastal road","",""],
+  ["Backdoor Hobo","Zenon's Pawn Shop, La Perle · $2,502","G7","shop"],
+  ["Marabunta Grande Hobo","Weapon crate in a storage building in Hamlet, near the pawn shop","I6",""]]},
+ {c:"Assault rifles", l:[
+  ["Guardia Brothers FRA","Top floor of Casa Guardia, Little Cuba","G7",""],
+  ["Clunker 556","Brooks Boatworks, Port Gellhorn","E3",""],
+  ["Cockroach Xtreme 556","One-car garage in the Sunrise Motel courtyard, Tequesta","",""],
+  ["Cold War 556","Government bunker in Big Pine","",""],
+  ["GRX 556","Illegal operation at Leonida Carrier Warehouse, Balsero","G6","op"],
+  ["Kolt & Associates 556","Kolt & Associates stash house, Port Gellhorn","E3",""],
+  ["Raul's CQB 556","","","unk"],["Raul's Heist 556","","","unk"],
+  ["Star Spangled 556","Phil's Ammu-Nation, Southside · $3,050","I6","shop"],
+  ["Kingpin Heathen","Illegal operation at Vespucci Mansion, Vespucci Island","G8","op"],
+  ["Vice City Heathen","Prestige Firearms, Ocean Beach · $5,150","G8","shop"],
+  ["Little Cuba Hind","Martez Empeños, Little Cuba · $3,570","G7","shop"],
+  ["Drug Mule KZ-59","Underwater below a sunken speedboat off the north coast of the Riquezas Keys","",""],
+  ["La Polilla Negra KZ-59","Illegal operation at Palmer Fishing Warehouse","","op"],
+  ["Marabunta Grande KZ-59","Nova Auto Junkyard, Hamlet","I6",""],
+  ["Nightmare KZ-59","Rodgers Ranch · $2,630, after gold at every Rodgers Ranch range","","shop"],
+  ["Pete's KZ-59","Pilot Pete mission at Sundown Private Airfield","","ch4 jason story"],
+  ["San4San KZ-59","Illegal operation at JanJak's Garage","","op"],
+  ["La Polilla Negra VF-G1","Illegal operation at Watson Bay Safehouse","","op"]]},
+ {c:"Tactical rifles", l:[
+  ["Mossy Mediator","Barrage Gun Supply, Southwind · $1,890","≈L4","shop"],
+  ["Black Eagle Import M306 TMR","Black Eagle warehouse, Balsero, through a gap only Lucia fits through","G6","lucia"],
+  ["Copperheads W-14","","","unk"],
+  ["Shack Attack W-14","Richardson Hunting Supplies · $2,940","","shop"]]},
+ {c:"Sniper rifles", l:[
+  ["Island Poacher FF-50","Take it from the hunter during the Hyde Island hunt","",""],
+  ["Internal Affairs FF-SR","North-west helipad roof on Northside Ave, Washington Beach","G8","story"],
+  ["Fincredible Laird 350","Guns Aplenty!, Watson Bay · $2,000","","shop"],
+  ["Hunter's Laird 350","Reward for driving a wounded hunter to hospital (random event)","","miss"],
+  ["Kingfishers Laird 350","Illegal operation at Manatee Motel","","op"],
+  ["Mister Mangrove Laird 350","","","unk"],
+  ["Twin's Laird 350","Under a hunting stand in the woods east of Kalaga Reservoir","≈C5",""],
+  ["Cruel Huntsman's SM-69","Boardwalk of the hunter's cabin in the Pelican Valley marsh","J5",""],
+  ["FIB SM-69","Skyscraper roof between two hospitals, Vice Beach","G8","story"],
+  ["Firebreak SM-69","R. Willis Jr. Supplies, Lummox County · $3,890","≈C5","shop"],
+  ["Killtelligence SM-69","Given by Bret Vogel when his hunting quests start","",""],
+  ["Gun Nut SMS-01","","","unk"],
+  ["IAA SMS-01","Roof of the Aichi Condominiums, Washington Beach","G8","story"],
+  ["Kingfishers W-22","Kingfishers camp","J4",""],
+  ["Redneck W-22","Abandoned yellow train car on the north bank of the river in Moreau","≈C4",""]]},
+ {c:"Machine guns", l:[
+  ["Francisco's LMG 6","Pick it up during the mission VCIA Takedown","H6","ch4 story"],
+  ["Mercenary LMG 6","Another yellow container in the Port Vice City cargo yard","≈H7",""]]},
+ {c:"Melee", l:[
+  ["Bae-Luxe's Bat","Reward for the mission Cooties","","ch3 story"],
+  ["Buntosaurus Bat","Batting cages at Dino Golf, Frogswater","",""],
+  ["Candy Suxxx Bat","","","unk"],["Cursed Knife","","","unk"],
+  ["Explorer's Knife","Underwater caves of the Emerald River, through Selkie Hole","",""],
+  ["Shark Knife","Seabed ravine north of the Saint Attaway Islands, by a shark cage","",""],
+  ["Soldier's Combat Knife","Hatch of a half-sunken tank between Bobcat Bight and Bobcat Key","",""],
+  ["Tallaloko Knife","Locked upstairs room of a cabin on the west side of Lake Tallaloko","",""]]}
+],
+stores: [
+ {t:"Woodhatch (Expanded Ammu-Nation)", g:"G3", a:"Capri"},
+ {t:"Black Eagle (Expanded Ammu-Nation)", g:"G6", a:"Balsero"},
+ {t:"Iron & Oak (Expanded Ammu-Nation)", g:"F7", a:"Stockyard"},
+ {t:"Big Shots (Expanded Ammu-Nation)", g:"I6", a:"Hamlet"},
+ {t:"Phil's Ammu-Nation", g:"I6", a:"Southside"},
+ {t:"Chuck's Tackle & Shot", g:"K6", a:"Key Lento"}
+]
 };
 
 </script>
@@ -1349,9 +1547,11 @@ const TABS = [
 ];
 
 /* ---------- state ---------- */
-const DEF = {c:{}, n:{}, ed:"ue", m:{}, t:{}, h:{}, cu:{}, str:{}, rf:{}, pins:[], spoil:true, tab:"home", cch:"ch1", more:"hundred", mf:[], mhide:false, open:{}};
+const DEF = {c:{}, n:{}, ed:"ue", m:{}, t:{}, h:{}, cu:{}, str:{}, rf:{}, wu:{}, ws:{}, pins:[], spoil:true, tab:"home", cch:"ch1", csub:"items", more:"hundred", mf:[], mhide:false, open:{}, map:{grid:true, base:"schematic"}, mapv:2};
 let S = structuredClone(DEF), last = null;
-try { const v = JSON.parse(localStorage.getItem(LS) || "null"); if (v && typeof v === "object") S = {...S, ...v, ed: v.ed === "std" ? "std" : "ue"}; } catch(e) {}
+try { const v = JSON.parse(localStorage.getItem(LS) || "null"); if (v && typeof v === "object") S = {...S, ...v, ed: v.ed === "std" ? "std" : "ue", map: {...S.map, ...(v.map || {})}}; } catch(e) {}
+for (const k of ["wu", "ws", "pins", "mf"]) if (!S[k]) S[k] = structuredClone(DEF[k]);
+if (S.mapv !== 2) { S.pins = (S.pins || []).map(p => ({...p, x: Math.round(p.x * 1.5), y: Math.round(p.y * 1.444)})); S.mapv = 2; }
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e) {} };
 const snap = () => JSON.parse(JSON.stringify(S));
 
@@ -1395,6 +1595,7 @@ function counterHTML(c){
 function vHome(){
   const ch = curCh(), nx = nextMission(), done = MIS.filter(m => S.m[m.id]).length;
   const miss = chapItems(ch.id).filter(i => isMiss(i) && !S.c[i.id]);
+  const wmiss = UNIQ.filter(w => w.f.includes("miss") && w.f.includes(ch.id) && !S.wu[w.id]);
   const tro = C.trophies.filter(troDone).length;
   const hRows = C.hundred.flatMap((g, gi) => g.rows.map((r, i) => ({k: hunKey(gi, i), w: r[2]})));
   const hW = hRows.filter(r => S.h[r.k] || (r.k === "h0-0" && storyDone())).reduce((a, r) => a + r.w, 0);
@@ -1412,9 +1613,10 @@ function vHome(){
    <button class="tile" data-tab="collect"><span>Collectibles checklist</span><b>${cDone}/${ci.length}</b><div class="meter sea"><s style="width:${pct(cDone, ci.length)}%"></s></div></button>
   </div>
   <div class="split">
-   <section class="card"><h2 class="h">${miss.length ? "Before you leave Chapter " + ch.n : "Chapter " + ch.n + " missables done"}</h2>
-    <p class="sub">${miss.length ? miss.length + " missable item" + (miss.length > 1 ? "s" : "") + " go away when this chapter ends." : "Nothing here can be missed any more. Carry on."}</p>
-    ${miss.length ? `<ul>${miss.slice(0, 6).map(i => row("c", i.id, esc(i.t), itemExtra(i))).join("")}</ul>${miss.length > 6 ? `<button class="btn" data-tab="collect" data-chap="${ch.id}">See all ${miss.length}</button>` : ""}` : ""}
+   <section class="card"><h2 class="h">${miss.length + wmiss.length ? "Before you leave Chapter " + ch.n : "Chapter " + ch.n + " missables done"}</h2>
+    <p class="sub">${miss.length + wmiss.length ? (miss.length + wmiss.length) + " missable thing" + (miss.length + wmiss.length > 1 ? "s" : "") + " go away when this chapter ends." : "Nothing here can be missed any more. Carry on."}</p>
+    ${wmiss.length ? `<ul>${wmiss.map(w => row("wu", w.id, esc(w.n), `<div class="wh">${esc(w.where)}</div>`, '<span class="tag">Weapon</span>')).join("")}</ul>` : ""}
+    ${miss.length ? `<ul>${miss.slice(0, 6).map(i => row("c", i.id, esc(i.t), itemExtra(i) + (pinFor(i.id) ? `<button class="mapchip" data-loc="${esc(i.id)}">Show on map</button>` : ""))).join("")}</ul>${miss.length > 6 ? `<button class="btn" data-tab="collect" data-chap="${ch.id}">See all ${miss.length}</button>` : ""}` : ""}
    </section>
    <div class="stack">
     ${nx && nx.warn ? `<div class="callout"><div class="warnt">Heads up for your next mission</div><div><b>${esc(nx.t)}</b>: ${esc(nx.note)}</div></div>` : ""}
@@ -1476,6 +1678,11 @@ function vTrophies(){
 /* ---------- COLLECT ---------- */
 let cq = "", chide = false, cmiss = false;
 function vCollect(){
+  const sw = `<div class="seg"><button class="pill" data-csub="items" aria-pressed="${S.csub !== "weapons"}">Collectibles</button><button class="pill" data-csub="weapons" aria-pressed="${S.csub === "weapons"}">Weapons</button></div>`;
+  if (S.csub === "weapons") return `<div class="stack">${sw}${vWeapons()}</div>`;
+  return `<div class="stack">${sw}${vItems()}</div>`;
+}
+function vItems(){
   const chapIds = [...CH.map(c => c.id), "any"], ch = chapIds.includes(S.cch) ? S.cch : "ch1";
   const secs = T.data[ch] || [], items = chapItems(ch), done = items.filter(i => S.c[i.id]).length;
   const label = ch === "any" ? "Anytime" : "Chapter " + ch.slice(2);
@@ -1490,7 +1697,7 @@ function vCollect(){
   const body = secs.map(s => {
     const inner = groups(s).map(g => {
       const li = (g.items || []).filter(i => !(chide && S.c[i.id]) && !(cmiss && !isMiss(i)) && (!q || [i.t, i.w, i.d, i.n].join(" ").toLowerCase().includes(q)))
-        .map(i => row("c", i.id, esc(i.t), itemExtra(i), tagHTML(i))).join("");
+        .map(i => row("c", i.id, esc(i.t), itemExtra(i) + (pinFor(i.id) ? `<button class="mapchip" data-loc="${esc(i.id)}">Show on map</button>` : ""), tagHTML(i))).join("");
       const cn = cmiss ? "" : (g.counters || []).filter(c => !q || (c.t + " " + (c.n || "")).toLowerCase().includes(q)).map(counterHTML).join("");
       return li || cn ? `<h3 class="grp">${esc(g.g)}${g.ue ? '<span class="tag soft">Ultimate Edition</span>' : ""}</h3>${g.where ? `<div class="wh">${esc(g.where)}</div>` : ""}${li ? `<ul>${li}</ul>` : ""}${cn}` : "";
     }).join("");
@@ -1553,113 +1760,261 @@ function vMore(){
 }
 
 /* ---------- MAP ---------- */
-let vb = {x:0, y:0, w:600, h:900}, sel = null, adding = false;
-const LAND = "M20,40 L560,40 C575,150 590,250 575,360 C560,470 560,600 540,700 C525,750 495,775 455,770 C410,765 360,740 330,700 C300,650 285,580 270,520 C255,460 240,400 215,350 C190,320 150,300 100,300 C60,300 30,290 20,280 Z";
-const ISLES = [[440,790,26,9,-15],[400,805,22,8,-20],[355,818,24,8,-18],[310,826,22,7,-10],[270,834,20,7,-8],[232,842,16,6,-5],[300,862,12,6,0],[440,848,14,7,10],[462,833,10,5,0]];
+const W = window.WEAPONS;
+const GW = 900, GH = 1300, ROWS = "ABCDEFGHIJKLM";
+const gxy = g => { const s = g.replace("≈", ""), r = ROWS.indexOf(s[0]), c = +s.slice(1); return {x: (c - .5) * 100, y: (r + .5) * 100}; };
+const gridAt = (x, y) => { const c = Math.floor(x / 100) + 1, r = Math.floor(y / 100); return r >= 0 && r < 13 && c >= 1 && c <= 9 ? ROWS[r] + c : ""; };
+const countyAt = g => { if (!g) return ""; const r = ROWS.indexOf(g[0]), c = +g.slice(1); const k = C.counties.find(k => r >= k.r[0] && r <= k.r[1] && c >= k.r[2] && c <= k.r[3]); return k ? k.t : ""; };
+const uid = n => "wu-" + n, sid = n => "ws-" + n;
+const UNIQ = W.unique.flatMap(g => g.l.map(([n, where, grid, f]) => ({id: uid(n), n, where, grid, f: (f || "").split(" ").filter(Boolean), c: g.c}))).sort((x, y) => (x.c === y.c ? (x.f.includes("unk") - y.f.includes("unk")) : 0));
+const wPins = (() => { const by = {};
+  for (const w of UNIQ) if (w.grid) { const k = w.grid.replace("≈", ""); (by[k] ||= {g: w.grid, l: []}).l.push(w); if (!w.grid.startsWith("≈")) by[k].g = k; }
+  return Object.entries(by).map(([k, v]) => ({id: "w-" + k, t: v.l.length + " unique weapon" + (v.l.length > 1 ? "s" : "") + " · " + k, cat: "weapon", g: v.g, o: [-34, 34], d: "Unique variants listed in square " + k + ". Ticking them here also ticks them in Collect › Weapons.", wl: v.l.map(w => w.id)}));
+})();
+const storePins = W.stores.map((s, i) => ({id: "gs-" + i, t: s.t, cat: "guns", g: s.g, o: [34, -30 + (i % 2) * 18], d: s.a + ". Buy guns, ammo and attachments; Expanded stores also sell launchers."}));
+let vb = {x: 0, y: 0, w: GW, h: GH}, sel = null, adding = false, calib = null, imgURL = null, tapAt = null, mq = "", focusPending = null;
+const pinXY = p => { if (p.x != null) return p; const b = gxy(p.g), o = p.o || [0, 0]; return {x: b.x + o[0], y: b.y + o[1]}; };
+const allPins = () => [...C.pins, ...storePins.filter(s => !C.pins.some(p => p.t === s.t)), ...wPins, ...S.pins.map(p => ({...p, cat: "mine", mine: true}))];
 function pinState(p){
   if (p.ids) { const d = p.ids.filter(i => S.c[i]).length; return {d, n: p.ids.length}; }
   if (p.grp) { const ids = Object.keys(ITEM).filter(i => i.startsWith(p.grp)); return {d: ids.filter(i => S.c[i]).length, n: ids.length}; }
   if (p.cnt) { const c = COUNTER[p.cnt]; return {d: Math.min(S.n[p.cnt] || 0, c.max), n: c.max}; }
+  if (p.wl) { const l = p.wl.filter(id => !(S.ed === "std" && UNIQ.find(w => w.id === id).f.includes("ue"))); return {d: l.filter(i => S.wu[i]).length, n: l.length}; }
   return null;
 }
-const allPins = () => [...C.pins, ...S.pins.map(p => ({...p, cat: "mine", mine: true}))];
+const K = () => vb.w / GW;
+const PX = () => { const s = $("msvg"); if (!s) return 2.4; const r = s.getBoundingClientRect(); return r.width ? Math.max(vb.w / r.width, vb.h / r.height) : 2.4; };
+
+/* IndexedDB for the official map image (stays on this device) */
+const idb = (mode, fn) => new Promise((res, rej) => { try { const o = indexedDB.open("leonida", 1); o.onupgradeneeded = () => o.result.createObjectStore("kv");
+  o.onsuccess = () => { const tx = o.result.transaction("kv", mode), st = tx.objectStore("kv"), r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }; o.onerror = () => rej(o.error); } catch(e) { rej(e); } });
+async function loadImg(){ try { const b = await idb("readonly", st => st.get("map")); if (b) { imgURL = URL.createObjectURL(b); if (S.tab === "map") render(); } } catch(e) {} }
+async function importMap(file){
+  try {
+    const bmp = await createImageBitmap(file), max = 4096, sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .88));
+    await idb("readwrite", st => st.put(blob, "map"));
+    if (imgURL) URL.revokeObjectURL(imgURL); imgURL = URL.createObjectURL(blob);
+    const w = GW * 1.1, h = w * cv.height / cv.width; S.map = {...S.map, img: true, rect: [(GW - w) / 2, (GH - h) / 2, w, h], aligned: false, base: "official"};
+    calib = {step: 1}; vb = {x: -60, y: -60, w: GW + 120, h: GH + 120}; save(); render(); toast("Map loaded. Now line up the grid");
+  } catch(e) { toast("Couldn't read that image. Try the JPG or PNG from Rockstar's site.", "OK", () => {}); }
+}
+async function dropMap(){ try { await idb("readwrite", st => st.delete("map")); } catch(e) {} if (imgURL) URL.revokeObjectURL(imgURL); imgURL = null; S.map = {...S.map, img: false, rect: null, aligned: false, base: "schematic"}; calib = null; save(); render(); }
+
+const LAND = "M300,110 C420,95 600,95 720,110 C770,240 800,400 805,520 C812,620 835,700 800,800 C770,890 730,960 650,1000 C560,1030 450,1035 380,1025 C300,1015 240,985 220,930 C200,850 205,720 212,620 C218,540 205,470 212,400 C222,320 255,200 300,110 Z";
+const ISLES = [[560,1048,48,13,-12],[490,1068,34,10,-14],[430,1086,34,10,-16],[372,1106,30,9,-14],[318,1124,30,9,-10],[262,1142,30,9,-6],[205,1150,26,8,-4],[150,1135,24,8,10],[110,1110,18,7,20],[640,1150,22,9,8],[690,1128,18,7,0],[575,1160,14,6,0],[350,55,30,12,-5],[460,45,22,9,0],[640,60,34,12,6],[838,640,10,48,6]];
+function baseLayer(){
+  const k = K();
+  if (S.map.base === "official" && imgURL && S.map.rect) { const [x, y, w, h] = S.map.rect; return `<rect x="-2000" y="-2000" width="${GW + 4000}" height="${GH + 4000}" fill="var(--water)"/><image href="${imgURL}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`; }
+  return `<defs><pattern id="waves" width="30" height="14" patternUnits="userSpaceOnUse"><path d="M0 9 q7.5 -6 15 0 t15 0" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.4"/></pattern></defs>
+   <rect x="-2000" y="-2000" width="${GW + 4000}" height="${GH + 4000}" fill="url(#waves)"/>
+   <path d="${LAND}" fill="var(--land)" stroke="var(--sea)" stroke-width="3" stroke-linejoin="round"/>
+   ${ISLES.map(([x, y, rx, ry, r]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="var(--land)" stroke="var(--sea)" stroke-width="2.5"/>`).join("")}
+   ${C.counties.map(c => `<rect x="${(c.r[2] - 1) * 100 + 6}" y="${c.r[0] * 100 + 6}" width="${(c.r[3] - c.r[2] + 1) * 100 - 12}" height="${(c.r[1] - c.r[0] + 1) * 100 - 12}" rx="40" fill="${c.col}" opacity=".16"/>`).join("")}
+   <ellipse cx="550" cy="450" rx="52" ry="68" fill="var(--water)" stroke="var(--sea)" stroke-width="2"/>
+   ${C.counties.map(c => { const p = gxy(c.lab); return `<text x="${p.x}" y="${p.y}" transform="translate(${p.x} ${p.y}) scale(${Math.min(1.6, k)}) translate(${-p.x} ${-p.y})" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="24" fill="currentColor" opacity=".55" stroke="var(--land)" stroke-width="6" paint-order="stroke">${esc(c.t)}</text>`; }).join("")}
+   ${k < .75 ? C.towns.map(([t, g]) => { const p = gxy(g); return `<text x="${p.x}" y="${p.y - 30}" transform="translate(${p.x} ${p.y - 30}) scale(${PX()}) translate(${-p.x} ${-(p.y - 30)})" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="12" fill="currentColor" stroke="var(--land)" stroke-width="4" paint-order="stroke">${esc(t)}</text>`; }).join("") : ""}
+   <text x="80" y="700" font-family="Barlow Condensed" font-size="26" fill="var(--sea)" opacity=".55" font-style="italic">Gulf</text>
+   <text x="870" y="1000" text-anchor="end" font-family="Barlow Condensed" font-size="26" fill="var(--sea)" opacity=".55" font-style="italic">Atlantic</text>`;
+}
+function gridLayer(){
+  if (!S.map.grid) return "";
+  const k = PX(), fs = 13 * k, off = vb.x + 12 * k, top = vb.y + 12 * k;
+  let l = "";
+  for (let c = 0; c <= 9; c++) l += `<line x1="${c * 100}" y1="0" x2="${c * 100}" y2="${GH}"/>`;
+  for (let r = 0; r <= 13; r++) l += `<line x1="0" y1="${r * 100}" x2="${GW}" y2="${r * 100}"/>`;
+  let t = "";
+  for (let c = 1; c <= 9; c++) t += `<text x="${(c - .5) * 100}" y="${Math.max(top, -8) + fs * .4}" text-anchor="middle">${c}</text>`;
+  for (let r = 0; r < 13; r++) t += `<text x="${Math.max(off, -24)}" y="${(r + .5) * 100 + fs * .35}" text-anchor="middle">${ROWS[r]}</text>`;
+  return `<g stroke="var(--sea)" stroke-opacity=".28" stroke-width="${1 * k}" stroke-dasharray="${5 * k} ${5 * k}">${l}</g>
+   <g font-family="Barlow Condensed" font-weight="800" font-size="${fs}" fill="var(--sea)" stroke="var(--bg)" stroke-width="${3 * k}" paint-order="stroke">${t}</g>`;
+}
 function pinsSVG(){
-  const k = vb.w / 600;
+  const k = PX();
   return allPins().filter(p => !S.mf.includes(p.cat)).map(p => {
-    const st = pinState(p), fin = st && st.d >= st.n, col = (C.cats[p.cat] || C.cats.mine)[1];
+    const st = pinState(p), fin = st && st.n && st.d >= st.n, col = (C.cats[p.cat] || C.cats.mine)[1];
     if (S.mhide && fin) return "";
-    const on = sel === p.id;
-    return `<g class="pin" data-pin="${esc(p.id)}" transform="translate(${p.x} ${p.y}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.t)}">
-     <circle r="${on ? 15 : 11}" fill="${fin ? "#8aa" : col}" stroke="#fff" stroke-width="2.5" opacity="${fin ? .75 : 1}"/>
-     ${fin ? '<path d="M-5 0l3.5 3.5L5.5-4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' : (p.ch ? `<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Barlow">${p.ch.slice(2)}</text>` : "")}
-     ${on ? `<text y="-22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" stroke="var(--card)" stroke-width="4" paint-order="stroke" font-family="Barlow">${esc(p.t)}</text>` : ""}</g>`;
+    const {x, y} = pinXY(p), on = sel === p.id, est = p.g && p.g.startsWith("≈");
+    const glyph = fin ? '<path d="M-5 0l3.5 3.5L5.5-4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'
+      : p.cat === "weapon" ? `<text y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2b2100" font-family="Barlow">${p.wl.length}</text>`
+      : p.ch ? `<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Barlow">${p.ch.slice(2)}</text>` : "";
+    return `<g class="pin${on ? " on" : ""}" data-pin="${esc(p.id)}" transform="translate(${x} ${y}) scale(${k})" role="button" tabindex="0" aria-label="${esc(p.t)}"><circle r="19" fill="transparent"/>
+     ${on ? `<circle r="24" fill="${col}" opacity=".25"><animate attributeName="r" values="16;28;16" dur="1.6s" repeatCount="indefinite"/></circle>` : ""}
+     <circle r="${on ? 14 : vb.w > 600 ? 8.5 : 11}" fill="${fin ? "#8aa" : col}" stroke="#fff" stroke-width="2.5" ${est ? 'stroke-dasharray="4 3"' : ""} opacity="${fin ? .8 : 1}"/>${glyph}
+     ${on ? `<text y="-24" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" stroke="var(--bg)" stroke-width="4" paint-order="stroke" font-family="Barlow">${esc(p.t)}</text>` : ""}</g>`;
   }).join("");
 }
+function tapSVG(){ if (!tapAt) return ""; const k = PX(); return `<g transform="translate(${tapAt.x} ${tapAt.y}) scale(${k})" pointer-events="none"><circle r="7" fill="none" stroke="var(--pink)" stroke-width="3"/><path d="M-14 0h7M7 0h7M0-14v7M0 7v7" stroke="var(--pink)" stroke-width="3"/></g>`; }
 function mapSVG(){
-  const k = vb.w / 600;
-  return `<svg id="msvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)" aria-label="Schematic map of Leonida">
-   <defs><pattern id="waves" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 8 q6 -5 12 0 t12 0" fill="none" stroke="currentColor" stroke-opacity=".07" stroke-width="1.2"/></pattern></defs>
-   <rect x="-600" y="-600" width="1800" height="2100" fill="url(#waves)"/>
-   <rect x="-600" y="-600" width="1800" height="640" fill="var(--sand)" opacity=".55"/>
-   <text x="290" y="28" text-anchor="middle" font-family="Barlow Condensed" font-size="16" fill="var(--mute)" letter-spacing="2">GLORIANA</text>
-   <path d="${LAND}" fill="var(--land)" stroke="var(--sea)" stroke-width="2.5" stroke-linejoin="round"/>
-   ${ISLES.map(([x, y, rx, ry, r]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="var(--land)" stroke="var(--sea)" stroke-width="2"/>`).join("")}
-   ${C.regions.map(r => `<ellipse cx="${r.x}" cy="${r.y}" rx="${r.id === "keys" ? 150 : 95}" ry="${r.id === "keys" ? 45 : 75}" fill="${r.col}" opacity=".22"/>`).join("")}
-   ${C.regions.map(r => `<g transform="translate(${r.lx ?? r.x} ${r.ly ?? r.y}) scale(${Math.min(1.4, k)})"><text text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="19" fill="currentColor" opacity=".8" stroke="var(--land)" stroke-width="5" paint-order="stroke">${esc(r.t)}</text>${r.c ? `<text y="16" text-anchor="middle" font-family="Barlow" font-size="12" fill="var(--mute)" stroke="var(--land)" stroke-width="4" paint-order="stroke">${esc(r.c)}</text>` : ""}</g>`).join("")}
-   <text x="70" y="560" font-family="Barlow Condensed" font-size="18" fill="var(--sea)" opacity=".6" font-style="italic">Gulf</text>
-   <text x="560" y="820" text-anchor="end" font-family="Barlow Condensed" font-size="18" fill="var(--sea)" opacity=".6" font-style="italic">Atlantic</text>
-   <g id="pins">${pinsSVG()}</g></svg>`;
+  return `<svg id="msvg" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" style="color:var(--ink)" aria-label="Map of Leonida">
+   <g id="base">${baseLayer()}</g><g id="grid">${gridLayer()}</g><g id="pins">${pinsSVG()}</g><g id="tap">${tapSVG()}</g></svg>`;
 }
-function mapSide(){
-  if (sel) {
-    const p = allPins().find(x => x.id === sel);
-    if (p && p.mine) return `<section class="card stack"><div class="sh"><h2>My pin</h2><button class="btn" data-msel="">Close</button></div>
-      <input type="text" id="pinT" value="${esc(p.t)}" placeholder="Name" aria-label="Pin name"><textarea id="pinN" placeholder="Notes" aria-label="Pin notes">${esc(p.n || "")}</textarea>
-      <div class="row"><button class="btn primary" data-pinsave="${esc(p.id)}">Save</button><button class="btn danger" data-pindel="${esc(p.id)}">Delete pin</button></div></section>`;
-    if (p) {
-      const st = pinState(p), cat = C.cats[p.cat];
-      const ids = p.ids || (p.grp ? Object.keys(ITEM).filter(i => i.startsWith(p.grp)) : []);
-      return `<section class="card"><div class="sh"><h2>${esc(p.t)}</h2><button class="btn" data-msel="">Close</button></div>
-       <p class="sub"><span class="dot" style="background:${cat[1]}"></span> ${esc(cat[0])}${p.ch ? " · Chapter " + p.ch.slice(2) : ""}${st ? ` · ${st.d}/${st.n} done` : ""}</p><p>${esc(p.d)}</p>
-       ${ids.length ? `<ul>${ids.filter(i => ITEM[i]).map(i => row("c", i, esc(ITEM[i].t), ITEM[i].d ? `<div class="wh">${esc(ITEM[i].d)}</div>` : "", tagHTML(ITEM[i]))).join("")}</ul>` : ""}
-       ${p.cnt ? counterHTML(COUNTER[p.cnt]) : ""}
-       <a class="btn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener" style="margin-top:10px">Exact spot on GTABase's map ↗</a></section>`;
-    }
-  }
+function detailHTML(){
+  const p = sel && allPins().find(x => x.id === sel); if (!p) return "";
+  if (p.mine) return `<div class="stack"><div class="sh"><h2>My pin</h2><button class="btn" data-msel="">Close</button></div><p class="sub">Square ${esc(gridAt(p.x, p.y))} · ${esc(countyAt(gridAt(p.x, p.y)))}</p>
+     <input type="text" id="pinT" value="${esc(p.t)}" placeholder="Name" aria-label="Pin name"><textarea id="pinN" placeholder="Notes" aria-label="Pin notes">${esc(p.n || "")}</textarea>
+     <div class="row"><button class="btn primary" data-pinsave="${esc(p.id)}">Save</button><button class="btn danger" data-pindel="${esc(p.id)}">Delete pin</button></div></div>`;
+  const st = pinState(p), cat = C.cats[p.cat], g = p.g || "", est = g.startsWith("≈"), gg = g.replace("≈", "");
+  const ids = p.ids || (p.grp ? Object.keys(ITEM).filter(i => i.startsWith(p.grp)) : []);
+  const wl = (p.wl || []).map(id => UNIQ.find(w => w.id === id)).filter(w => !(S.ed === "std" && w.f.includes("ue")));
+  return `<div class="sh"><h2>${esc(p.t)}</h2><button class="btn" data-msel="">Close</button></div>
+   <p class="sub"><span class="dot" style="background:${cat[1]}"></span> ${esc(cat[0])}${p.ch ? " · Chapter " + p.ch.slice(2) : ""}${gg ? ` · <b>Square ${gg}</b>${est ? " (estimated)" : ""} · ${esc(countyAt(gg))}` : ""}${st ? ` · ${st.d}/${st.n} done` : ""}</p><p>${esc(p.d)}</p>
+   ${ids.length ? `<ul>${ids.filter(i => ITEM[i]).map(i => row("c", i, esc(ITEM[i].t), ITEM[i].d ? `<div class="wh">${esc(ITEM[i].d)}</div>` : "", tagHTML(ITEM[i]))).join("")}</ul>` : ""}
+   ${wl.length ? `<ul>${wl.map(w => row("wu", w.id, esc(w.n), `<div class="wh">${esc(w.where)}</div>`, wTags(w))).join("")}</ul>` : ""}
+   ${p.cnt ? counterHTML(COUNTER[p.cnt]) : ""}`;
+}
+function mapList(){
   const pins = allPins().filter(p => !S.mf.includes(p.cat));
-  const byR = [...C.regions.map(r => [r.t, pins.filter(p => p.r === r.id)]), ["My pins", pins.filter(p => p.mine)]].filter(([, l]) => l.length);
-  return `<section class="card"><h2 style="font-size:24px">Places</h2><p class="sub">Tap a pin or a place. Numbers on pins are the chapter they matter in.</p>
-   ${byR.map(([t, l]) => `<h3 class="grp">${esc(t)}</h3><ul class="pinlist">${l.map(p => { const st = pinState(p);
-     return `<li><button data-msel="${esc(p.id)}"><span class="dot" style="background:${(C.cats[p.cat] || C.cats.mine)[1]}"></span><span><b>${esc(p.t)}</b><br><span class="wh">${esc((p.d || p.n || "").slice(0, 80))}</span></span><span class="gs">${st ? st.d + "/" + st.n : ""}</span></button></li>`; }).join("")}</ul>`).join("")}</section>`;
+  const byC = [...C.counties.map(c => [c.t, pins.filter(p => p.g && countyAt(p.g.replace("≈", "")) === c.t)]), ["My pins", pins.filter(p => p.mine)]].filter(([, l]) => l.length);
+  return `<h2 style="font-size:24px">Places</h2><p class="sub">Grouped by county. Dashed pins sit in an estimated square.</p>
+   ${byC.map(([t, l]) => `<h3 class="grp">${esc(t)}</h3><ul class="pinlist">${l.map(p => { const st = pinState(p), g = p.g ? p.g.replace("≈", "") : gridAt(p.x, p.y);
+     return `<li><button data-msel="${esc(p.id)}"><span class="dot" style="background:${(C.cats[p.cat] || C.cats.mine)[1]}"></span><span><b>${esc(p.t)}</b><br><span class="wh">${esc(g)} · ${esc((p.d || p.n || "").slice(0, 70))}</span></span><span class="gs">${st ? st.d + "/" + st.n : ""}</span></button></li>`; }).join("")}</ul>`).join("")}`;
 }
+function searchHits(){
+  const q = mq.trim().toLowerCase(); if (q.length < 2) return [];
+  const hits = [];
+  for (const p of allPins()) if ((p.t + " " + (p.d || "")).toLowerCase().includes(q)) hits.push({t: p.t, s: (C.cats[p.cat] || C.cats.mine)[0], pin: p.id});
+  for (const w of UNIQ) if (w.grid && (w.n + " " + w.where).toLowerCase().includes(q)) hits.push({t: w.n, s: "Weapon · " + w.grid.replace("≈", ""), pin: "w-" + w.grid.replace("≈", "")});
+  for (const [t, g] of C.towns) if (t.toLowerCase().includes(q)) hits.push({t, s: "Place · " + g.replace("≈", ""), g});
+  for (const it of Object.values(ITEM)) if (it.t.toLowerCase().includes(q)) { const p = pinFor(it.id); if (p) hits.push({t: it.t, s: "Collectible", pin: p.id}); }
+  return hits.slice(0, 8);
+}
+function pinFor(itemId){ return allPins().find(p => (p.ids && p.ids.includes(itemId)) || (p.grp && itemId.startsWith(p.grp)) || (p.wl && p.wl.includes(itemId)) || p.cnt === itemId); }
 function vMap(){
-  return `<div class="mapwrap"><div class="stack"><div class="mapbox${adding ? " adding" : ""}" id="mbox">${mapSVG()}
-     <div class="mapctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Reset view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="padd" aria-pressed="${adding}" aria-label="Add my own pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M12 7v6M9 10h6"/></svg></button></div>
-     <div class="maphint">${adding ? "Tap the map to drop your pin." : "Schematic, not to scale. Drag to pan, pinch or scroll to zoom."}</div></div>
-    <div class="legend">${Object.entries(C.cats).map(([k, [l, c]]) => `<button class="pill" data-mf="${k}" aria-pressed="${!S.mf.includes(k)}"><span class="dot" style="background:${c}"></span>${esc(l)}</button>`).join("")}
-     <label class="ck"><input type="checkbox" id="mhide" ${S.mhide ? "checked" : ""}> Hide finished</label></div></div>
-   <div class="mapside">${mapSide()}</div></div>`;
+  const off = S.map.base === "official" && imgURL;
+  const hint = calib ? (calib.step === 1 ? "Step 1 of 2: zoom in and tap the top-left corner of square A1." : "Step 2 of 2: tap the bottom-right corner of square M9.")
+    : adding ? "Tap the map to drop your pin." : tapAt ? `Square ${tapAt.g || "outside the grid"}${tapAt.g && countyAt(tapAt.g) ? " · " + countyAt(tapAt.g) : ""}` : (off ? "Official map · drag, pinch or scroll" : "Schematic on the official A–M × 1–9 grid · tap for the square");
+  const hits = searchHits();
+  return `<div class="mapwrap"><div class="stack" style="gap:10px">
+   <div class="mtools"><div class="msearch"><input type="search" id="mq" value="${esc(mq)}" placeholder="Search places, pins, weapons" aria-label="Search the map" autocomplete="off">
+     ${hits.length ? `<ul class="mhits">${hits.map(h => `<li><button data-hit="${esc(h.pin || "")}" data-hg="${esc(h.g || "")}"><b>${esc(h.t)}</b><span class="wh">${esc(h.s)}</span></button></li>`).join("")}</ul>` : ""}</div>
+    <button class="pill" id="mbase" aria-pressed="${!!off}">${imgURL ? (off ? "Official map" : "Schematic") : "Use official map"}</button></div>
+   <div class="mapbox${adding || calib ? " adding" : ""}" id="mbox">${mapSVG()}
+    <div class="mapctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+     <button id="zfit" aria-label="Show all of Leonida"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+     <button id="padd" aria-pressed="${adding}" aria-label="Add my own pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><path d="M12 7v6M9 10h6"/></svg></button>
+     <button id="pgrid" aria-pressed="${!!S.map.grid}" aria-label="Show grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></button>
+     <button id="pfull" aria-pressed="${document.body.classList.contains("mapfull")}" aria-label="Full screen map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div>
+    <div class="maphint${calib ? " calib" : ""}">${esc(hint)}${calib ? ' <button class="reveal" id="calx">Cancel</button>' : ""}</div>
+    ${sel ? `<div class="sheet">${detailHTML()}</div>` : ""}</div>
+   <div class="legend">${Object.entries(C.cats).map(([k, [l, c]]) => `<button class="pill" data-mf="${k}" aria-pressed="${!S.mf.includes(k)}"><span class="dot" style="background:${c}"></span>${esc(l)}</button>`).join("")}
+    <label class="ck"><input type="checkbox" id="mhide" ${S.mhide ? "checked" : ""}> Hide finished</label></div></div>
+   <div class="mapside">${sel ? `<section class="card detail">${detailHTML()}</section>` : ""}<section class="card">${mapList()}</section>
+    <section class="card"><h3 class="grp" style="margin-top:0">Rockstar's official map</h3>
+     <p class="sub">Rockstar released the full Leonida map as a free download. Save it from their site, then load it here: it stays on this device, and pins line up with its grid once you tap two corners.</p>
+     <div class="row" style="margin-top:8px"><a class="btn" href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener">Get it from Rockstar ↗</a>
+      <label class="btn primary" style="cursor:pointer">${imgURL ? "Replace map image" : "Load map image"}<input type="file" id="mapfile" accept="image/*" hidden></label>
+      ${imgURL ? '<button class="btn" id="realign">Re-align grid</button><button class="btn danger" id="dropmap">Remove</button>' : ""}</div></section></div></div>`;
+}
+function wTags(w){
+  const t = [];
+  if (w.f.includes("miss")) t.push('<span class="tag">Missable</span>');
+  for (const f of w.f) if (/^ch\d$/.test(f)) t.push(`<span class="tag soft">Ch ${f[2]}</span>`);
+  if (w.f.includes("lucia")) t.push('<span class="tag soft">Lucia only</span>');
+  if (w.f.includes("jason")) t.push('<span class="tag soft">Jason only</span>');
+  if (w.f.includes("story")) t.push('<span class="tag soft">After a mission</span>');
+  if (w.f.includes("shop")) t.push('<span class="tag soft">Shop</span>');
+  if (w.f.includes("op")) t.push('<span class="tag soft">Gang op</span>');
+  if (w.f.includes("ue")) t.push('<span class="tag soft">Ultimate Edition</span>');
+  return t.join("");
 }
 function applyVB(){
   const svg = $("msvg"); if (!svg) return;
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  const k = vb.w / 600;
-  svg.querySelectorAll(".pin").forEach(g => { const t = g.getAttribute("transform").replace(/scale\([^)]*\)/, `scale(${k})`); g.setAttribute("transform", t); });
+  $("grid").innerHTML = gridLayer(); $("pins").innerHTML = pinsSVG(); $("tap").innerHTML = tapSVG();
+  if (S.map.base !== "official" || !imgURL) { const lowNow = K() < .75; if (lowNow !== applyVB.low) { applyVB.low = lowNow; $("base").innerHTML = baseLayer(); } }
 }
-function zoom(f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2){
-  const nw = Math.max(90, Math.min(900, vb.w * f)), r = nw / vb.w;
-  vb = {x: cx - (cx - vb.x) * r, y: cy - (cy - vb.y) * r, w: nw, h: vb.h * r}; applyVB();
+function clampVB(){ vb.w = Math.max(70, Math.min(1500, vb.w)); vb.h = vb.w * GH / GW; vb.x = Math.max(-vb.w * .6, Math.min(GW - vb.w * .4, vb.x)); vb.y = Math.max(-vb.h * .6, Math.min(GH - vb.h * .4, vb.y)); }
+function zoom(f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2){ const nw = Math.max(70, Math.min(1500, vb.w * f)), r = nw / vb.w; vb = {x: cx - (cx - vb.x) * r, y: cy - (cy - vb.y) * r, w: nw, h: vb.h * r}; clampVB(); applyVB(); }
+function flyTo(x, y, w = 230){
+  const a = {...vb}, b = {w, h: w * GH / GW}; b.x = x - b.w / 2; b.y = y - b.h / 2; const t0 = performance.now(), D = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 420;
+  const step = t => { const u = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - u, 3); vb = {x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e}; applyVB(); if (u < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
+function selectPin(id, fly = true){ sel = id; const p = allPins().find(x => x.id === id); render(); if (p && fly) { const q = pinXY(p); const w = Math.min(vb.w, 260); flyTo(q.x, q.y + (window.innerWidth < 900 ? w * GH / GW * .2 : 0), w); } }
 function svgPt(svg, cx, cy){ const p = svg.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(svg.getScreenCTM().inverse()); }
 function bindMap(){
   const svg = $("msvg"); if (!svg) return;
-  const pts = new Map(); let start = null, moved = 0, pinch = null;
+  const pts = new Map(); let start = null, moved = 0, pinch = null, lastTap = 0;
   svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); moved = 0;
-    start = {x: e.clientX, y: e.clientY, vb: {...vb}, pin: e.target.closest(".pin")};
+    start = {x: e.clientX, y: e.clientY, pin: e.target.closest(".pin")};
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y), w: vb.w}; } });
   svg.addEventListener("pointermove", e => {
-    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
-    if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); const m = svgPt(svg, (a.x + b.x) / 2, (a.y + b.y) / 2);
-      zoom(pinch.w * pinch.d / d / vb.w, m.x, m.y); moved = 99; return; }
+    if (!pts.has(e.pointerId) || !start) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = svgPt(svg, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      zoom(pinch.w * pinch.d / Math.max(d, 1) / vb.w, m.x, m.y); moved = 99; return; }
     const p0 = svgPt(svg, start.x, start.y), p1 = svgPt(svg, e.clientX, e.clientY);
     moved = Math.max(moved, Math.hypot(e.clientX - start.x, e.clientY - start.y));
-    if (moved > 6) { vb.x -= p1.x - p0.x; vb.y -= p1.y - p0.y; start.x = e.clientX; start.y = e.clientY; applyVB(); }
+    if (moved > 6) { vb.x -= p1.x - p0.x; vb.y -= p1.y - p0.y; start.x = e.clientX; start.y = e.clientY; clampVB(); applyVB(); }
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
     if (moved <= 6 && start) {
-      if (adding) { const p = svgPt(svg, e.clientX, e.clientY); const id = "my-" + Date.now();
-        last = snap(); S.pins.push({id, x: Math.round(p.x), y: Math.round(p.y), t: "My pin", n: ""}); adding = false; sel = id; save(); render(); toast("Pin added"); }
-      else if (start.pin) { sel = start.pin.dataset.pin; render(); }
+      const p = svgPt(svg, e.clientX, e.clientY), now = Date.now();
+      if (calib) {
+        if (calib.step === 1) { calib = {step: 2, p1: p}; render(); }
+        else { const p1 = calib.p1, kx = GW / (p.x - p1.x), ky = GH / (p.y - p1.y);
+          if (kx > 0 && ky > 0) { const [x, y, w, h] = S.map.rect; S.map.rect = [(x - p1.x) * kx, (y - p1.y) * ky, w * kx, h * ky]; S.map.aligned = true; calib = null; vb = {x: 0, y: 0, w: GW, h: GH}; save(); render(); toast("Grid lined up. Pins now sit on the official map"); }
+          else { calib = {step: 1}; render(); toast("Tap A1's top-left first, then M9's bottom-right", "OK", () => {}); } }
+      } else if (adding) { const id = "my-" + now; last = snap(); S.pins.push({id, x: Math.round(p.x), y: Math.round(p.y), t: "My pin", n: ""}); adding = false; sel = id; save(); render(); toast("Pin added"); }
+      else if (start.pin) selectPin(start.pin.dataset.pin, false);
+      else if (now - lastTap < 300) zoom(1 / 1.8, p.x, p.y);
+      else { tapAt = {x: p.x, y: p.y, g: gridAt(p.x, p.y)}; $("tap").innerHTML = tapSVG(); const h = document.querySelector(".maphint"); if (h) h.textContent = tapAt.g ? `Square ${tapAt.g}${countyAt(tapAt.g) ? " · " + countyAt(tapAt.g) : ""}` : "Outside the grid"; }
+      lastTap = now;
     }
     start = null;
   };
   svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
   svg.addEventListener("wheel", e => { e.preventDefault(); const p = svgPt(svg, e.clientX, e.clientY); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, {passive: false});
-  svg.addEventListener("keydown", e => { const g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sel = g.dataset.pin; render(); } });
-  $("zin").onclick = () => zoom(1 / 1.4); $("zout").onclick = () => zoom(1.4);
-  $("zfit").onclick = () => { vb = {x:0, y:0, w:600, h:900}; applyVB(); };
-  $("padd").onclick = () => { adding = !adding; render(); };
+  svg.addEventListener("keydown", e => { const g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectPin(g.dataset.pin); } });
+  $("zin").onclick = () => zoom(1 / 1.5); $("zout").onclick = () => zoom(1.5);
+  $("zfit").onclick = () => flyTo(GW / 2, GH / 2, GW);
+  $("padd").onclick = () => { adding = !adding; calib = null; render(); };
+  $("pgrid").onclick = () => { S.map.grid = !S.map.grid; save(); render(); };
+  $("pfull").onclick = () => { document.body.classList.toggle("mapfull"); render(); };
+  $("mbase").onclick = () => { if (!imgURL) { $("mapfile").click(); return; } S.map.base = S.map.base === "official" ? "schematic" : "official"; save(); render(); };
+  $("mapfile").onchange = e => { const f = e.target.files[0]; if (f) importMap(f); e.target.value = ""; };
+  if ($("realign")) $("realign").onclick = () => { S.map.base = "official"; calib = {step: 1}; vb = {x: -60, y: -60, w: GW + 120, h: GH + 120}; render(); };
+  if ($("dropmap")) $("dropmap").onclick = dropMap;
+  if ($("calx")) $("calx").onclick = () => { calib = null; render(); };
+  applyVB.low = undefined; applyVB();
+  if (focusPending) { const id = focusPending; focusPending = null; setTimeout(() => selectPin(id), 30); }
+}
+function locate(itemId){ const p = pinFor(itemId); if (!p) return toast("No map spot for that one yet", "OK", () => {}); S.mf = S.mf.filter(c => c !== p.cat); focusPending = p.id; go("map"); }
+function locateGrid(g){ const id = "w-" + g.replace("≈", ""); if (allPins().some(p => p.id === id)) { S.mf = S.mf.filter(c => c !== "weapon"); focusPending = id; go("map"); } }
+loadImg();
+
+/* ---------- WEAPONS (inside Collect) ---------- */
+let wq = "", wcls = "All", wmode = "unique", wmissing = false;
+function vWeapons(){
+  const ue = S.ed !== "std", q = wq.trim().toLowerCase();
+  const uAll = UNIQ.filter(w => ue || !w.f.includes("ue")), uDone = uAll.filter(w => S.wu[w.id]).length;
+  const sAll = W.standard.flatMap(g => g.l.filter(x => ue || x[2] !== "Ultimate Edition")), sDone = sAll.filter(x => S.ws[sid(x[0])]).length;
+  const classes = ["All", ...new Set((wmode === "unique" ? W.unique : W.standard).map(g => g.c))];
+  let body = "";
+  if (wmode === "unique") {
+    body = W.unique.filter(g => wcls === "All" || g.c === wcls).map(g => {
+      const l = UNIQ.filter(w => w.c === g.c && (ue || !w.f.includes("ue")) && !(wmissing && S.wu[w.id]) && (!q || (w.n + " " + w.where).toLowerCase().includes(q)));
+      return l.length ? `<section class="card"><div class="sh"><h2>${esc(g.c)}</h2><span class="ct">${l.filter(w => S.wu[w.id]).length}/${l.length}</span></div><ul>${l.map(w => row("wu", w.id, esc(w.n),
+        `<div class="wh">${w.f.includes("unk") ? "<i>Location not found yet</i>" : esc(w.where)}</div>${w.grid ? `<button class="mapchip" data-wgrid="${esc(w.grid)}">Map · ${esc(w.grid.replace("≈", ""))}${w.grid.startsWith("≈") ? " (est.)" : ""}</button>` : ""}`, wTags(w))).join("")}</ul></section>` : "";
+    }).join("");
+  } else {
+    body = W.standard.filter(g => wcls === "All" || g.c === wcls).map(g => {
+      const l = g.l.filter(x => (ue || x[2] !== "Ultimate Edition") && !(wmissing && S.ws[sid(x[0])]) && (!q || (x[0] + " " + x[2]).toLowerCase().includes(q)));
+      return l.length ? `<section class="card"><div class="sh"><h2>${esc(g.c)}</h2><span class="ct">${l.filter(x => S.ws[sid(x[0])]).length}/${l.length}</span></div><ul>${l.map(([n, pr, how]) =>
+        row("ws", sid(n), esc(n), `<div class="wh">${esc(how)}</div>`, `<span class="tag soft">${esc(pr)}</span>`)).join("")}</ul></section>` : "";
+    }).join("");
+  }
+  return `<div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <button class="tile" data-wmode="unique" aria-pressed="${wmode === "unique"}"><span>Unique variants</span><b>${uDone}/${uAll.length}</b><div class="meter sea"><s style="width:${pct(uDone, uAll.length)}%"></s></div></button>
+    <button class="tile" data-wmode="standard" aria-pressed="${wmode === "standard"}"><span>Standard weapons · 50 for 100%</span><b>${sDone}/${sAll.length}</b><div class="meter sea"><s style="width:${pct(Math.min(sDone, 50), 50)}%"></s></div></button></div>
+   <p class="sub">${wmode === "unique" ? "Gold-icon variants are yours for good, for both Jason and Lucia, once picked up. The game counts 130; guides have placed most of them so far. Tap Map to see where." : "Ordinary guns you pick up may not stay in your loadout; buying or finding one counts toward Standard Issue Weapons Found."}</p>
+   <input type="search" id="wq" value="${esc(wq)}" placeholder="Search weapons or places" aria-label="Search weapons">
+   <div class="seg">${classes.map(c => `<button class="pill" data-wcls="${esc(c)}" aria-pressed="${c === wcls}">${esc(c)}</button>`).join("")}</div>
+   <label class="ck"><input type="checkbox" id="wmissing" ${wmissing ? "checked" : ""}> Only ones I'm missing</label>
+   <div class="csections">${body || '<p class="sub">Nothing matches.</p>'}</div>`;
 }
 
 /* ---------- shell ---------- */
@@ -1668,16 +2023,18 @@ function render(keepScroll = true){
   const tab = VIEWS[S.tab] ? S.tab : "home";
   $("tabs").innerHTML = TABS.map(([id, l, ic]) => `<button class="tab" data-tab="${id}" ${id === tab ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
   const ch = curCh(); $("chip").textContent = nextMission() ? "Chapter " + ch.n : "Free roam";
-  const y = window.scrollY, focusId = document.activeElement && document.activeElement.id;
+  const V = $("view"), y = V.scrollTop, focusId = document.activeElement && document.activeElement.id;
   $("view").innerHTML = VIEWS[tab]();
   if (tab === "map") bindMap();
-  if (keepScroll) window.scrollTo(0, y);
-  if (focusId && $(focusId) && /^(cq|chq|pinT|pinN)$/.test(focusId)) { const el = $(focusId); el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); }
+  if (keepScroll) V.scrollTop = y;
+  document.body.dataset.view = tab;
+  if (focusId && $(focusId) && /^(cq|chq|wq|mq|pinT|pinN)$/.test(focusId)) { const el = $(focusId); el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); }
 }
 function go(tab, extra){
   S.tab = tab; if (extra) Object.assign(S, extra); save();
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
-  render(false); window.scrollTo(0, 0);
+  if (tab !== "map") document.body.classList.remove("mapfull");
+  render(false); $("view").scrollTop = 0;
   const v = $("view"); v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in");
 }
 
@@ -1698,7 +2055,7 @@ function toggle(kind, id){
     if (before.length) return toast(`${before.length} earlier mission${before.length > 1 ? "s" : ""} not ticked`, "Tick them too", () => { before.forEach(m => S.m[m.id] = true); save(); render(); });
     const m = MIS[i]; return toast("Done: " + m.t);
   }
-  const name = kind === "c" ? ITEM[id]?.t : kind === "str" ? C.strands.find(s => s.id === id)?.t : kind === "t" ? C.trophies.find(x => x[0] === id)?.[1] : "";
+  const name = kind === "wu" ? UNIQ.find(w => w.id === id)?.n : kind === "ws" ? id.slice(3) : kind === "c" ? ITEM[id]?.t : kind === "str" ? C.strands.find(s => s.id === id)?.t : kind === "t" ? C.trophies.find(x => x[0] === id)?.[1] : "";
   if (name) toast((S[kind][id] ? "Ticked: " : "Unticked: ") + name);
 }
 function setCount(id, v, max){
@@ -1711,6 +2068,12 @@ document.addEventListener("click", e => {
   const t = e.target;
   const st = t.closest(".step button"); if (st) { const c = st.closest(".cn"), inp = c.querySelector("input"); return setCount(c.dataset.c, (+inp.value || 0) + (+st.dataset.d), +inp.dataset.max); }
   if (t.closest(".step,input,textarea,a")) return;
+  const lc = t.closest("[data-loc]"); if (lc) return locate(lc.dataset.loc);
+  const wg = t.closest("[data-wgrid]"); if (wg) return locateGrid(wg.dataset.wgrid);
+  const hit = t.closest("[data-hit]"); if (hit) { mq = ""; if (hit.dataset.hit) { S.mf = S.mf.filter(c => c !== (allPins().find(p => p.id === hit.dataset.hit) || {}).cat); return selectPin(hit.dataset.hit); } const g = gxy(hit.dataset.hg); tapAt = {x: g.x, y: g.y, g: hit.dataset.hg.replace("≈", "")}; render(); return flyTo(g.x, g.y, 300); }
+  const cs = t.closest("[data-csub]"); if (cs) { S.csub = cs.dataset.csub; save(); return render(false); }
+  const wm = t.closest("[data-wmode]"); if (wm) { wmode = wm.dataset.wmode; wcls = "All"; return render(); }
+  const wc = t.closest("[data-wcls]"); if (wc) { wcls = wc.dataset.wcls; return render(); }
   const rv = t.closest("[data-reveal]"); if (rv) { revealed.add(rv.dataset.reveal); return render(); }
   const tb = t.closest("[data-tab]"); if (tb) { const ex = {}; if (tb.dataset.more) ex.more = tb.dataset.more; if (tb.dataset.chap) ex.cch = tb.dataset.chap; return go(tb.dataset.tab, ex); }
   const it = t.closest(".it[data-k],.tro[data-k]"); if (it) return toggle(it.dataset.k, it.dataset.id);
@@ -1721,7 +2084,7 @@ document.addEventListener("click", e => {
   const cc = t.closest("[data-cc]"); if (cc) { chcat = cc.dataset.cc; return render(); }
   const rf = t.closest("[data-rf]"); if (rf) { const n = rf.dataset.rf; if (S.rf[n]) delete S.rf[n]; else S.rf[n] = true; save(); return render(); }
   const mf = t.closest("[data-mf]"); if (mf) { const k = mf.dataset.mf; S.mf = S.mf.includes(k) ? S.mf.filter(x => x !== k) : [...S.mf, k]; save(); return render(); }
-  const ms = t.closest("[data-msel]"); if (ms) { sel = ms.dataset.msel || null; render(); if (sel && window.innerWidth < 900) $("mbox")?.scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  const ms = t.closest("[data-msel]"); if (ms) { if (!ms.dataset.msel) { sel = null; return render(); } selectPin(ms.dataset.msel); if (window.innerWidth < 900) $("mbox")?.scrollIntoView({behavior: "smooth", block: "start"}); return; }
   const ps = t.closest("[data-pinsave]"); if (ps) { const p = S.pins.find(x => x.id === ps.dataset.pinsave); if (p) { p.t = $("pinT").value.trim() || "My pin"; p.n = $("pinN").value; save(); sel = null; render(); toast("Pin saved"); } return; }
   const pd = t.closest("[data-pindel]"); if (pd) { last = snap(); S.pins = S.pins.filter(x => x.id !== pd.dataset.pindel); sel = null; save(); render(); return toast("Pin deleted"); }
 });
@@ -1737,10 +2100,13 @@ document.addEventListener("change", e => {
   if (t.id === "cmiss") { cmiss = t.checked; return render(); }
   if (t.id === "chknown") { chknown = t.checked; return render(); }
   if (t.id === "mhide") { S.mhide = t.checked; save(); return render(); }
+  if (t.id === "wmissing") { wmissing = t.checked; return render(); }
 });
 document.addEventListener("input", e => {
   if (e.target.id === "cq") { cq = e.target.value; render(); }
   if (e.target.id === "chq") { chq = e.target.value; render(); }
+  if (e.target.id === "wq") { wq = e.target.value; render(); }
+  if (e.target.id === "mq") { mq = e.target.value; render(); }
 });
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (VIEWS[h] && h !== S.tab) go(h); });
 
